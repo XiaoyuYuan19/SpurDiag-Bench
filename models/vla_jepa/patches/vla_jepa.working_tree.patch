@@ -1,0 +1,161 @@
+diff --git a/starVLA/dataloader/gr00t_lerobot/mixtures.py b/starVLA/dataloader/gr00t_lerobot/mixtures.py
+index 9fc1295..120238e 100644
+--- a/starVLA/dataloader/gr00t_lerobot/mixtures.py
++++ b/starVLA/dataloader/gr00t_lerobot/mixtures.py
+@@ -11,6 +11,18 @@ from typing import Dict, List, Tuple
+ # Dataset mixture name mapped to a list of tuples containing:
+ ## {nakename: [(data_name, sampling_weight, robot_type)] }
+ DATASET_NAMED_MIXTURES = {
++    "spurdiag_oracle": [
++        ("spurdiag_oracle_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
++    ],
++    "spurdiag_basket_v2": [   # MimicGen+DART regenerated demos
++        ("spurdiag_basket_v2_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
++    ],
++    "spurdiag_basket_4x": [
++        ("spurdiag_basket_4x_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
++    ],
++    "spurdiag_basket": [
++        ("spurdiag_basket_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
++    ],
+ 
+     "libero_all": [
+         ("libero_object_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
+diff --git a/starVLA/dataloader/qwenvl_llavajson/rope2d.py b/starVLA/dataloader/qwenvl_llavajson/rope2d.py
+index ab4da85..1ca7ede 100644
+--- a/starVLA/dataloader/qwenvl_llavajson/rope2d.py
++++ b/starVLA/dataloader/qwenvl_llavajson/rope2d.py
+@@ -16,7 +16,10 @@ import numpy as np
+ import torch
+ from torch.utils.data import Dataset
+ from PIL import Image
+-from decord import VideoReader
++try:
++    from decord import VideoReader
++except Exception:
++    VideoReader = None
+ import transformers
+ 
+ 
+diff --git a/starVLA/dataloader/vlm_datasets.py b/starVLA/dataloader/vlm_datasets.py
+index 7f338a1..a9bf673 100644
+--- a/starVLA/dataloader/vlm_datasets.py
++++ b/starVLA/dataloader/vlm_datasets.py
+@@ -18,7 +18,10 @@ import numpy as np
+ import torch
+ from torch.utils.data import Dataset
+ from PIL import Image
+-from decord import VideoReader
++try:
++    from decord import VideoReader
++except Exception:
++    VideoReader = None
+ import transformers
+ from omegaconf import OmegaConf
+ from starVLA.dataloader.qwenvl_llavajson.qwen_data_config import data_list
+diff --git a/starVLA/model/framework/VLA_JEPA.py b/starVLA/model/framework/VLA_JEPA.py
+index 5c60b3f..8e5aef8 100644
+--- a/starVLA/model/framework/VLA_JEPA.py
++++ b/starVLA/model/framework/VLA_JEPA.py
+@@ -14,6 +14,7 @@ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+ import numpy as np
++import os
+ from PIL import Image
+ from transformers import AutoVideoProcessor, AutoModel, AutoTokenizer, VJEPA2VideoProcessor
+ 
+@@ -272,7 +273,7 @@ class VLA_JEPA(baseframework):
+             #exit()
+             action_loss = self.action_model(embodied_action_repeated, actions_target_repeated, state_repeated)  # (B, chunk_len, action_dim)
+ 
+-        return {"action_loss": action_loss, "wm_loss": teacher_forcing_wm_loss * 0.1}
++        return {"action_loss": action_loss, "wm_loss": teacher_forcing_wm_loss * float(os.environ.get("WM_LOSS_W", "0.1"))}
+ 
+     @torch.inference_mode()
+     def predict_action(
+diff --git a/starVLA/model/modules/vlm/QWen2_5.py b/starVLA/model/modules/vlm/QWen2_5.py
+index 4822ca9..0d1826a 100644
+--- a/starVLA/model/modules/vlm/QWen2_5.py
++++ b/starVLA/model/modules/vlm/QWen2_5.py
+@@ -87,7 +87,7 @@ class _QWen_VL_Interface(nn.Module):
+ 
+         model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+             model_id,
+-            attn_implementation="flash_attention_2",
++            attn_implementation="sdpa",
+             torch_dtype="auto",
+             device_map="cuda",
+         )
+diff --git a/starVLA/model/modules/vlm/QWen3.py b/starVLA/model/modules/vlm/QWen3.py
+index c7b6dd1..e241f96 100644
+--- a/starVLA/model/modules/vlm/QWen3.py
++++ b/starVLA/model/modules/vlm/QWen3.py
+@@ -57,7 +57,7 @@ class _QWen3_VL_Interface(nn.Module):
+ 
+         model = Qwen3VLForConditionalGeneration.from_pretrained(
+             model_id,
+-            attn_implementation="flash_attention_2",
++            attn_implementation="sdpa",
+             dtype=torch.bfloat16,
+             device_map="cuda",
+         )
+diff --git a/starVLA/model/modules/vlm/tools/add_qwen_special_tokens/add_special_tokens_to_qwen.py b/starVLA/model/modules/vlm/tools/add_qwen_special_tokens/add_special_tokens_to_qwen.py
+index 8e0f628..bbcd522 100644
+--- a/starVLA/model/modules/vlm/tools/add_qwen_special_tokens/add_special_tokens_to_qwen.py
++++ b/starVLA/model/modules/vlm/tools/add_qwen_special_tokens/add_special_tokens_to_qwen.py
+@@ -161,7 +161,7 @@ def main():
+ 
+     model = Qwen3VLForConditionalGeneration.from_pretrained(
+         args.model_id,
+-        attn_implementation="flash_attention_2",
++        attn_implementation="sdpa",
+         dtype=torch.bfloat16,
+         device_map="cuda",
+     )
+diff --git a/starVLA/training/train_starvla.py b/starVLA/training/train_starvla.py
+index 072c37d..bf95ca5 100644
+--- a/starVLA/training/train_starvla.py
++++ b/starVLA/training/train_starvla.py
+@@ -31,7 +31,7 @@ import torch
+ import torch.distributed as dist
+ import wandb
+ import yaml
+-from accelerate import Accelerator, DeepSpeedPlugin
++from accelerate import Accelerator, DeepSpeedPlugin, DistributedDataParallelKwargs
+ from accelerate.logging import get_logger
+ from accelerate.utils import set_seed
+ from omegaconf import OmegaConf
+@@ -44,10 +44,8 @@ from starVLA.model.framework import build_framework
+ from starVLA.training.trainer_utils.trainer_tools import TrainerUtils
+ from starVLA.training.trainer_utils.trainer_tools import build_param_lr_groups
+ 
+-deepspeed_plugin = DeepSpeedPlugin()
+-accelerator = Accelerator(
+-    deepspeed_plugin=deepspeed_plugin,
+-)
++# SpurDiag: no deepspeed (no nvcc on aarch64); plain Accelerator, bf16
++accelerator = Accelerator(mixed_precision='bf16', kwargs_handlers=[DistributedDataParallelKwargs(find_unused_parameters=True)])
+ accelerator.print(accelerator.state)
+ 
+ # Sane Defaults
+@@ -256,6 +254,9 @@ class VLATrainer(TrainerUtils):
+                 #wandb.log(metrics, step=self.completed_steps)
+                 # debug output
+                 logger.info(f"Step {self.completed_steps}, Loss: {metrics})")
++                import os as _os
++                if _os.environ.get("LOSS_LOG"):
++                    print(f"[LOSSLOG] step={self.completed_steps} {metrics}", flush=True)
+ 
+     def _create_data_iterators(self):
+         """create data iterators"""
+@@ -438,7 +439,8 @@ class VLATrainer(TrainerUtils):
+ 
+ 
+             # Predict actions using the model
+-            output_dict = self.model.predict_action(
++            _eval_model = self.accelerator.unwrap_model(self.model)  # SpurDiag: DDP-wrapped, unwrap for predict_action
++            output_dict = _eval_model.predict_action(
+                 batch_images=batch_images, 
+                 instructions=instructions, 
+                 state=state,

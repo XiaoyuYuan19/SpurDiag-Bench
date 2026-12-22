@@ -1,0 +1,38 @@
+diff --git a/pyhash-0.9.3/setup.py b/pyhash-0.9.3/setup.py
+index f794902..a29f656 100644
+--- a/pyhash-0.9.3/setup.py
++++ b/pyhash-0.9.3/setup.py
+@@ -19,7 +19,7 @@ include_dirs = [
+ ]
+ library_dirs = []
+ libraries = []
+-extra_compile_args = ["-msse4.2", "-maes", "-mavx", "-mavx2", "-march=native"]
++extra_compile_args = ["-march=native"]
+ extra_link_args = []
+ 
+ if os.name != "nt":
+@@ -51,13 +51,13 @@ elif os.name == "posix" and sys.platform == "darwin":
+         '/usr/local/include'
+     ]
+ 
+-    extra_compile_args += ["-msse4.2", "-maes", "-mavx", "-mavx2", "-march=native"]
++    extra_compile_args += ["-march=native"]
+ elif os.name == "posix":
+     import platform
+ 
+     libraries += ["rt", "gcc"]
+ 
+-    extra_compile_args += ["-msse4.2", "-maes", "-mavx", "-mavx2", "-march=native"]
++    extra_compile_args += ["-march=native"]
+ 
+ c_libraries = [(
+     'fnv', {
+@@ -95,7 +95,7 @@ c_libraries = [(
+             'src/t1ha/src/t1ha2.c',
+         ],
+         "macros": [
+-            ("T1HA0_AESNI_AVAILABLE", 1),
++            ("T1HA0_AESNI_AVAILABLE", 0),
+             ("T1HA0_RUNTIME_SELECT", 1),
+         ],
+         "cflags": extra_compile_args,

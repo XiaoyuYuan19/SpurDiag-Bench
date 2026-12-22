@@ -1,0 +1,58 @@
+From 938fc586c034ef792ea807749a858e49e63d1506 Mon Sep 17 00:00:00 2001
+From: Xiaoyu Yuan <xiaoyuyuan19@gmail.com>
+Date: Sun, 9 Aug 2026 23:57:32 +0300
+Subject: [PATCH] exp29: add pyav decode branch + default video_backend=pyav
+ (aarch64 AV1 fix)
+
+get_frames_by_timestamps gains a pyav(libdav1d) branch; IPEC LIBERO videos are AV1 which
+opencv/decord/torchcodec cannot decode on aarch64/GH200. RGB to match eval pipeline.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+---
+ starVLA/dataloader/gr00t_lerobot/video.py | 16 ++++++++++++++++
+ starVLA/dataloader/lerobot_datasets.py    |  2 +-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/starVLA/dataloader/gr00t_lerobot/video.py b/starVLA/dataloader/gr00t_lerobot/video.py
+index 3867020..36d244d 100644
+--- a/starVLA/dataloader/gr00t_lerobot/video.py
++++ b/starVLA/dataloader/gr00t_lerobot/video.py
+@@ -185,6 +185,22 @@ def get_frames_by_timestamps(
+         
+         frames = np.array(loaded_frames)
+         return frames.transpose(0, 2, 3, 1)
++    elif video_backend == "pyav":
++        # exp29: aarch64/GH200 has no working decoder for AV1-encoded IPEC LIBERO
++        # videos among {opencv,decord,torchcodec,torchvision_av}; PyAV (libdav1d)
++        # decodes them. rgb24 to match decord default + the RGB eval pipeline.
++        container = av.open(video_path)
++        frames = []
++        frame_ts = []
++        for frame in container.decode(video=0):
++            frames.append(frame.to_ndarray(format="rgb24"))
++            frame_ts.append(float(frame.time))
++        container.close()
++        frames = np.array(frames)
++        frame_ts = np.array(frame_ts)[:, None]
++        ts = np.asarray(timestamps).reshape(1, -1)
++        indices = np.abs(frame_ts - ts).argmin(axis=0)
++        return frames[indices]
+     else:
+         raise NotImplementedError
+ 
+diff --git a/starVLA/dataloader/lerobot_datasets.py b/starVLA/dataloader/lerobot_datasets.py
+index a2bd800..8274aeb 100644
+--- a/starVLA/dataloader/lerobot_datasets.py
++++ b/starVLA/dataloader/lerobot_datasets.py
+@@ -45,7 +45,7 @@ def make_LeRobotSingleDataset(
+         modality_configs=modality_config,
+         transforms=transforms,
+         embodiment_tag=embodiment_tag,
+-        video_backend="torchvision_av",
++        video_backend="pyav",
+         delete_pause_frame=delete_pause_frame,
+     )
+ 
+-- 
+2.52.1
+

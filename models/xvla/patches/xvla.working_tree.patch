@@ -1,0 +1,32 @@
+diff --git a/train.py b/train.py
+index 32fda88..b019460 100644
+--- a/train.py
++++ b/train.py
+@@ -99,6 +99,8 @@ def get_args_parser():
+ 
+     # System
+     parser.add_argument("--seed", type=int, default=0)
++    parser.add_argument("--freeze_action", action="store_true", default=False,
++                        help="frzact: freeze ONLY the action head (action_encoder+decoder); train vlm+transformer_core+soft_prompts")
+ 
+     return parser
+ 
+@@ -170,6 +172,8 @@ def update_group_lrs(optim, step, args):
+         for name, base_lr in base.items():
+             new_lr = schedule(step, base_lr) if args.use_cosine_decay else base_lr
+             set_group_lr(optim, name, new_lr)
++    if getattr(args, "freeze_action", False):          # frzact: freeze ONLY the action head
++        set_group_lr(optim, "action_heads", 0.0)     # train vlm + transformer_core + soft_prompts
+ 
+ 
+ # ============================================================
+@@ -251,7 +255,8 @@ def main(args):
+                     f"[{global_step}/{args.iters}] "
+                     f"loss={logs['loss_total']:.4f} "
+                     f"lr_core={logs['lr_transformer_core']:.2e} "
+-                    f"lr_vlm={logs['lr_vlm']:.2e} ({dt:.2f}s/it) "
++                    f"lr_vlm={logs['lr_vlm']:.2e} "
++                    f"lr_act={logs['lr_action_heads']:.2e} ({dt:.2f}s/it) "
+                     f"USED_CPU={cpu_mem:.2e} GB "
+                     f"USED_GPU={gpu_mem:.2e} GB "
+                 )

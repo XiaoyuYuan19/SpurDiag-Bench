@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.log
+*.mp4
+rollouts/
+results/
+.venv*/
+env.sh

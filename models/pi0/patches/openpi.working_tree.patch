@@ -1,0 +1,550 @@
+diff --git a/packages/openpi-client/src/openpi_client/websocket_client_policy.py b/packages/openpi-client/src/openpi_client/websocket_client_policy.py
+index 466685e..207efcd 100644
+--- a/packages/openpi-client/src/openpi_client/websocket_client_policy.py
++++ b/packages/openpi-client/src/openpi_client/websocket_client_policy.py
+@@ -35,7 +35,7 @@ class WebsocketClientPolicy(_base_policy.BasePolicy):
+             try:
+                 headers = {"Authorization": f"Api-Key {self._api_key}"} if self._api_key else None
+                 conn = websockets.sync.client.connect(
+-                    self._uri, compression=None, max_size=None, additional_headers=headers
++                    self._uri, compression=None, max_size=None, additional_headers=headers, open_timeout=None, ping_interval=None
+                 )
+                 metadata = msgpack_numpy.unpackb(conn.recv())
+                 return conn, metadata
+diff --git a/src/openpi/models/gemma.py b/src/openpi/models/gemma.py
+index d1623d1..aff2adb 100644
+--- a/src/openpi/models/gemma.py
++++ b/src/openpi/models/gemma.py
+@@ -290,7 +290,7 @@ class Block(nn.Module):
+     dropout_bdims: tuple[int, ...] = ()
+ 
+     @nn.compact
+-    def __call__(self, xs, kv_cache, positions, attn_mask, adarms_cond, deterministic=True):  # noqa: FBT002
++    def __call__(self, xs, kv_cache, positions, attn_mask, adarms_cond, deterministic=True, suffix_edit=None, prefix_edit=None):  # noqa: FBT002
+         xs = sharding.activation_sharding_constraint(xs)
+         drop = nn.Dropout(self.dropout, self.dropout_bdims) if self.dropout else lambda x, _: x
+ 
+@@ -329,8 +329,13 @@ class Block(nn.Module):
+         out = jax.tree.map(lambda x: drop(x, deterministic), out)
+         xs = [_gated_residual(x, y, gate) for x, y, gate in zip(xs, out, gates, strict=True)]
+         xs = sharding.activation_sharding_constraint(xs)
++        if suffix_edit is not None and xs[-1] is not None:
++            v = suffix_edit.astype(xs[-1].dtype)
++            xs = xs[:-1] + [xs[-1] - jnp.einsum("btd,kd,ke->bte", xs[-1], v, v)]
++        if prefix_edit is not None and xs[0] is not None:
++            xs = [xs[0] + prefix_edit.astype(xs[0].dtype)] + list(xs[1:])
+ 
+-        return xs, kv_cache
++        return xs, (kv_cache, xs)
+ 
+ 
+ KVCache: TypeAlias = tuple[at.Float[at.Array, "l b _t _k _h"], at.Float[at.Array, "l b _t _v _h"]]
+@@ -372,7 +377,9 @@ class Module(nn.Module):
+                 nn.broadcast,
+                 nn.broadcast,
+                 nn.broadcast,
+-            ),  # 0=kv_cache, 1=positions, 2=mask, 3=adarms_cond, 4=deterministic
++                0,
++                0,
++            ),  # 0=kv_cache, 1=positions, 2=mask, 3=adarms_cond, 4=deterministic, 5=suffix_edit, 6=prefix_edit
+             length=self.configs[0].depth,
+         )(
+             configs=self.configs,
+@@ -396,19 +403,29 @@ class Module(nn.Module):
+         *,
+         kv_cache: KVCache | None = None,
+         deterministic: bool = True,
+-    ) -> tuple[Sequence[at.Float[at.Array, "b _t _d"] | None], KVCache]:
++        return_intermediates: bool = False,
++        suffix_edit=None,
++        prefix_edit=None,
++    ) -> tuple:
+         embedded = jax.tree.map(lambda e: e.astype(self.embed_dtype), embedded)
+         mask = jnp.asarray(mask)[:, None, :, :]
+         if adarms_cond is None:
+             adarms_cond = [None] * len(self.configs)
+ 
+-        embedded, kv_cache = self.layers(embedded, kv_cache, positions, mask, adarms_cond, deterministic)
++        if suffix_edit is None:
++            suffix_edit = jnp.zeros((self.configs[0].depth, 1, self.configs[-1].width), self.embed_dtype)
++        if prefix_edit is None:
++            prefix_edit = jnp.zeros((self.configs[0].depth, 1, 1, self.configs[0].width), self.embed_dtype)
++        embedded, (kv_cache, layer_residuals) = self.layers(embedded, kv_cache, positions, mask, adarms_cond, deterministic, suffix_edit, prefix_edit)
+ 
+         assert all(e.dtype == jnp.dtype(self.embed_dtype) for e in embedded if e is not None)
+ 
+-        return [
++        outputs = [
+             f(e, a)[0] if e is not None else e for f, e, a in zip(self.final_norms, embedded, adarms_cond, strict=True)
+-        ], kv_cache
++        ]
++        if return_intermediates:
++            return outputs, kv_cache, layer_residuals
++        return outputs, kv_cache
+ 
+     def init(self, use_adarms: Sequence[bool]):
+         """Convenience method for initializing all parameters, necessary due to the quirks of linen."""
+diff --git a/src/openpi/training/checkpoints.py b/src/openpi/training/checkpoints.py
+index f32a831..60f2d7e 100644
+--- a/src/openpi/training/checkpoints.py
++++ b/src/openpi/training/checkpoints.py
+@@ -94,15 +94,40 @@ def restore_state(
+ ) -> training_utils.TrainState:
+     del data_loader
+ 
++    # 4-GPU ckpts are fully replicated (fsdp_devices=1) but Orbax records a
++    # 4-device mesh. Resume on a different device count must pass NEW shardings
++    # or restore dies with "available devices are different".
++    from orbax.checkpoint._src.serialization.type_handlers import ArrayRestoreArgs
++    from orbax.checkpoint._src.serialization.type_handlers import RestoreArgs
++
++    n = jax.device_count()
++    mesh = jax.make_mesh((n, 1), ("batch", "fsdp"))
++    replicated = jax.sharding.NamedSharding(mesh, jax.sharding.PartitionSpec())
++
++    def _restore_leaf(x):
++        if isinstance(x, jax.ShapeDtypeStruct):
++            return ArrayRestoreArgs(
++                restore_type=jax.Array,
++                sharding=replicated,
++                global_shape=tuple(x.shape),
++            )
++        return RestoreArgs()
++
+     with at.disable_typechecking():
+-        # Split params that can be used for inference into a separate item.
+         train_state, params = _split_params(state)
++        ts_args = jax.tree.map(_restore_leaf, train_state)
++        p_args = jax.tree.map(_restore_leaf, params)
++        logging.info("restore reshard onto %s devices (replicated)", n)
+         restored = checkpoint_manager.restore(
+             step,
+             items={
+                 "train_state": train_state,
+                 "params": {"params": params},
+             },
++            restore_kwargs={
++                "train_state": {"restore_args": ts_args},
++                "params": {"restore_args": {"params": p_args}},
++            },
+         )
+     return _merge_params(restored["train_state"], restored["params"])
+ 
+diff --git a/src/openpi/training/config.py b/src/openpi/training/config.py
+index 4ca47e1..4e3b1e8 100644
+--- a/src/openpi/training/config.py
++++ b/src/openpi/training/config.py
+@@ -10,6 +10,7 @@ from typing import Any, Literal, Protocol, TypeAlias
+ 
+ import etils.epath as epath
+ import flax.nnx as nnx
++import openpi.shared.nnx_utils as nnx_utils
+ from typing_extensions import override
+ import tyro
+ 
+@@ -675,6 +676,91 @@ _CONFIGS = [
+         # Check the base TrainConfig class for a full list of available hyperparameters.
+         num_train_steps=30_000,
+     ),
++    TrainConfig(
++        # nodelta basket config (mirrors pi05_libero_basket_*): pi0 + basket 4x + extra_delta_transform=False,
++        # reusing pi0_libero norm stats. Serves the basket_oracle_nodelta / basket_frzact_nodelta checkpoints
++        # consistently (serve_policy needs a no-delta config NAME; --data flag overrides are train-only).
++        name="pi0_libero_basket_nodelta",
++        model=pi0_config.Pi0Config(),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_basket_4x_no_noops_1.0.0_lerobot",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi0_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        weight_loader=weight_loaders.CheckpointWeightLoader("/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi0_libero/params"),
++        num_train_steps=30_000,
++    ),
++    # pi0 basket LoRA (2026-08-31): copy pi0.5 basket recipe, NOT official full-FT pi0_libero.
++    # paligemma LoRA, action expert full (trainable) vs frozen. extra_delta=False, 4x data.
++    # 6000 undertrained on 4x (~0.3 epoch); resume 5999 -> 24000 (~1.2 epoch, match pi0.5).
++    TrainConfig(
++        name="pi0_libero_basket_lora",
++        model=pi0_config.Pi0Config(paligemma_variant="gemma_2b_lora"),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_basket_4x_no_noops_1.0.0_lerobot",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi0_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi0_libero/params"),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=24_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        freeze_filter=pi0_config.Pi0Config(paligemma_variant="gemma_2b_lora").get_freeze_filter(),
++        save_interval=2_000,
++        keep_period=2_000,
++        num_train_steps=24_000,
++    ),
++    TrainConfig(
++        name="pi0_libero_basket_lora_frozenact",
++        model=pi0_config.Pi0Config(paligemma_variant="gemma_2b_lora"),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_basket_4x_no_noops_1.0.0_lerobot",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi0_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi0_libero/params"),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=24_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        freeze_filter=nnx.All(nnx_utils.PathRegex(".*llm.*"), nnx.Not(nnx_utils.PathRegex(".*lora.*"))),
++        save_interval=2_000,
++        keep_period=2_000,
++        num_train_steps=24_000,
++    ),
++    TrainConfig(
++        name="pi0_libero_basket_frozenact",
++        model=pi0_config.Pi0Config(),
++        data=LeRobotLiberoDataConfig(
++            repo_id="physical-intelligence/libero",
++            base_config=DataConfig(
++                prompt_from_task=True,
++            ),
++            extra_delta_transform=True,
++        ),
++        weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi0_base/params"),
++        num_train_steps=30_000,
++        freeze_filter=nnx_utils.PathRegex(".*llm.*_1.*"),
++    ),
+     TrainConfig(
+         name="pi0_libero_low_mem_finetune",
+         # Here is an example of loading a pi0 model for LoRA fine-tuning.
+@@ -761,6 +847,299 @@ _CONFIGS = [
+         pytorch_weight_path="/path/to/your/pytorch_weight_path",
+         num_train_steps=30_000,
+     ),
++    # exp12 (SpurDiag): LoRA fine-tune of the TRAINED pi05_libero on position-
++    # decorrelated self-collected demos. Expert has no LoRA -> frozen entirely
++    # (A-innocence protocol). Norm stats reused from the pi05_libero checkpoint
++    # so frozen components see unchanged input scaling.
++    TrainConfig(
++        name="pi05_libero_decorr_lora",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_v7demos",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        freeze_filter=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ).get_freeze_filter(),
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_basket_frozenact",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos_basket_holeout",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        # exp18: freeze action expert + Gemma 2B base; train Gemma LoRA + SigLIP + projectors.
++        freeze_filter=nnx.All(nnx_utils.PathRegex(".*llm.*"), nnx.Not(nnx_utils.PathRegex(".*lora.*"))),
++        save_interval=2_000,
++        keep_period=2_000,
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_basket_lora",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos_basket_holeout",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        freeze_filter=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ).get_freeze_filter(),
++        save_interval=2_000,
++        keep_period=2_000,
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_oracle_lora",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        freeze_filter=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ).get_freeze_filter(),
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_oracle_frozenvis",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        # exp18b: freeze SigLIP + Gemma 2B base + projectors; train Gemma LoRA + action expert.
++        freeze_filter=nnx.All(nnx.Not(nnx_utils.PathRegex(".*lora.*")), nnx.Not(nnx_utils.PathRegex(".*llm.*_1.*"))),
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_oracle_holeout",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos_holeout",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        freeze_filter=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ).get_freeze_filter(),
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_oracle_frozenact",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        # exp18: freeze action expert + Gemma 2B base; train Gemma LoRA + SigLIP + projectors.
++        freeze_filter=nnx.All(nnx_utils.PathRegex(".*llm.*"), nnx.Not(nnx_utils.PathRegex(".*lora.*"))),
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_oracle_vlonly",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        # vlonly: freeze ENTIRE action side (expert + Gemma base + action/state/time projections); train ONLY Gemma-LoRA + SigLIP.
++        freeze_filter=nnx.All(
++            nnx.Any(
++                nnx_utils.PathRegex(".*llm.*"),
++                nnx_utils.PathRegex(".*(action_in_proj|action_out_proj|action_time_mlp|time_mlp|state_proj).*"),
++            ),
++            nnx.Not(nnx_utils.PathRegex(".*lora.*")),
++        ),
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_oracle_holeout_frozenact",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos_holeout",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        # exp18: freeze action expert + Gemma 2B base; train Gemma LoRA + SigLIP + projectors.
++        freeze_filter=nnx.All(nnx_utils.PathRegex(".*llm.*"), nnx.Not(nnx_utils.PathRegex(".*lora.*"))),
++        num_train_steps=6_000,
++    ),
++    TrainConfig(
++        name="pi05_libero_oracle_frozen",
++        model=pi0_config.Pi0Config(
++            pi05=True, action_horizon=10, discrete_state_input=False,
++            paligemma_variant="gemma_2b_lora",
++        ),
++        data=LeRobotLiberoDataConfig(
++            repo_id="local/spurdiag_oracledemos",
++            base_config=DataConfig(prompt_from_task=True),
++            extra_delta_transform=False,
++            assets=AssetsConfig(
++                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
++                asset_id="physical-intelligence/libero",
++            ),
++        ),
++        batch_size=16,
++        lr_schedule=_optimizer.CosineDecaySchedule(
++            warmup_steps=200, peak_lr=2.5e-5, decay_steps=8_000, decay_lr=2.5e-6,
++        ),
++        optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
++        ema_decay=None,
++        weight_loader=weight_loaders.CheckpointWeightLoader(
++            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
++        # exp15: freeze EVERYTHING except Gemma LoRA adapters (train LoRA only) ->
++        # SigLIP, action expert (_1), Gemma 2B base, projectors all FROZEN. Clean A-innocence.
++        freeze_filter=nnx.Not(nnx_utils.PathRegex(".*lora.*")),
++        num_train_steps=6_000,
++    ),
+     #
+     # Fine-tuning Aloha configs.
+     #
+Submodule third_party/libero contains modified content
+diff --git a/third_party/libero/libero/libero/benchmark/__init__.py b/third_party/libero/libero/libero/benchmark/__init__.py
+index 2b833d0..5734edb 100644
+--- a/third_party/libero/libero/libero/benchmark/__init__.py
++++ b/third_party/libero/libero/libero/benchmark/__init__.py
+@@ -161,7 +161,7 @@ class Benchmark(abc.ABC):
+             self.tasks[i].problem_folder,
+             self.tasks[i].init_states_file,
+         )
+-        init_states = torch.load(init_states_path)
++        init_states = torch.load(init_states_path, weights_only=False)
+         return init_states
+ 
+     def set_task_embs(self, task_embs):

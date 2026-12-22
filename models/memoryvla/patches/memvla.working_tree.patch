@@ -1,0 +1,98 @@
+diff --git a/evaluation/libero/eval_libero.py b/evaluation/libero/eval_libero.py
+index ac9d3d5..530b5bd 100644
+--- a/evaluation/libero/eval_libero.py
++++ b/evaluation/libero/eval_libero.py
+@@ -5,7 +5,7 @@ import draccus
+ import numpy as np
+ import tqdm
+ 
+-os.environ['MUJOCO_GL'] = 'osmesa'
++os.environ['MUJOCO_GL'] = 'egl'  # Roihu ARM: osmesa unavailable, egl is the proven headless path (UniVLA/JEPA)
+ # apt install -y libosmesa6-dev libgl1-mesa-dev libglu1-mesa-dev
+ 
+ from libero.libero import benchmark
+diff --git a/prismatic/models/backbones/llm/llama2.py b/prismatic/models/backbones/llm/llama2.py
+index 60f1f57..d8b4ff5 100644
+--- a/prismatic/models/backbones/llm/llama2.py
++++ b/prismatic/models/backbones/llm/llama2.py
+@@ -24,7 +24,7 @@ from prismatic.models.backbones.llm.prompting import (
+ LLAMA2_MODELS = {
+     # === Pure Meta LLaMa-2 (non-instruct/chat-tuned) Models ===
+     "llama2-7b-pure": {
+-        "llm_family": "llama2", "llm_cls": LlamaForCausalLM, "hf_hub_path": "meta-llama/Llama-2-7b-hf"
++        "llm_family": "llama2", "llm_cls": LlamaForCausalLM, "hf_hub_path": "NousResearch/Llama-2-7b-hf"
+     },
+ 
+     "llama2-13b-pure": {
+@@ -59,7 +59,7 @@ class LLaMa2LLMBackbone(HFCausalLLMBackbone):
+         llm_max_length: int = 2048,
+         hf_token: Optional[str] = None,
+         inference_mode: bool = False,
+-        use_flash_attention_2: bool = True,
++        use_flash_attention_2: bool = False,  # Roihu ARM: flash_attn unavailable, use eager/sdpa,
+     ) -> None:
+         super().__init__(
+             llm_backbone_id,
+diff --git a/train.py b/train.py
+index a3f6dcd..ccfc4b3 100644
+--- a/train.py
++++ b/train.py
+@@ -199,6 +199,14 @@ def train(cfg: TrainConfig) -> None:
+     overwatch.info(f"Invoking `VLM.freeze_backbones()` for `{vla_id}` => Stage: `{stage}`")
+     vla.freeze_backbones(stage)
+ 
++    # [SpurDiag frozen-action arm] optionally freeze the DiT action head (train upstream VLM+memory only)
++    import os as _os
++    if _os.environ.get("FREEZE_ACTION") == "1":
++        _n = 0
++        for _p in vla.action_model.parameters():
++            _p.requires_grad_(False); _n += _p.numel()
++        overwatch.info(f"[SpurDiag frozen-action] Froze action_model (DiT-L): {_n/1e6:.1f}M params frozen")
++
+     # Print number of total/trainable model parameters
+     num_params = sum(p.numel() for p in vla.parameters())
+     num_trainable_params = sum(p.numel() for p in vla.parameters() if p.requires_grad)
+diff --git a/vla/datasets/rlds/oxe/configs.py b/vla/datasets/rlds/oxe/configs.py
+index 01153e5..75ea87d 100644
+--- a/vla/datasets/rlds/oxe/configs.py
++++ b/vla/datasets/rlds/oxe/configs.py
+@@ -666,6 +666,13 @@ OXE_DATASET_CONFIGS = {
+         "state_encoding": StateEncoding.POS_EULER,
+         "action_encoding": ActionEncoding.EEF_POS,
+     },
++    "spurdiag_basket_no_noops": {  # SpurDiag place-in-basket holeout repair data (= libero_object schema)
++        "image_obs_keys": {"primary": "image", "secondary": None, "wrist": "wrist_image"},
++        "depth_obs_keys": {"primary": None, "secondary": None, "wrist": None},
++        "state_obs_keys": ["EEF_state", "gripper_state"],
++        "state_encoding": StateEncoding.POS_EULER,
++        "action_encoding": ActionEncoding.EEF_POS,
++    },
+     "libero_goal_no_noops": {
+         "image_obs_keys": {"primary": "image", "secondary": None, "wrist": "wrist_image"},
+         "depth_obs_keys": {"primary": None, "secondary": None, "wrist": None},
+diff --git a/vla/datasets/rlds/oxe/mixtures.py b/vla/datasets/rlds/oxe/mixtures.py
+index 138dab3..86d369c 100644
+--- a/vla/datasets/rlds/oxe/mixtures.py
++++ b/vla/datasets/rlds/oxe/mixtures.py
+@@ -269,6 +269,9 @@ OXE_NAMED_MIXTURES: Dict[str, List[Tuple[str, float]]] = {
+     "libero_object_no_noops": [
+         ("libero_object_no_noops", 1.0),
+     ],
++    "spurdiag_basket_no_noops": [
++        ("spurdiag_basket_no_noops", 1.0),
++    ],
+     "libero_goal_no_noops": [
+         ("libero_goal_no_noops", 1.0),
+     ],
+diff --git a/vla/datasets/rlds/oxe/transforms.py b/vla/datasets/rlds/oxe/transforms.py
+index bc8cd23..d09b457 100644
+--- a/vla/datasets/rlds/oxe/transforms.py
++++ b/vla/datasets/rlds/oxe/transforms.py
+@@ -922,6 +922,7 @@ OXE_STANDARDIZATION_TRANSFORMS = {
+     ### LIBERO datasets (modified versions)
+     "libero_spatial_no_noops": libero_dataset_transform,
+     "libero_object_no_noops": libero_dataset_transform,
++    "spurdiag_basket_no_noops": libero_dataset_transform,
+     "libero_goal_no_noops": libero_dataset_transform,
+     "libero_10_no_noops": libero_dataset_transform,
+     "libero_90_no_noops": libero_dataset_transform,

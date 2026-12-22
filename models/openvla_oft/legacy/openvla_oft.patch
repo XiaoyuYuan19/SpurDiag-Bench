@@ -1,0 +1,97 @@
+diff --git a/experiments/robot/libero/run_libero_eval.py b/experiments/robot/libero/run_libero_eval.py
+index cdf27f5..454eb19 100644
+--- a/experiments/robot/libero/run_libero_eval.py
++++ b/experiments/robot/libero/run_libero_eval.py
+@@ -179,7 +179,7 @@ def initialize_model(cfg: GenerateConfig):
+ def check_unnorm_key(cfg: GenerateConfig, model) -> None:
+     """Check that the model contains the action un-normalization key."""
+     # Initialize unnorm_key
+-    unnorm_key = cfg.task_suite_name
++    unnorm_key = cfg.unnorm_key or cfg.task_suite_name  # SpurDiag: honor explicit --unnorm_key (basket ckpt norm key != suite name)
+ 
+     # In some cases, the key must be manually modified (e.g. after training on a modified version of the dataset
+     # with the suffix "_no_noops" in the dataset name)
+diff --git a/prismatic/vla/datasets/rlds/oxe/configs.py b/prismatic/vla/datasets/rlds/oxe/configs.py
+index 3222e02..65d49f9 100644
+--- a/prismatic/vla/datasets/rlds/oxe/configs.py
++++ b/prismatic/vla/datasets/rlds/oxe/configs.py
+@@ -642,6 +642,13 @@ OXE_DATASET_CONFIGS = {
+         "action_encoding": ActionEncoding.EEF_POS,
+     },
+     ### LIBERO datasets (modified versions)
++    "spurdiag_basket_no_noops": {
++        "image_obs_keys": {"primary": "image", "secondary": None, "wrist": "wrist_image"},
++        "depth_obs_keys": {"primary": None, "secondary": None, "wrist": None},
++        "state_obs_keys": ["EEF_state", "gripper_state"],
++        "state_encoding": StateEncoding.POS_EULER,
++        "action_encoding": ActionEncoding.EEF_POS,
++    },
+     "libero_spatial_no_noops": {
+         "image_obs_keys": {"primary": "image", "secondary": None, "wrist": "wrist_image"},
+         "depth_obs_keys": {"primary": None, "secondary": None, "wrist": None},
+diff --git a/prismatic/vla/datasets/rlds/oxe/mixtures.py b/prismatic/vla/datasets/rlds/oxe/mixtures.py
+index c5a2862..3e774cd 100644
+--- a/prismatic/vla/datasets/rlds/oxe/mixtures.py
++++ b/prismatic/vla/datasets/rlds/oxe/mixtures.py
+@@ -194,6 +194,9 @@ OXE_NAMED_MIXTURES: Dict[str, List[Tuple[str, float]]] = {
+     ],
+ 
+     # === LIBERO Datasets (Modified Versions) ===
++    "spurdiag_basket_no_noops": [
++        ("spurdiag_basket_no_noops", 1.0),
++    ],
+     "libero_spatial_no_noops": [
+         ("libero_spatial_no_noops", 1.0),
+     ],
+diff --git a/prismatic/vla/datasets/rlds/oxe/transforms.py b/prismatic/vla/datasets/rlds/oxe/transforms.py
+index bf848e9..fca06ba 100644
+--- a/prismatic/vla/datasets/rlds/oxe/transforms.py
++++ b/prismatic/vla/datasets/rlds/oxe/transforms.py
+@@ -920,6 +920,7 @@ OXE_STANDARDIZATION_TRANSFORMS = {
+     ### DROID Finetuning datasets
+     "droid_wipe": droid_finetuning_transform,
+     ### LIBERO datasets (modified versions)
++    "spurdiag_basket_no_noops": libero_dataset_transform,
+     "libero_spatial_no_noops": libero_dataset_transform,
+     "libero_object_no_noops": libero_dataset_transform,
+     "libero_goal_no_noops": libero_dataset_transform,
+diff --git a/vla-scripts/finetune.py b/vla-scripts/finetune.py
+index 940e485..2859dee 100644
+--- a/vla-scripts/finetune.py
++++ b/vla-scripts/finetune.py
+@@ -110,6 +110,8 @@ class FinetuneConfig:
+                                                      #   Note: Merging can be very slow on some machines. If so, set to
+                                                      #         False and merge final checkpoint offline!
+ 
++    freeze_action_head: bool = False                 # If True, load PT L1 action head and freeze (frzact)
++
+     # Logging
+     wandb_entity: str = "your-wandb-entity"          # Name of WandB entity
+     wandb_project: str = "your-wandb-project"        # Name of WandB project
+@@ -893,7 +895,17 @@ def finetune(cfg: FinetuneConfig) -> None:
+             device_id,
+             {"input_dim": vla.module.llm_dim, "hidden_dim": vla.module.llm_dim, "action_dim": ACTION_DIM},
+             to_bf16=True,
++            find_unused_params=cfg.freeze_action_head,
+         )
++        if cfg.freeze_action_head:
++            import glob as _glob
++            _hits = sorted(_glob.glob(os.path.join(cfg.vla_path, "action_head--*_checkpoint.pt")))
++            assert _hits, f"freeze_action_head: no action_head--*_checkpoint.pt in {cfg.vla_path}"
++            _sd = torch.load(_hits[-1], weights_only=True, map_location="cpu")
++            action_head.module.load_state_dict(remove_ddp_in_checkpoint(_sd), strict=True)
++            for _p in action_head.parameters():
++                _p.requires_grad = False
++            print(f"Frozen action_head from {_hits[-1]}")
+ 
+     # If applicable, instantiate diffusion action head and noisy action projector
+     if cfg.use_diffusion:
+@@ -925,7 +937,7 @@ def finetune(cfg: FinetuneConfig) -> None:
+ 
+     # Instantiate optimizer
+     trainable_params = [param for param in vla.parameters() if param.requires_grad]
+-    if cfg.use_l1_regression or cfg.use_diffusion:
++    if (cfg.use_l1_regression or cfg.use_diffusion) and not cfg.freeze_action_head:
+         trainable_params += [param for param in action_head.parameters() if param.requires_grad]
+     if cfg.use_diffusion:
+         trainable_params += [param for param in noisy_action_projector.parameters() if param.requires_grad]

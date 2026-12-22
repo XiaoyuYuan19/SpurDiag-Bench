@@ -1,0 +1,3602 @@
+[
+ {
+  "idx": 0,
+  "condition": "rot0",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    0.12475860705593356,
+    0.047397918837635056
+   ],
+   [
+    -0.17817877207029664,
+    0.06708798386732005
+   ],
+   [
+    -0.22835442713125487,
+    -0.06264665850843568
+   ],
+   [
+    0.07108787778193115,
+    -0.1865996098856304
+   ],
+   [
+    -0.10906777958747238,
+    -0.2478806459120262
+   ],
+   [
+    0.04593699735487555,
+    -0.09092155476634466
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7553,
+  "target_theta_deg": 3.67,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 1,
+  "condition": "rot0",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    0.12475860705593356,
+    0.047397918837635056
+   ],
+   [
+    -0.17817877207029664,
+    0.06708798386732005
+   ],
+   [
+    -0.22835442713125487,
+    -0.06264665850843568
+   ],
+   [
+    0.07108787778193115,
+    -0.1865996098856304
+   ],
+   [
+    -0.10906777958747238,
+    -0.2478806459120262
+   ],
+   [
+    0.04593699735487555,
+    -0.09092155476634466
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4559,
+  "target_theta_deg": 8.59,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 2,
+  "condition": "rot0",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    0.12475860705593356,
+    0.047397918837635056
+   ],
+   [
+    -0.17817877207029664,
+    0.06708798386732005
+   ],
+   [
+    -0.22835442713125487,
+    -0.06264665850843568
+   ],
+   [
+    0.07108787778193115,
+    -0.1865996098856304
+   ],
+   [
+    -0.10906777958747238,
+    -0.2478806459120262
+   ],
+   [
+    0.04593699735487555,
+    -0.09092155476634466
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4054,
+  "target_theta_deg": -8.75,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 3,
+  "condition": "rot0",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    0.12475860705593356,
+    0.047397918837635056
+   ],
+   [
+    -0.17817877207029664,
+    0.06708798386732005
+   ],
+   [
+    -0.22835442713125487,
+    -0.06264665850843568
+   ],
+   [
+    0.07108787778193115,
+    -0.1865996098856304
+   ],
+   [
+    -0.10906777958747238,
+    -0.2478806459120262
+   ],
+   [
+    0.04593699735487555,
+    -0.09092155476634466
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7243,
+  "target_theta_deg": -14.85,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 4,
+  "condition": "rot0",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    0.12475860705593356,
+    0.047397918837635056
+   ],
+   [
+    -0.17817877207029664,
+    0.06708798386732005
+   ],
+   [
+    -0.22835442713125487,
+    -0.06264665850843568
+   ],
+   [
+    0.07108787778193115,
+    -0.1865996098856304
+   ],
+   [
+    -0.10906777958747238,
+    -0.2478806459120262
+   ],
+   [
+    0.04593699735487555,
+    -0.09092155476634466
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5756,
+  "target_theta_deg": -25.4,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 5,
+  "condition": "rot0",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    0.12475860705593356,
+    0.047397918837635056
+   ],
+   [
+    -0.17817877207029664,
+    0.06708798386732005
+   ],
+   [
+    -0.22835442713125487,
+    -0.06264665850843568
+   ],
+   [
+    0.07108787778193115,
+    -0.1865996098856304
+   ],
+   [
+    -0.10906777958747238,
+    -0.2478806459120262
+   ],
+   [
+    0.04593699735487555,
+    -0.09092155476634466
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6809,
+  "target_theta_deg": -7.59,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 6,
+  "condition": "rot0",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.2153774900671585,
+    -0.0830562354931093
+   ],
+   [
+    -0.1570557069159747,
+    -0.20711670114642605
+   ],
+   [
+    0.04615802991333806,
+    -0.09206170444973381
+   ],
+   [
+    -0.13934238335808885,
+    0.07061274387927927
+   ],
+   [
+    0.11458558674328045,
+    0.03915405167333635
+   ],
+   [
+    0.07915009095302517,
+    -0.18252461763537856
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4217,
+  "target_theta_deg": -11.22,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 7,
+  "condition": "rot0",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.2153774900671585,
+    -0.0830562354931093
+   ],
+   [
+    -0.1570557069159747,
+    -0.20711670114642605
+   ],
+   [
+    0.04615802991333806,
+    -0.09206170444973381
+   ],
+   [
+    -0.13934238335808885,
+    0.07061274387927927
+   ],
+   [
+    0.11458558674328045,
+    0.03915405167333635
+   ],
+   [
+    0.07915009095302517,
+    -0.18252461763537856
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.515,
+  "target_theta_deg": -23.59,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 8,
+  "condition": "rot0",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.2153774900671585,
+    -0.0830562354931093
+   ],
+   [
+    -0.1570557069159747,
+    -0.20711670114642605
+   ],
+   [
+    0.04615802991333806,
+    -0.09206170444973381
+   ],
+   [
+    -0.13934238335808885,
+    0.07061274387927927
+   ],
+   [
+    0.11458558674328045,
+    0.03915405167333635
+   ],
+   [
+    0.07915009095302517,
+    -0.18252461763537856
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6813,
+  "target_theta_deg": -7.68,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 9,
+  "condition": "rot0",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.2153774900671585,
+    -0.0830562354931093
+   ],
+   [
+    -0.1570557069159747,
+    -0.20711670114642605
+   ],
+   [
+    0.04615802991333806,
+    -0.09206170444973381
+   ],
+   [
+    -0.13934238335808885,
+    0.07061274387927927
+   ],
+   [
+    0.11458558674328045,
+    0.03915405167333635
+   ],
+   [
+    0.07915009095302517,
+    -0.18252461763537856
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4949,
+  "target_theta_deg": 8.32,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 10,
+  "condition": "rot0",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.2153774900671585,
+    -0.0830562354931093
+   ],
+   [
+    -0.1570557069159747,
+    -0.20711670114642605
+   ],
+   [
+    0.04615802991333806,
+    -0.09206170444973381
+   ],
+   [
+    -0.13934238335808885,
+    0.07061274387927927
+   ],
+   [
+    0.11458558674328045,
+    0.03915405167333635
+   ],
+   [
+    0.07915009095302517,
+    -0.18252461763537856
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7447,
+  "target_theta_deg": 3.09,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 11,
+  "condition": "rot0",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.2153774900671585,
+    -0.0830562354931093
+   ],
+   [
+    -0.1570557069159747,
+    -0.20711670114642605
+   ],
+   [
+    0.04615802991333806,
+    -0.09206170444973381
+   ],
+   [
+    -0.13934238335808885,
+    0.07061274387927927
+   ],
+   [
+    0.11458558674328045,
+    0.03915405167333635
+   ],
+   [
+    0.07915009095302517,
+    -0.18252461763537856
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.731,
+  "target_theta_deg": -14.38,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 12,
+  "condition": "rot0",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.13973240647923307,
+    -0.22785073542239007
+   ],
+   [
+    -0.20891247889693737,
+    -0.05370630350450796
+   ],
+   [
+    0.08863076374881684,
+    -0.18509251760929288
+   ],
+   [
+    0.1498385053129342,
+    0.04155094172770661
+   ],
+   [
+    0.02986029458323669,
+    -0.10350444673452201
+   ],
+   [
+    -0.14540754831368335,
+    0.05469088877845005
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5393,
+  "target_theta_deg": -24.87,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 13,
+  "condition": "rot0",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.13973240647923307,
+    -0.22785073542239007
+   ],
+   [
+    -0.20891247889693737,
+    -0.05370630350450796
+   ],
+   [
+    0.08863076374881684,
+    -0.18509251760929288
+   ],
+   [
+    0.1498385053129342,
+    0.04155094172770661
+   ],
+   [
+    0.02986029458323669,
+    -0.10350444673452201
+   ],
+   [
+    -0.14540754831368335,
+    0.05469088877845005
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4234,
+  "target_theta_deg": -7.15,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 14,
+  "condition": "rot0",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.13973240647923307,
+    -0.22785073542239007
+   ],
+   [
+    -0.20891247889693737,
+    -0.05370630350450796
+   ],
+   [
+    0.08863076374881684,
+    -0.18509251760929288
+   ],
+   [
+    0.1498385053129342,
+    0.04155094172770661
+   ],
+   [
+    0.02986029458323669,
+    -0.10350444673452201
+   ],
+   [
+    -0.14540754831368335,
+    0.05469088877845005
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7409,
+  "target_theta_deg": -14.39,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 15,
+  "condition": "rot0",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.13973240647923307,
+    -0.22785073542239007
+   ],
+   [
+    -0.20891247889693737,
+    -0.05370630350450796
+   ],
+   [
+    0.08863076374881684,
+    -0.18509251760929288
+   ],
+   [
+    0.1498385053129342,
+    0.04155094172770661
+   ],
+   [
+    0.02986029458323669,
+    -0.10350444673452201
+   ],
+   [
+    -0.14540754831368335,
+    0.05469088877845005
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.78,
+  "target_theta_deg": 3.13,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 16,
+  "condition": "rot0",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.13973240647923307,
+    -0.22785073542239007
+   ],
+   [
+    -0.20891247889693737,
+    -0.05370630350450796
+   ],
+   [
+    0.08863076374881684,
+    -0.18509251760929288
+   ],
+   [
+    0.1498385053129342,
+    0.04155094172770661
+   ],
+   [
+    0.02986029458323669,
+    -0.10350444673452201
+   ],
+   [
+    -0.14540754831368335,
+    0.05469088877845005
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6668,
+  "target_theta_deg": -8.84,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 17,
+  "condition": "rot0",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.13973240647923307,
+    -0.22785073542239007
+   ],
+   [
+    -0.20891247889693737,
+    -0.05370630350450796
+   ],
+   [
+    0.08863076374881684,
+    -0.18509251760929288
+   ],
+   [
+    0.1498385053129342,
+    0.04155094172770661
+   ],
+   [
+    0.02986029458323669,
+    -0.10350444673452201
+   ],
+   [
+    -0.14540754831368335,
+    0.05469088877845005
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 0.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4868,
+  "target_theta_deg": 6.57,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 18,
+  "condition": "rot_up",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.677397918837635,
+    0.7527586070559336
+   ],
+   [
+    -0.6970879838673201,
+    0.44982122792970336
+   ],
+   [
+    -0.5673533414915644,
+    0.39964557286874514
+   ],
+   [
+    -0.4434003901143696,
+    0.6990878777819312
+   ],
+   [
+    -0.3821193540879737,
+    0.5189322204125275
+   ],
+   [
+    -0.5390784452336553,
+    0.6739369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7553,
+  "target_theta_deg": 93.67,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 19,
+  "condition": "rot_up",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.677397918837635,
+    0.7527586070559336
+   ],
+   [
+    -0.6970879838673201,
+    0.44982122792970336
+   ],
+   [
+    -0.5673533414915644,
+    0.39964557286874514
+   ],
+   [
+    -0.4434003901143696,
+    0.6990878777819312
+   ],
+   [
+    -0.3821193540879737,
+    0.5189322204125275
+   ],
+   [
+    -0.5390784452336553,
+    0.6739369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4559,
+  "target_theta_deg": 98.59,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 20,
+  "condition": "rot_up",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.677397918837635,
+    0.7527586070559336
+   ],
+   [
+    -0.6970879838673201,
+    0.44982122792970336
+   ],
+   [
+    -0.5673533414915644,
+    0.39964557286874514
+   ],
+   [
+    -0.4434003901143696,
+    0.6990878777819312
+   ],
+   [
+    -0.3821193540879737,
+    0.5189322204125275
+   ],
+   [
+    -0.5390784452336553,
+    0.6739369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4054,
+  "target_theta_deg": 81.25,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 21,
+  "condition": "rot_up",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.677397918837635,
+    0.7527586070559336
+   ],
+   [
+    -0.6970879838673201,
+    0.44982122792970336
+   ],
+   [
+    -0.5673533414915644,
+    0.39964557286874514
+   ],
+   [
+    -0.4434003901143696,
+    0.6990878777819312
+   ],
+   [
+    -0.3821193540879737,
+    0.5189322204125275
+   ],
+   [
+    -0.5390784452336553,
+    0.6739369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7243,
+  "target_theta_deg": 75.15,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 22,
+  "condition": "rot_up",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.677397918837635,
+    0.7527586070559336
+   ],
+   [
+    -0.6970879838673201,
+    0.44982122792970336
+   ],
+   [
+    -0.5673533414915644,
+    0.39964557286874514
+   ],
+   [
+    -0.4434003901143696,
+    0.6990878777819312
+   ],
+   [
+    -0.3821193540879737,
+    0.5189322204125275
+   ],
+   [
+    -0.5390784452336553,
+    0.6739369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5756,
+  "target_theta_deg": 64.6,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 23,
+  "condition": "rot_up",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.677397918837635,
+    0.7527586070559336
+   ],
+   [
+    -0.6970879838673201,
+    0.44982122792970336
+   ],
+   [
+    -0.5673533414915644,
+    0.39964557286874514
+   ],
+   [
+    -0.4434003901143696,
+    0.6990878777819312
+   ],
+   [
+    -0.3821193540879737,
+    0.5189322204125275
+   ],
+   [
+    -0.5390784452336553,
+    0.6739369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6809,
+  "target_theta_deg": 82.41,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 24,
+  "condition": "rot_up",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.5469437645068908,
+    0.4126225099328415
+   ],
+   [
+    -0.4228832988535739,
+    0.4709442930840253
+   ],
+   [
+    -0.5379382955502662,
+    0.6741580299133381
+   ],
+   [
+    -0.7006127438792792,
+    0.4886576166419112
+   ],
+   [
+    -0.6691540516733363,
+    0.7425855867432805
+   ],
+   [
+    -0.4474753823646215,
+    0.7071500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4217,
+  "target_theta_deg": 78.78,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 25,
+  "condition": "rot_up",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.5469437645068908,
+    0.4126225099328415
+   ],
+   [
+    -0.4228832988535739,
+    0.4709442930840253
+   ],
+   [
+    -0.5379382955502662,
+    0.6741580299133381
+   ],
+   [
+    -0.7006127438792792,
+    0.4886576166419112
+   ],
+   [
+    -0.6691540516733363,
+    0.7425855867432805
+   ],
+   [
+    -0.4474753823646215,
+    0.7071500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.515,
+  "target_theta_deg": 66.41,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 26,
+  "condition": "rot_up",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.5469437645068908,
+    0.4126225099328415
+   ],
+   [
+    -0.4228832988535739,
+    0.4709442930840253
+   ],
+   [
+    -0.5379382955502662,
+    0.6741580299133381
+   ],
+   [
+    -0.7006127438792792,
+    0.4886576166419112
+   ],
+   [
+    -0.6691540516733363,
+    0.7425855867432805
+   ],
+   [
+    -0.4474753823646215,
+    0.7071500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6813,
+  "target_theta_deg": 82.32,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 27,
+  "condition": "rot_up",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.5469437645068908,
+    0.4126225099328415
+   ],
+   [
+    -0.4228832988535739,
+    0.4709442930840253
+   ],
+   [
+    -0.5379382955502662,
+    0.6741580299133381
+   ],
+   [
+    -0.7006127438792792,
+    0.4886576166419112
+   ],
+   [
+    -0.6691540516733363,
+    0.7425855867432805
+   ],
+   [
+    -0.4474753823646215,
+    0.7071500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4949,
+  "target_theta_deg": 98.32,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 28,
+  "condition": "rot_up",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.5469437645068908,
+    0.4126225099328415
+   ],
+   [
+    -0.4228832988535739,
+    0.4709442930840253
+   ],
+   [
+    -0.5379382955502662,
+    0.6741580299133381
+   ],
+   [
+    -0.7006127438792792,
+    0.4886576166419112
+   ],
+   [
+    -0.6691540516733363,
+    0.7425855867432805
+   ],
+   [
+    -0.4474753823646215,
+    0.7071500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7447,
+  "target_theta_deg": 93.09,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 29,
+  "condition": "rot_up",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.5469437645068908,
+    0.4126225099328415
+   ],
+   [
+    -0.4228832988535739,
+    0.4709442930840253
+   ],
+   [
+    -0.5379382955502662,
+    0.6741580299133381
+   ],
+   [
+    -0.7006127438792792,
+    0.4886576166419112
+   ],
+   [
+    -0.6691540516733363,
+    0.7425855867432805
+   ],
+   [
+    -0.4474753823646215,
+    0.7071500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.731,
+  "target_theta_deg": 75.62,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 30,
+  "condition": "rot_up",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.40214926457760986,
+    0.48826759352076693
+   ],
+   [
+    -0.576293696495492,
+    0.41908752110306263
+   ],
+   [
+    -0.4449074823907071,
+    0.7166307637488168
+   ],
+   [
+    -0.6715509417277066,
+    0.7778385053129342
+   ],
+   [
+    -0.526495553265478,
+    0.6578602945832367
+   ],
+   [
+    -0.68469088877845,
+    0.48259245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5393,
+  "target_theta_deg": 65.13,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 31,
+  "condition": "rot_up",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.40214926457760986,
+    0.48826759352076693
+   ],
+   [
+    -0.576293696495492,
+    0.41908752110306263
+   ],
+   [
+    -0.4449074823907071,
+    0.7166307637488168
+   ],
+   [
+    -0.6715509417277066,
+    0.7778385053129342
+   ],
+   [
+    -0.526495553265478,
+    0.6578602945832367
+   ],
+   [
+    -0.68469088877845,
+    0.48259245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4234,
+  "target_theta_deg": 82.85,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 32,
+  "condition": "rot_up",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.40214926457760986,
+    0.48826759352076693
+   ],
+   [
+    -0.576293696495492,
+    0.41908752110306263
+   ],
+   [
+    -0.4449074823907071,
+    0.7166307637488168
+   ],
+   [
+    -0.6715509417277066,
+    0.7778385053129342
+   ],
+   [
+    -0.526495553265478,
+    0.6578602945832367
+   ],
+   [
+    -0.68469088877845,
+    0.48259245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7409,
+  "target_theta_deg": 75.61,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 33,
+  "condition": "rot_up",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.40214926457760986,
+    0.48826759352076693
+   ],
+   [
+    -0.576293696495492,
+    0.41908752110306263
+   ],
+   [
+    -0.4449074823907071,
+    0.7166307637488168
+   ],
+   [
+    -0.6715509417277066,
+    0.7778385053129342
+   ],
+   [
+    -0.526495553265478,
+    0.6578602945832367
+   ],
+   [
+    -0.68469088877845,
+    0.48259245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.78,
+  "target_theta_deg": 93.13,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 34,
+  "condition": "rot_up",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.40214926457760986,
+    0.48826759352076693
+   ],
+   [
+    -0.576293696495492,
+    0.41908752110306263
+   ],
+   [
+    -0.4449074823907071,
+    0.7166307637488168
+   ],
+   [
+    -0.6715509417277066,
+    0.7778385053129342
+   ],
+   [
+    -0.526495553265478,
+    0.6578602945832367
+   ],
+   [
+    -0.68469088877845,
+    0.48259245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6668,
+  "target_theta_deg": 81.16,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 35,
+  "condition": "rot_up",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.40214926457760986,
+    0.48826759352076693
+   ],
+   [
+    -0.576293696495492,
+    0.41908752110306263
+   ],
+   [
+    -0.4449074823907071,
+    0.7166307637488168
+   ],
+   [
+    -0.6715509417277066,
+    0.7778385053129342
+   ],
+   [
+    -0.526495553265478,
+    0.6578602945832367
+   ],
+   [
+    -0.68469088877845,
+    0.48259245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4868,
+  "target_theta_deg": 96.57,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 36,
+  "condition": "rot_down",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.5806020811623649,
+    -0.7547586070559336
+   ],
+   [
+    -0.5609120161326799,
+    -0.45182122792970336
+   ],
+   [
+    -0.6906466585084357,
+    -0.40164557286874514
+   ],
+   [
+    -0.8145996098856303,
+    -0.7010878777819313
+   ],
+   [
+    -0.8758806459120262,
+    -0.5209322204125276
+   ],
+   [
+    -0.7189215547663446,
+    -0.6759369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7553,
+  "target_theta_deg": -86.33,
+  "target_ik_ok": false,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 37,
+  "condition": "rot_down",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.5806020811623649,
+    -0.7547586070559336
+   ],
+   [
+    -0.5609120161326799,
+    -0.45182122792970336
+   ],
+   [
+    -0.6906466585084357,
+    -0.40164557286874514
+   ],
+   [
+    -0.8145996098856303,
+    -0.7010878777819313
+   ],
+   [
+    -0.8758806459120262,
+    -0.5209322204125276
+   ],
+   [
+    -0.7189215547663446,
+    -0.6759369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4559,
+  "target_theta_deg": -81.41,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 38,
+  "condition": "rot_down",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.5806020811623649,
+    -0.7547586070559336
+   ],
+   [
+    -0.5609120161326799,
+    -0.45182122792970336
+   ],
+   [
+    -0.6906466585084357,
+    -0.40164557286874514
+   ],
+   [
+    -0.8145996098856303,
+    -0.7010878777819313
+   ],
+   [
+    -0.8758806459120262,
+    -0.5209322204125276
+   ],
+   [
+    -0.7189215547663446,
+    -0.6759369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4054,
+  "target_theta_deg": -98.75,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 39,
+  "condition": "rot_down",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.5806020811623649,
+    -0.7547586070559336
+   ],
+   [
+    -0.5609120161326799,
+    -0.45182122792970336
+   ],
+   [
+    -0.6906466585084357,
+    -0.40164557286874514
+   ],
+   [
+    -0.8145996098856303,
+    -0.7010878777819313
+   ],
+   [
+    -0.8758806459120262,
+    -0.5209322204125276
+   ],
+   [
+    -0.7189215547663446,
+    -0.6759369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7243,
+  "target_theta_deg": -104.85,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 40,
+  "condition": "rot_down",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.5806020811623649,
+    -0.7547586070559336
+   ],
+   [
+    -0.5609120161326799,
+    -0.45182122792970336
+   ],
+   [
+    -0.6906466585084357,
+    -0.40164557286874514
+   ],
+   [
+    -0.8145996098856303,
+    -0.7010878777819313
+   ],
+   [
+    -0.8758806459120262,
+    -0.5209322204125276
+   ],
+   [
+    -0.7189215547663446,
+    -0.6759369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5756,
+  "target_theta_deg": -115.4,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 41,
+  "condition": "rot_down",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -0.5806020811623649,
+    -0.7547586070559336
+   ],
+   [
+    -0.5609120161326799,
+    -0.45182122792970336
+   ],
+   [
+    -0.6906466585084357,
+    -0.40164557286874514
+   ],
+   [
+    -0.8145996098856303,
+    -0.7010878777819313
+   ],
+   [
+    -0.8758806459120262,
+    -0.5209322204125276
+   ],
+   [
+    -0.7189215547663446,
+    -0.6759369973548756
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6809,
+  "target_theta_deg": -97.59,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 42,
+  "condition": "rot_down",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.7110562354931093,
+    -0.4146225099328415
+   ],
+   [
+    -0.835116701146426,
+    -0.4729442930840253
+   ],
+   [
+    -0.7200617044497337,
+    -0.6761580299133381
+   ],
+   [
+    -0.5573872561207207,
+    -0.49065761664191115
+   ],
+   [
+    -0.5888459483266636,
+    -0.7445855867432805
+   ],
+   [
+    -0.8105246176353784,
+    -0.7091500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4217,
+  "target_theta_deg": -101.22,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 43,
+  "condition": "rot_down",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.7110562354931093,
+    -0.4146225099328415
+   ],
+   [
+    -0.835116701146426,
+    -0.4729442930840253
+   ],
+   [
+    -0.7200617044497337,
+    -0.6761580299133381
+   ],
+   [
+    -0.5573872561207207,
+    -0.49065761664191115
+   ],
+   [
+    -0.5888459483266636,
+    -0.7445855867432805
+   ],
+   [
+    -0.8105246176353784,
+    -0.7091500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.515,
+  "target_theta_deg": -113.59,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 44,
+  "condition": "rot_down",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.7110562354931093,
+    -0.4146225099328415
+   ],
+   [
+    -0.835116701146426,
+    -0.4729442930840253
+   ],
+   [
+    -0.7200617044497337,
+    -0.6761580299133381
+   ],
+   [
+    -0.5573872561207207,
+    -0.49065761664191115
+   ],
+   [
+    -0.5888459483266636,
+    -0.7445855867432805
+   ],
+   [
+    -0.8105246176353784,
+    -0.7091500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6813,
+  "target_theta_deg": -97.68,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 45,
+  "condition": "rot_down",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.7110562354931093,
+    -0.4146225099328415
+   ],
+   [
+    -0.835116701146426,
+    -0.4729442930840253
+   ],
+   [
+    -0.7200617044497337,
+    -0.6761580299133381
+   ],
+   [
+    -0.5573872561207207,
+    -0.49065761664191115
+   ],
+   [
+    -0.5888459483266636,
+    -0.7445855867432805
+   ],
+   [
+    -0.8105246176353784,
+    -0.7091500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4949,
+  "target_theta_deg": -81.68,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 46,
+  "condition": "rot_down",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.7110562354931093,
+    -0.4146225099328415
+   ],
+   [
+    -0.835116701146426,
+    -0.4729442930840253
+   ],
+   [
+    -0.7200617044497337,
+    -0.6761580299133381
+   ],
+   [
+    -0.5573872561207207,
+    -0.49065761664191115
+   ],
+   [
+    -0.5888459483266636,
+    -0.7445855867432805
+   ],
+   [
+    -0.8105246176353784,
+    -0.7091500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7447,
+  "target_theta_deg": -86.91,
+  "target_ik_ok": false,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 47,
+  "condition": "rot_down",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -0.7110562354931093,
+    -0.4146225099328415
+   ],
+   [
+    -0.835116701146426,
+    -0.4729442930840253
+   ],
+   [
+    -0.7200617044497337,
+    -0.6761580299133381
+   ],
+   [
+    -0.5573872561207207,
+    -0.49065761664191115
+   ],
+   [
+    -0.5888459483266636,
+    -0.7445855867432805
+   ],
+   [
+    -0.8105246176353784,
+    -0.7091500909530252
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.731,
+  "target_theta_deg": -104.38,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 48,
+  "condition": "rot_down",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.8558507354223901,
+    -0.49026759352076693
+   ],
+   [
+    -0.6817063035045079,
+    -0.42108752110306263
+   ],
+   [
+    -0.8130925176092928,
+    -0.7186307637488168
+   ],
+   [
+    -0.5864490582722933,
+    -0.7798385053129342
+   ],
+   [
+    -0.731504446734522,
+    -0.6598602945832367
+   ],
+   [
+    -0.5733091112215499,
+    -0.48459245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5393,
+  "target_theta_deg": -114.87,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 49,
+  "condition": "rot_down",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.8558507354223901,
+    -0.49026759352076693
+   ],
+   [
+    -0.6817063035045079,
+    -0.42108752110306263
+   ],
+   [
+    -0.8130925176092928,
+    -0.7186307637488168
+   ],
+   [
+    -0.5864490582722933,
+    -0.7798385053129342
+   ],
+   [
+    -0.731504446734522,
+    -0.6598602945832367
+   ],
+   [
+    -0.5733091112215499,
+    -0.48459245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4234,
+  "target_theta_deg": -97.15,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 50,
+  "condition": "rot_down",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.8558507354223901,
+    -0.49026759352076693
+   ],
+   [
+    -0.6817063035045079,
+    -0.42108752110306263
+   ],
+   [
+    -0.8130925176092928,
+    -0.7186307637488168
+   ],
+   [
+    -0.5864490582722933,
+    -0.7798385053129342
+   ],
+   [
+    -0.731504446734522,
+    -0.6598602945832367
+   ],
+   [
+    -0.5733091112215499,
+    -0.48459245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7409,
+  "target_theta_deg": -104.39,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 51,
+  "condition": "rot_down",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.8558507354223901,
+    -0.49026759352076693
+   ],
+   [
+    -0.6817063035045079,
+    -0.42108752110306263
+   ],
+   [
+    -0.8130925176092928,
+    -0.7186307637488168
+   ],
+   [
+    -0.5864490582722933,
+    -0.7798385053129342
+   ],
+   [
+    -0.731504446734522,
+    -0.6598602945832367
+   ],
+   [
+    -0.5733091112215499,
+    -0.48459245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.78,
+  "target_theta_deg": -86.87,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 52,
+  "condition": "rot_down",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.8558507354223901,
+    -0.49026759352076693
+   ],
+   [
+    -0.6817063035045079,
+    -0.42108752110306263
+   ],
+   [
+    -0.8130925176092928,
+    -0.7186307637488168
+   ],
+   [
+    -0.5864490582722933,
+    -0.7798385053129342
+   ],
+   [
+    -0.731504446734522,
+    -0.6598602945832367
+   ],
+   [
+    -0.5733091112215499,
+    -0.48459245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6668,
+  "target_theta_deg": -98.84,
+  "target_ik_ok": true,
+  "target_visible": false,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 53,
+  "condition": "rot_down",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -0.8558507354223901,
+    -0.49026759352076693
+   ],
+   [
+    -0.6817063035045079,
+    -0.42108752110306263
+   ],
+   [
+    -0.8130925176092928,
+    -0.7186307637488168
+   ],
+   [
+    -0.5864490582722933,
+    -0.7798385053129342
+   ],
+   [
+    -0.731504446734522,
+    -0.6598602945832367
+   ],
+   [
+    -0.5733091112215499,
+    -0.48459245168631665
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": -90.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4868,
+  "target_theta_deg": -83.43,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 54,
+  "condition": "rot_back",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -1.3827586070559335,
+    -0.049397918837634905
+   ],
+   [
+    -1.0798212279297035,
+    -0.06908798386731993
+   ],
+   [
+    -1.0296455728687453,
+    0.06064665850843571
+   ],
+   [
+    -1.329087877781931,
+    0.1845996098856304
+   ],
+   [
+    -1.1489322204125276,
+    0.2458806459120263
+   ],
+   [
+    -1.3039369973548756,
+    0.08892155476634472
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7553,
+  "target_theta_deg": -176.33,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 55,
+  "condition": "rot_back",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -1.3827586070559335,
+    -0.049397918837634905
+   ],
+   [
+    -1.0798212279297035,
+    -0.06908798386731993
+   ],
+   [
+    -1.0296455728687453,
+    0.06064665850843571
+   ],
+   [
+    -1.329087877781931,
+    0.1845996098856304
+   ],
+   [
+    -1.1489322204125276,
+    0.2458806459120263
+   ],
+   [
+    -1.3039369973548756,
+    0.08892155476634472
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4559,
+  "target_theta_deg": -171.41,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 56,
+  "condition": "rot_back",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -1.3827586070559335,
+    -0.049397918837634905
+   ],
+   [
+    -1.0798212279297035,
+    -0.06908798386731993
+   ],
+   [
+    -1.0296455728687453,
+    0.06064665850843571
+   ],
+   [
+    -1.329087877781931,
+    0.1845996098856304
+   ],
+   [
+    -1.1489322204125276,
+    0.2458806459120263
+   ],
+   [
+    -1.3039369973548756,
+    0.08892155476634472
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4054,
+  "target_theta_deg": 171.25,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 57,
+  "condition": "rot_back",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -1.3827586070559335,
+    -0.049397918837634905
+   ],
+   [
+    -1.0798212279297035,
+    -0.06908798386731993
+   ],
+   [
+    -1.0296455728687453,
+    0.06064665850843571
+   ],
+   [
+    -1.329087877781931,
+    0.1845996098856304
+   ],
+   [
+    -1.1489322204125276,
+    0.2458806459120263
+   ],
+   [
+    -1.3039369973548756,
+    0.08892155476634472
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7243,
+  "target_theta_deg": 165.15,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 58,
+  "condition": "rot_back",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -1.3827586070559335,
+    -0.049397918837634905
+   ],
+   [
+    -1.0798212279297035,
+    -0.06908798386731993
+   ],
+   [
+    -1.0296455728687453,
+    0.06064665850843571
+   ],
+   [
+    -1.329087877781931,
+    0.1845996098856304
+   ],
+   [
+    -1.1489322204125276,
+    0.2458806459120263
+   ],
+   [
+    -1.3039369973548756,
+    0.08892155476634472
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5756,
+  "target_theta_deg": 154.6,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 59,
+  "condition": "rot_back",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 22,
+  "scene": "0023_but_tom_bbq_ora_mil_cho",
+  "xy": [
+   [
+    -1.3827586070559335,
+    -0.049397918837634905
+   ],
+   [
+    -1.0798212279297035,
+    -0.06908798386731993
+   ],
+   [
+    -1.0296455728687453,
+    0.06064665850843571
+   ],
+   [
+    -1.329087877781931,
+    0.1845996098856304
+   ],
+   [
+    -1.1489322204125276,
+    0.2458806459120263
+   ],
+   [
+    -1.3039369973548756,
+    0.08892155476634472
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6809,
+  "target_theta_deg": 172.41,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 60,
+  "condition": "rot_back",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -1.0426225099328414,
+    0.0810562354931094
+   ],
+   [
+    -1.1009442930840252,
+    0.2051167011464261
+   ],
+   [
+    -1.3041580299133382,
+    0.09006170444973405
+   ],
+   [
+    -1.118657616641911,
+    -0.07261274387927928
+   ],
+   [
+    -1.3725855867432806,
+    -0.041154051673336293
+   ],
+   [
+    -1.3371500909530252,
+    0.18052461763537875
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4217,
+  "target_theta_deg": 168.78,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 61,
+  "condition": "rot_back",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -1.0426225099328414,
+    0.0810562354931094
+   ],
+   [
+    -1.1009442930840252,
+    0.2051167011464261
+   ],
+   [
+    -1.3041580299133382,
+    0.09006170444973405
+   ],
+   [
+    -1.118657616641911,
+    -0.07261274387927928
+   ],
+   [
+    -1.3725855867432806,
+    -0.041154051673336293
+   ],
+   [
+    -1.3371500909530252,
+    0.18052461763537875
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.515,
+  "target_theta_deg": 156.41,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 62,
+  "condition": "rot_back",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -1.0426225099328414,
+    0.0810562354931094
+   ],
+   [
+    -1.1009442930840252,
+    0.2051167011464261
+   ],
+   [
+    -1.3041580299133382,
+    0.09006170444973405
+   ],
+   [
+    -1.118657616641911,
+    -0.07261274387927928
+   ],
+   [
+    -1.3725855867432806,
+    -0.041154051673336293
+   ],
+   [
+    -1.3371500909530252,
+    0.18052461763537875
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6813,
+  "target_theta_deg": 172.32,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 63,
+  "condition": "rot_back",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -1.0426225099328414,
+    0.0810562354931094
+   ],
+   [
+    -1.1009442930840252,
+    0.2051167011464261
+   ],
+   [
+    -1.3041580299133382,
+    0.09006170444973405
+   ],
+   [
+    -1.118657616641911,
+    -0.07261274387927928
+   ],
+   [
+    -1.3725855867432806,
+    -0.041154051673336293
+   ],
+   [
+    -1.3371500909530252,
+    0.18052461763537875
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4949,
+  "target_theta_deg": -171.68,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 64,
+  "condition": "rot_back",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -1.0426225099328414,
+    0.0810562354931094
+   ],
+   [
+    -1.1009442930840252,
+    0.2051167011464261
+   ],
+   [
+    -1.3041580299133382,
+    0.09006170444973405
+   ],
+   [
+    -1.118657616641911,
+    -0.07261274387927928
+   ],
+   [
+    -1.3725855867432806,
+    -0.041154051673336293
+   ],
+   [
+    -1.3371500909530252,
+    0.18052461763537875
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7447,
+  "target_theta_deg": -176.91,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 65,
+  "condition": "rot_back",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 76,
+  "scene": "0077_bbq_cho_ora_tom_but_mil",
+  "xy": [
+   [
+    -1.0426225099328414,
+    0.0810562354931094
+   ],
+   [
+    -1.1009442930840252,
+    0.2051167011464261
+   ],
+   [
+    -1.3041580299133382,
+    0.09006170444973405
+   ],
+   [
+    -1.118657616641911,
+    -0.07261274387927928
+   ],
+   [
+    -1.3725855867432806,
+    -0.041154051673336293
+   ],
+   [
+    -1.3371500909530252,
+    0.18052461763537875
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.731,
+  "target_theta_deg": 165.62,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 66,
+  "condition": "rot_back",
+  "target": "milk_1",
+  "prompt": "Pick the milk and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -1.1182675935207669,
+    0.22585073542239018
+   ],
+   [
+    -1.0490875211030626,
+    0.05170630350450809
+   ],
+   [
+    -1.3466307637488169,
+    0.18309251760929313
+   ],
+   [
+    -1.407838505312934,
+    -0.04355094172770655
+   ],
+   [
+    -1.2878602945832367,
+    0.10150444673452202
+   ],
+   [
+    -1.1125924516863166,
+    -0.05669088877844994
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.5393,
+  "target_theta_deg": 155.13,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 67,
+  "condition": "rot_back",
+  "target": "bbq_sauce_1",
+  "prompt": "Pick the bbq sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -1.1182675935207669,
+    0.22585073542239018
+   ],
+   [
+    -1.0490875211030626,
+    0.05170630350450809
+   ],
+   [
+    -1.3466307637488169,
+    0.18309251760929313
+   ],
+   [
+    -1.407838505312934,
+    -0.04355094172770655
+   ],
+   [
+    -1.2878602945832367,
+    0.10150444673452202
+   ],
+   [
+    -1.1125924516863166,
+    -0.05669088877844994
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4234,
+  "target_theta_deg": 172.85,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 68,
+  "condition": "rot_back",
+  "target": "chocolate_pudding_1",
+  "prompt": "Pick the chocolate pudding and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -1.1182675935207669,
+    0.22585073542239018
+   ],
+   [
+    -1.0490875211030626,
+    0.05170630350450809
+   ],
+   [
+    -1.3466307637488169,
+    0.18309251760929313
+   ],
+   [
+    -1.407838505312934,
+    -0.04355094172770655
+   ],
+   [
+    -1.2878602945832367,
+    0.10150444673452202
+   ],
+   [
+    -1.1125924516863166,
+    -0.05669088877844994
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.7409,
+  "target_theta_deg": 165.61,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 69,
+  "condition": "rot_back",
+  "target": "orange_juice_1",
+  "prompt": "Pick the orange juice and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -1.1182675935207669,
+    0.22585073542239018
+   ],
+   [
+    -1.0490875211030626,
+    0.05170630350450809
+   ],
+   [
+    -1.3466307637488169,
+    0.18309251760929313
+   ],
+   [
+    -1.407838505312934,
+    -0.04355094172770655
+   ],
+   [
+    -1.2878602945832367,
+    0.10150444673452202
+   ],
+   [
+    -1.1125924516863166,
+    -0.05669088877844994
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.78,
+  "target_theta_deg": -176.87,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 70,
+  "condition": "rot_back",
+  "target": "butter_1",
+  "prompt": "Pick the butter and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -1.1182675935207669,
+    0.22585073542239018
+   ],
+   [
+    -1.0490875211030626,
+    0.05170630350450809
+   ],
+   [
+    -1.3466307637488169,
+    0.18309251760929313
+   ],
+   [
+    -1.407838505312934,
+    -0.04355094172770655
+   ],
+   [
+    -1.2878602945832367,
+    0.10150444673452202
+   ],
+   [
+    -1.1125924516863166,
+    -0.05669088877844994
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.6668,
+  "target_theta_deg": 171.16,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ },
+ {
+  "idx": 71,
+  "condition": "rot_back",
+  "target": "tomato_sauce_1",
+  "prompt": "Pick the tomato sauce and place it in the basket",
+  "layout": 130,
+  "scene": "0131_mil_but_tom_cho_ora_bbq",
+  "xy": [
+   [
+    -1.1182675935207669,
+    0.22585073542239018
+   ],
+   [
+    -1.0490875211030626,
+    0.05170630350450809
+   ],
+   [
+    -1.3466307637488169,
+    0.18309251760929313
+   ],
+   [
+    -1.407838505312934,
+    -0.04355094172770655
+   ],
+   [
+    -1.2878602945832367,
+    0.10150444673452202
+   ],
+   [
+    -1.1125924516863166,
+    -0.05669088877844994
+   ]
+  ],
+  "objects": [
+   "milk_1",
+   "bbq_sauce_1",
+   "chocolate_pudding_1",
+   "orange_juice_1",
+   "butter_1",
+   "tomato_sauce_1"
+  ],
+  "delta_theta_deg": 180.0,
+  "radius_scale": 0.9838,
+  "target_r_m": 0.4868,
+  "target_theta_deg": -173.43,
+  "target_ik_ok": true,
+  "target_visible": true,
+  "d_outside_box_cm": null,
+  "r_from_hole_cm": null
+ }
+]

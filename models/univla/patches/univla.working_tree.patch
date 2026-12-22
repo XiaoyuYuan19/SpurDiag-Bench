@@ -1,0 +1,213 @@
+diff --git a/experiments/robot/libero/run_libero_eval.py b/experiments/robot/libero/run_libero_eval.py
+index 462a5df..8f0426c 100644
+--- a/experiments/robot/libero/run_libero_eval.py
++++ b/experiments/robot/libero/run_libero_eval.py
+@@ -193,6 +193,10 @@ def eval_libero(cfg: GenerateConfig) -> None:
+         # with the suffix "_no_noops" in the dataset name)
+         if cfg.unnorm_key not in model.norm_stats and f"{cfg.unnorm_key}_no_noops" in model.norm_stats:
+             cfg.unnorm_key = f"{cfg.unnorm_key}_no_noops"
++        # SpurDiag: single-key unnorm fallback -- our stats key is the custom dataset name
++        if cfg.unnorm_key not in model.norm_stats and len(model.norm_stats) == 1:
++            cfg.unnorm_key = list(model.norm_stats.keys())[0]
++            print('[UNNORM] using sole norm_stats key: ' + cfg.unnorm_key)
+         assert cfg.unnorm_key in model.norm_stats, f"Action un-norm key {cfg.unnorm_key} not found in VLA `norm_stats`!"
+ 
+     # wrapped_model Get Hugging Face processor
+diff --git a/experiments/robot/openvla_utils.py b/experiments/robot/openvla_utils.py
+index 1704014..4ce35e7 100644
+--- a/experiments/robot/openvla_utils.py
++++ b/experiments/robot/openvla_utils.py
+@@ -42,7 +42,7 @@ def get_vla(cfg):
+ 
+     vla = AutoModelForVision2Seq.from_pretrained(
+         cfg.pretrained_checkpoint,
+-        attn_implementation="flash_attention_2",
++        attn_implementation=os.environ.get("UNIVLA_ATTN", "flash_attention_2"),
+         torch_dtype=torch.bfloat16,
+         load_in_8bit=cfg.load_in_8bit,
+         load_in_4bit=cfg.load_in_4bit,
+diff --git a/prismatic/vla/datasets/__init__.py b/prismatic/vla/datasets/__init__.py
+index 3e972fd..08b28bd 100644
+--- a/prismatic/vla/datasets/__init__.py
++++ b/prismatic/vla/datasets/__init__.py
+@@ -1,5 +1,11 @@
+ from .datasets import DummyDataset, EpisodicRLDSDataset, RLDSBatchTransform, \
+                       RLDSDataset, RLDSBatchTransformVideo, RLDSBatchTransformLatentAction,\
+                       RLDSBatchTransformLIBERO, RLDSBatchTransformLIBERO_withHis
+-from .calvin_dataset import DiskCalvinDataset
+-from .r2r_dataset import DiskR2RDataset
+\ No newline at end of file
++try:
++    from .calvin_dataset import DiskCalvinDataset
++except ImportError:  # optional (CALVIN deps absent on aarch64; unused for LIBERO)
++    DiskCalvinDataset = None
++try:
++    from .r2r_dataset import DiskR2RDataset
++except ImportError:  # optional (R2R deps absent; unused for LIBERO)
++    DiskR2RDataset = None
+\ No newline at end of file
+diff --git a/prismatic/vla/datasets/rlds/oxe/configs.py b/prismatic/vla/datasets/rlds/oxe/configs.py
+index 931e8aa..2240fd9 100644
+--- a/prismatic/vla/datasets/rlds/oxe/configs.py
++++ b/prismatic/vla/datasets/rlds/oxe/configs.py
+@@ -684,6 +684,20 @@ OXE_DATASET_CONFIGS = {
+         "state_encoding": StateEncoding.POS_EULER,
+         "action_encoding": ActionEncoding.EEF_POS,
+     },
++    "spurdiag_oracle_no_noops": {  # SpurDiag oracle pick repair data (= libero_object schema)
++        "image_obs_keys": {"primary": "image", "secondary": None, "wrist": "wrist_image"},
++        "depth_obs_keys": {"primary": None, "secondary": None, "wrist": None},
++        "state_obs_keys": ["EEF_state", None, "gripper_state"],
++        "state_encoding": StateEncoding.POS_EULER,
++        "action_encoding": ActionEncoding.EEF_POS,
++    },
++    "spurdiag_basket_no_noops": {  # SpurDiag place-in-basket holeout repair data (= libero_object schema)
++        "image_obs_keys": {"primary": "image", "secondary": None, "wrist": "wrist_image"},
++        "depth_obs_keys": {"primary": None, "secondary": None, "wrist": None},
++        "state_obs_keys": ["EEF_state", None, "gripper_state"],
++        "state_encoding": StateEncoding.POS_EULER,
++        "action_encoding": ActionEncoding.EEF_POS,
++    },
+     "libero_goal_no_noops": {
+         "image_obs_keys": {"primary": "image", "secondary": None, "wrist": "wrist_image"},
+         "depth_obs_keys": {"primary": None, "secondary": None, "wrist": None},
+diff --git a/prismatic/vla/datasets/rlds/oxe/mixtures.py b/prismatic/vla/datasets/rlds/oxe/mixtures.py
+index 4fc5496..c05d1af 100644
+--- a/prismatic/vla/datasets/rlds/oxe/mixtures.py
++++ b/prismatic/vla/datasets/rlds/oxe/mixtures.py
+@@ -152,6 +152,12 @@ OXE_NAMED_MIXTURES: Dict[str, List[Tuple[str, float]]] = {
+     "libero_object_no_noops": [
+         ("libero_object_no_noops", 1.0),
+     ],
++    "spurdiag_oracle_no_noops": [
++        ("spurdiag_oracle_no_noops", 1.0),
++    ],
++    "spurdiag_basket_no_noops": [
++        ("spurdiag_basket_no_noops", 1.0),
++    ],
+     "libero_goal_no_noops": [
+         ("libero_goal_no_noops", 1.0),
+     ],
+diff --git a/prismatic/vla/datasets/rlds/oxe/transforms.py b/prismatic/vla/datasets/rlds/oxe/transforms.py
+index 47d90b5..b4141d4 100644
+--- a/prismatic/vla/datasets/rlds/oxe/transforms.py
++++ b/prismatic/vla/datasets/rlds/oxe/transforms.py
+@@ -955,6 +955,8 @@ OXE_STANDARDIZATION_TRANSFORMS = {
+     ### LIBERO datasets (modified versions)
+     "libero_spatial_no_noops": libero_dataset_transform,
+     "libero_object_no_noops": libero_dataset_transform,
++    "spurdiag_oracle_no_noops": libero_dataset_transform,
++    "spurdiag_basket_no_noops": libero_dataset_transform,
+     "libero_goal_no_noops": libero_dataset_transform,
+     "libero_10_no_noops": libero_dataset_transform,
+     "libero_10_no_noops_mini": libero_dataset_transform,
+diff --git a/prismatic/vla/datasets/rlds/oxe/utils/droid_utils.py b/prismatic/vla/datasets/rlds/oxe/utils/droid_utils.py
+index 66a55bd..d95a87e 100644
+--- a/prismatic/vla/datasets/rlds/oxe/utils/droid_utils.py
++++ b/prismatic/vla/datasets/rlds/oxe/utils/droid_utils.py
+@@ -3,7 +3,10 @@
+ from typing import Any, Dict
+ 
+ import tensorflow as tf
+-import tensorflow_graphics.geometry.transformation as tfg
++try:
++    import tensorflow_graphics.geometry.transformation as tfg
++except ModuleNotFoundError:  # aarch64 tfg: no wheel; only DROID transforms use it
++    tfg = None
+ 
+ 
+ def rmat_to_euler(rot_mat):
+diff --git a/pyproject.toml b/pyproject.toml
+index 1f9eeee..ad7e050 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -35,7 +35,7 @@ dependencies = [
+     "einops==0.8.1",
+     "ema_pytorch==0.5.1",
+     "gym==0.26.2",
+-    "h5py==3.11.0",
++    "h5py",
+     "huggingface_hub==0.26.1",
+     "hydra-core==1.3.2",
+     "imageio==2.34.2",
+@@ -60,7 +60,6 @@ dependencies = [
+     "setuptools==57.5.0",
+     "tensorflow==2.15.0",
+     "tensorflow_datasets==4.9.3",
+-    "tensorflow_graphics==2021.12.3",
+     "termcolor==3.0.1",
+     "timm==0.9.10",
+     "tokenizers==0.19.1",
+diff --git a/vla-scripts/finetune_libero.py b/vla-scripts/finetune_libero.py
+index 101c4f8..b33f502 100644
+--- a/vla-scripts/finetune_libero.py
++++ b/vla-scripts/finetune_libero.py
+@@ -58,7 +58,7 @@ class ActionDecoder(torch.nn.Module):
+         return action
+ 
+ class Wrapped_Model(torch.nn.Module):
+-    def __init__(self, vla, freeze_vla = False, window_size = 12):
++    def __init__(self, vla, freeze_vla = False, window_size = 12, freeze_action_decoder = False):
+         super().__init__()
+         self.vla = vla
+         self.window_size = window_size
+@@ -67,6 +67,9 @@ class Wrapped_Model(torch.nn.Module):
+         if freeze_vla:
+             self.vla.requires_grad_(False)
+ 
++        if freeze_action_decoder:
++            self.action_decoder.requires_grad_(False)
++
+     def forward(self, batch):
+         with torch.autocast("cuda", dtype=torch.bfloat16):
+             vla_output = self.vla(
+@@ -135,6 +138,7 @@ class FinetuneConfig:
+         
+     # LoRA Arguments
+     freeze_vla: bool = False
++    freeze_action_decoder: bool = False                            # SpurDiag: freeze ACTION head, train VLA-LoRA (frozen-action arm)
+     use_lora: bool = True                                           # Whether to use LoRA fine-tuning
+     lora_rank: int = 32                                             # Rank of LoRA weight matrix
+     lora_dropout: float = 0.0                                       # Dropout applied to LoRA weights
+@@ -201,6 +205,7 @@ def finetune(cfg: FinetuneConfig) -> None:
+         quantization_config=quantization_config,
+         low_cpu_mem_usage=True,
+         trust_remote_code=True,
++        attn_implementation=__import__("os").environ.get("UNIVLA_ATTN", "flash_attention_2"),
+     )
+ 
+ 
+@@ -225,11 +230,32 @@ def finetune(cfg: FinetuneConfig) -> None:
+     # Create Action Tokenizer
+     action_tokenizer = ActionTokenizer(processor.tokenizer)
+ 
+-    wrapped_model = Wrapped_Model(vla = vla, freeze_vla = cfg.freeze_vla, window_size=cfg.window_size).to(device_id)
++    wrapped_model = Wrapped_Model(vla = vla, freeze_vla = cfg.freeze_vla, window_size=cfg.window_size, freeze_action_decoder = cfg.freeze_action_decoder).to(device_id)
++
++    # SpurDiag: init the action head from the pretrained checkpoint (repair from an
++    # already-finetuned VLA). Otherwise ActionDecoder is RANDOM and freezing it is meaningless.
++    _adp = os.path.join(cfg.vla_path, 'action_decoder.pt')
++    if os.path.exists(_adp):
++        wrapped_model.action_decoder.load_state_dict(torch.load(_adp, map_location='cpu'))
++        print('[INIT] loaded pretrained action_decoder head from ' + _adp)
++    else:
++        print('[INIT] WARNING no pretrained action_decoder at ' + _adp + ' -> fresh random init')
+ 
+     
+     trainable_total_params = sum(p.numel() for p in wrapped_model.parameters() if p.requires_grad)
+     print('Total Trainable Params: ', trainable_total_params)
++
++    # --- SpurDiag freeze summary/assert ---
++    _ad = wrapped_model.action_decoder
++    _ad_tr = sum(p.numel() for p in _ad.parameters() if p.requires_grad)
++    _ad_tot = sum(p.numel() for p in _ad.parameters())
++    _vla_tr = sum(p.numel() for p in wrapped_model.vla.parameters() if p.requires_grad)
++    print(f"[FREEZE] action_decoder trainable {_ad_tr}/{_ad_tot} | VLA trainable {_vla_tr} | "
++          f"freeze_vla={cfg.freeze_vla} freeze_action_decoder={cfg.freeze_action_decoder}")
++    if cfg.freeze_action_decoder:
++        assert _ad_tr == 0, "frozen-action requested but action_decoder still trainable!"
++        assert _vla_tr > 0, "frozen-action needs VLA trainable (LoRA)!"
++        print("[FREEZE] MODE=frozen-action -> action_decoder FROZEN, VLA-LoRA trainable")
+     # Wrap VLA in PyTorch DDP Wrapper for Multi-GPU Training
+     wrapped_model = DDP(wrapped_model, device_ids=[device_id], find_unused_parameters=True, gradient_as_bucket_view=True)
+     

@@ -1,0 +1,55 @@
+diff --git a/utils/data_utils.py b/utils/data_utils.py
+index a585825..1ef3896 100755
+--- a/utils/data_utils.py
++++ b/utils/data_utils.py
+@@ -2163,7 +2163,14 @@ class BaseLiberoDataset(Dataset):
+         with open(f"./data_info/{self.dataset_info}.json", 'r') as f:
+             self.episode_info_list = json.load(f)
+             self.episode_list = [f[0] for f in self.episode_info_list]
+-            self.num_step_per_episode = [f[1] - self.max_window_size for f in self.episode_info_list]
++            # Number of complete inclusive windows.  The upstream expression
++            # omitted the final valid start, then reused this count as a frame
++            # boundary in _get_sequences, which truncated nine windows per
++            # episode and injected padded no-op actions.
++            self.num_step_per_episode = [
++                max(0, f[1] - self.max_window_size + 1)
++                for f in self.episode_info_list
++            ]
+             self.num_episode = len(self.episode_list)
+ 
+         self.accumulated_num_step = list(accumulate(self.num_step_per_episode))
+@@ -2244,7 +2251,7 @@ class BaseLiberoDataset(Dataset):
+         window_size: int = 0,
+     ) -> Dict[str, Dict[str, torch.Tensor]]:
+         seq_track_label_dict = {}
+-        if episode["traj_static"] is not None:
++        if episode.get("traj_static") is not None:
+             tracks = episode['traj_static'] # [Nframe, Npoints, 2]
+             visibility = episode['visibility_static'] # [Nframe, Npoints]
+         else:
+@@ -2256,12 +2263,12 @@ class BaseLiberoDataset(Dataset):
+         else:
+             tracks = torch.from_numpy(tracks[seq_idx : seq_idx + window_size])
+             visibility = torch.from_numpy(visibility[seq_idx : seq_idx + window_size])
+-        if episode['traj_gripper'] is not None:
++        if episode.get('traj_gripper') is not None:
+             tracks_gripper = episode['traj_gripper'] # [Nframe, Npoints, 2]
+             visibility_gripper = episode['visibility_gripper'] # [Nframe, Npoints]
+         else:
+-            tracks = episode['tracks_gripper'] # [Nframe, Npoints, 2]
+-            visibility = episode['visibility_gripper'] # [Nframe, Npoints] 
++            tracks_gripper = episode['tracks_gripper'] # [Nframe, Npoints, 2]
++            visibility_gripper = episode['visibility_gripper'] # [Nframe, Npoints] 
+             
+         if window_size == 0 and seq_idx == 0:
+             tracks_gripper = torch.from_numpy(tracks_gripper)
+@@ -2478,7 +2485,8 @@ class BaseLiberoDataset(Dataset):
+         else:
+             start_id = idx
+         num_step_per_episode = self.num_step_per_episode[episode_id]
+-        end_id = min(start_id + window_size, num_step_per_episode)
++        episode_length = self.episode_info_list[episode_id][1]
++        end_id = min(start_id + window_size, episode_length)
+         episode_id = self.episode_list[episode_id]
+         episodes = []
+ 
