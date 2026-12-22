@@ -16,16 +16,24 @@ Create `models/<name>/adapter.py` implementing the policy interface of
 `spurdiag/policy.py`:
 
 ```python
-class Policy:
-    def reset(self, instruction: str) -> None: ...
-    def act(self, obs: dict) -> np.ndarray:  # 7-dof LIBERO action, one step
+from spurdiag.policy import Policy
+
+class MyPolicy(Policy):
+    max_steps = None                      # None = 400; X-VLA sets 800
+    def reset(self) -> None: ...          # start of every episode: clear chunks and history
+    def act(self, obs: dict, instruction: str) -> np.ndarray:  # one 7-dof LIBERO action
         ...
+
+def make_policy(**opts) -> Policy: ...    # called by `python -m spurdiag.runner --model <name>`
 ```
 
-`obs` carries the two LIBERO camera images (`agentview_image`, `robot0_eye_in_hand_image`,
-256×256, already rotated 180° as in the official LIBERO scripts), the proprioceptive
-state, and the step index. If the model predicts action chunks, the adapter buffers
-them and returns one action per call, exactly as the model's official LIBERO client does.
+`obs` is the raw LIBERO observation dict: the two camera images (`agentview_image`,
+`robot0_eye_in_hand_image`, 256×256, **not** rotated; apply the 180° rotation in the
+adapter exactly as the model's official LIBERO script does), `robot0_eef_pos`,
+`robot0_eef_quat`, `robot0_gripper_qpos`. `instruction` is the protocol string
+(`Pick the {object} and place it in the basket`). If the model predicts action chunks,
+the adapter buffers them and returns one action per call, exactly as the model's
+official LIBERO client does.
 
 Copy observation preprocessing, prompt formatting, chunk handling and un-normalization
 from the model's official LIBERO evaluation script. The adapters in `models/*/` do
@@ -37,10 +45,11 @@ VLA-JEPA), the adapter is a client and `eval.sh` starts the server first.
 ## 3. Register the checkpoint
 
 `models/<name>/eval.sh` sets the checkpoint path (or Hugging Face id), the un-normalization
-key and any model flags, then calls the runner:
+key and any model flags (as environment variables or `--opt key=value`), starts a policy
+server if the model has one, then calls the runner:
 
 ```bash
-python -m spurdiag.runner --model <name> --tag base --out results/<name>/base
+python -m spurdiag.runner --model <name> --scenes 0-179 --out results/<name>/base
 ```
 
 ## 4. Run and aggregate

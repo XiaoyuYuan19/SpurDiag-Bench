@@ -4,27 +4,35 @@ Status of the public release. Items are removed when done.
 
 ## Code
 
-- [ ] Merge the twelve `models/<name>/legacy/basket_grid_*.py` clients into
-      `spurdiag/runner.py` + `models/<name>/adapter.py`. They share the episode loop,
-      the layout list, the success test and the result JSON; only observation
-      preprocessing, prompting, chunking and un-normalization differ.
-- [ ] Replace every absolute cluster path (`/scratch/...`, `hf_cache`) by variables from
-      `env.sh` (`SPURDIAG_ROOT`, `<MODEL>_ROOT`, `HF_HOME`).
-- [ ] Translate the remaining non-English comments; remove Slurm account and partition
-      lines from launch scripts (keep one `sbatch` example in `docs/`).
-- [ ] `spurdiag/metrics/`: move the failure decomposition from `legacy/arms.py`,
+- [x] `spurdiag/` package: `layouts.py`, `policy.py`, `runner.py`, `aggregate.py`
+      (from the paper's `basket180.py`; same result JSON schema).
+- [x] Cluster paths replaced by `env.sh` variables; Slurm account lines dropped
+      (`tools/depath.py`). `#SBATCH --output=` lines with `${SPURDIAG_ROOT}` do not expand
+      inside Slurm directives; the legacy launchers are references, not entry points.
+- [ ] `spurdiag/metrics/`: move the failure decomposition from `legacy/arms.py`
+      (needs the per-step object positions of the pos-log hook, `legacy/worker.sh`),
       D_var from `legacy/final_dvar.py`, SR_sel from `legacy/agg_all.py`.
-- [ ] `spurdiag/aggregate.py`: one entry point that prints the `docs/RESULTS.md` row.
-- [ ] `env.sh.template`.
+- [ ] `spurdiag/aggregate.py`: add the failure decomposition once metrics are in.
 
 ## Models
 
-For each of the twelve: `README.md` (upstream, commit, venv, checkpoint, patch, known
-issues), `eval.sh`, `patches/` applied and tested on a fresh clone of the upstream commit.
+Adapter = `models/<name>/adapter.py` implementing `spurdiag.policy.Policy` with a
+`make_policy(**opts)`; written from the paper's client, **not yet run** on a fresh clone.
 
-- [ ] pi0  - [ ] pi05  - [ ] openvla  - [ ] openvla_oft  - [ ] spatial_forcing
-- [ ] univla  - [ ] vla_jepa  - [ ] memoryvla  - [ ] xvla  - [ ] rynnvla
-- [ ] dreamvla  - [ ] flower
+| model | adapter | eval.sh | notes |
+|---|---|---|---|
+| flower | written | legacy stub | |
+| pi0 / pi05 | written | legacy stub | websocket client; eval.sh must start the openpi server |
+| openvla_oft / spatial_forcing | written | legacy stub | transformers fork |
+| rynnvla | written | legacy stub | solver args copied from legacy sbatch |
+| dreamvla | **blocked** | legacy stub | the paper client imports `config.py`, `model_adapter.py`, `observation.py` from the private `experiments/23_dreamvla/`, which is not in git; it is in the Allas archive of `experiments/` (moved 2026-12-19). Restore after the CSC closure. |
+| openvla | todo | legacy stub | from `legacy/basket_grid_openvla_traj.py` |
+| univla | todo | legacy stub | from `legacy/basket_grid_univla_traj.py` (history-action prompt, latent action decoder) |
+| vla_jepa | todo | legacy stub | server + client; `GRIP_MODE` flip/norm |
+| memoryvla | todo | legacy stub | HTTP server + client |
+| xvla | todo | legacy stub | HTTP server + client; `max_steps = 800`, absolute control |
+
+Each `eval.sh` becomes: set env vars → (start server) → `python -m spurdiag.runner`.
 
 ## Fine-tuned checkpoints (Hugging Face)
 
