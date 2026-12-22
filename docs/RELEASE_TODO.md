@@ -23,7 +23,7 @@ Adapter = `models/<name>/adapter.py` implementing `spurdiag.policy.Policy` with 
 | model | adapter | eval.sh | notes |
 |---|---|---|---|
 | flower | written | written | |
-| pi0 / pi05 | written | written | openpi websocket server started by eval.sh |
+| pi0 / pi05 | written | written | openpi websocket server started by eval.sh; **pi05 smoke passed 2026-12-22** (layout 0001 × 6, SR 3/6) |
 | openvla | written | written | |
 | openvla_oft / spatial_forcing | written | written | transformers fork |
 | univla | written | written | **smoke passed 2026-12-22**: layout 0001 × 6 on one GH200 in 4 min 53 s (model load included), SR 1/6, `aggregate` output as expected (`docs/slurm_example.sbatch`) |
