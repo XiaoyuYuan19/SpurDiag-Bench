@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""exp47 #14 — RynnVLA-002 在 SpurDiag-Bench 180x6 上的 base eval。
+"""exp47 — RynnVLA-002 base eval on SpurDiag-Bench 180x6.
 
-场景/判据/MAX_STEPS 走 common/basket180.py；模型侧（图像预处理、his 历史、
-状态拼接、动作反归一化）逐行照抄官方 `eval_solver_libero_continous_w_state.py`
-的 rollout 内循环，不自造。这里不打文本补丁，直接把官方模块当库 import。
+Scenes / success criterion / MAX_STEPS come from common/basket180.py; the model side (image preprocessing, `his` history,
+state concatenation, action de-normalisation) copies line by line the rollout inner loop of the official
+`eval_solver_libero_continous_w_state.py`, nothing home-made. No text patches here; the official module is imported as a library.
 
-命令行参数和官方 eval sh 一致（Solver.get_args_parser 解析）。
+Command-line arguments are the same as the official eval sh (parsed by Solver.get_args_parser).
 env: SCENE_IDXS / JSON_DIR / RYNNVLA_ROOT / SPURDIAG_ROOT
 """
 import importlib.util

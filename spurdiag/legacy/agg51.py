@@ -1,8 +1,8 @@
-"""exp51 #6/#7: 17 臂 180x6 同源出数。SR / D_var(正文口径 xyz 三列) / 失败四类,全部来自 out/<tag>/。
-失败判定逐字复用 50_sel_all_models/agg_all.py(load_arm/classify/summarize),只把数据目录换成录制时记的位置。
-D_var 逐字复用 40_faktual_baseline/final_dvar.py 的 groups/H_exp + norot_dvar.py 的 path3。
-π0.5 三臂原本就是 180x6,照旧读 exp49 的数据,一并列出。
-输出: agg51.json + 屏幕表(含与旧值对比)。"""
+"""exp51: 17 arms, 180x6, all numbers from one source. SR / D_var (main-text protocol, xyz 3 columns) / four failure classes, all from out/<tag>/.
+Failure classification reuses 50_sel_all_models/agg_all.py verbatim (load_arm/classify/summarize), only the data dir is swapped to the positions recorded during replay.
+D_var reuses groups/H_exp from 40_faktual_baseline/final_dvar.py and path3 from norot_dvar.py verbatim.
+The three pi0.5 arms were already 180x6; they read the exp49 data as before and are listed alongside.
+Output: agg51.json + table on screen (with comparison to the old values)."""
 import glob, json, math, os, sys
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(D)
@@ -33,29 +33,29 @@ def mcnemar(b, c):
     k = min(b, c)
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
 
-# 旧值(表 3 与失败图),只用于对比
+# old values (Table 3 and failure figure), for comparison only
 OLD_SR = {"OpenVLA": (11.1, None, 58.0), "UniVLA": (12.2, 57.9, 83.7), "X-VLA": (14.1, 24.9, 25.6),
           "pi0": (15.6, 87.1, 89.1), "MemoryVLA": (14.0, 66.0, 59.2), "VLA-JEPA": (16.2, 48.1, 70.1)}
 OLD_DV = {(x["model"], x["arm"]): x["expH_3col"] for x in json.load(open(f"{E}/40_faktual_baseline/norot_dvar.json"))}
-OLD_DV[("VLA-JEPA", "base")] = 2.52   # 表 3 用的是 gflip 版
+OLD_DV[("VLA-JEPA", "base")] = 2.52   # Table 3 used the gflip version
 AI = {"base": 0, "frzact": 1, "oracle": 2}
 
 res, succ = [], {}
 for tag, (model, arm, env) in ARMS.items():
     O = f"{RUN}/{tag}"; isd = model != "X-VLA"
-    # --- 覆盖 ---
+    # --- coverage ---
     js = {}
     for f in glob.glob(f"{O}/r/*.json"):
         for x in json.load(open(f)):
             if x.get("init", 0) == 0: js[(x["scene"], x["target"])] = bool(x["final_in"])
     npz = sorted(glob.glob(f"{O}/pos/*.npz")); nact_dirs = len(glob.glob(f"{O}/r_action_files/*/*.npy"))
-    # --- 失败分解(复用 agg_all) ---
+    # --- failure breakdown (reuses agg_all) ---
     r = dict(model=model, arm=arm, refdir=(None if model == "X-VLA" else f"{O}/r"),
              maxsteps=800 if model == "X-VLA" else 400, succ_from_len=False)
     A.replay_dir = lambda rr, _p=f"{O}/pos": _p
     rs, gate = A.load_arm(r)
     if not rs:
-        print("[缺数据]", tag); continue
+        print("[missing data]", tag); continue
     s = A.summarize(r, rs, None, gate, f"{model}/{arm}")
     for x in ("eef", "grip", "objs"): pass
     succ[tag] = {(x["scene"], x["target"]): x["final_in"] for x in rs}
@@ -67,7 +67,7 @@ for tag, (model, arm, env) in ARMS.items():
              old_SR=OLD_SR[model][AI[arm]], old_Dvar=OLD_DV.get((model, arm)))
     res.append(s)
 
-# McNemar 相邻臂(base->frozen->unfrozen,OpenVLA base->unfrozen)
+# McNemar between adjacent arms (base->frozen->unfrozen, OpenVLA base->unfrozen)
 by = {}
 for s in res: by.setdefault(s["model"], {})[s["arm"]] = s
 for m, d in by.items():
@@ -79,7 +79,7 @@ for m, d in by.items():
         d[a1]["mcnemar_vs_prev"] = dict(prev=a0, gain=b, loss=c, n=len(keys), p=mcnemar(b, c))
 
 print("%-18s %5s %4s %4s %4s | %6s %15s %6s | %6s %6s %5s | %6s %6s %6s %6s | %s" % (
-    "臂", "n", "json", "npz", "act", "SR%", "95%CI", "旧SR", "Dvar", "旧Dvar", "组", "succ", "wrong", "nogr", "nopl", "门(json=npz)"))
+    "arm", "n", "json", "npz", "act", "SR%", "95%CI", "oldSR", "Dvar", "oldDv", "grp", "succ", "wrong", "nogr", "nopl", "gate(json=npz)"))
 for s in res:
     c = s["cls"]
     print("%-18s %5d %4d %4d %4d | %6.1f  [%5.1f,%5.1f] %6s | %6.2f %6s %5d | %6.3f %6.3f %6.3f %6.3f | %d/%d" % (
@@ -91,4 +91,4 @@ for s in res:
     if "mcnemar_vs_prev" in s:
         m = s["mcnemar_vs_prev"]; print(f"  McNemar {s['tag']} vs {m['prev']}: +{m['gain']} -{m['loss']} (n={m['n']}) p={m['p']:.3g}")
 json.dump(res, open(f"{D}/agg51.json", "w"), indent=1, ensure_ascii=False, default=float)
-print("写入", f"{D}/agg51.json")
+print("wrote", f"{D}/agg51.json")

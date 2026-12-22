@@ -1,6 +1,6 @@
-"""汇总 180x6 结果目录，打印 plain SR。口径见 PROTOCOL.md。
+"""Aggregate 180x6 result directories and print plain SR. Protocol: see PROTOCOL.md.
 
-用法: python3 common/sr180_agg.py <dir> [<dir> ...]
+usage: python3 common/sr180_agg.py <dir> [<dir> ...]
 """
 import json, glob, os, sys
 

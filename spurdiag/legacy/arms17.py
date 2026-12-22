@@ -1,5 +1,5 @@
-"""exp51: 17 臂注册表。权重逐条与表 3 的 SR 同源(看板 projects/7 说明表,2026-09-26 核过日志)。
-用法: python3 arms17.py <tag>  -> 打印 shell 变量;  python3 arms17.py --list -> 列出全部 tag"""
+"""exp51: registry of the 17 arms. Each weight is the same source as the SR in Table 3 (logs checked 2026-09-26).
+usage: python3 arms17.py <tag>  -> print shell variables;  python3 arms17.py --list -> list all tags"""
 import os
 import sys
 SB = os.environ["SPURDIAG_ROOT"]

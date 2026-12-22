@@ -1,17 +1,17 @@
-"""七个模型的 D_var，两处修正后重算。FAKTUAL 原论文口径 (arXiv 2603.11634)。
+"""D_var of the seven models, recomputed after two corrections. Original FAKTUAL paper protocol (arXiv 2603.11634).
 
-口径：K_ii=1 余弦 -> rho=K/n -> H=-Tr(rho ln rho) 纳特。无 /log n、无 alpha^k。
-      n=6 固定（同场景 6 个目标，全部 rollout 不按成功筛）。截断深度 L=3，附加时间坐标。
+Protocol: K_ii=1 cosine -> rho=K/n -> H=-Tr(rho ln rho) in nats. No /log n, no alpha^k.
+      n=6 fixed (6 targets of the same scene, all rollouts, not filtered by success). Truncation depth L=3, time coordinate appended.
 
-两处修正：
-  1) 路径只用运动 6 列，排除夹爪列。实测夹爪列占路径幅度 80~91%（见 gripdom.log），
-     且它是二值指令、cumsum 无物理意义；base 反复开合（3.7~42 次 vs 微调 1.4~7.5）
-     的差异会被当成"轨迹多样性"。
-  2) 路径减去自身起点。X-VLA 输出绝对位姿，basepoint 接的"原点->起点"一跳模长 3.1，
-     而真实运动幅度仅 0.32，公共前缀主导签名致余弦全 0.995。对增量模型无影响。
+Two corrections:
+  1) The path uses only the 6 motion columns; the gripper column is excluded. Measured: the gripper column accounts for 80~91% of the path magnitude (see gripdom.log),
+     and it is a binary command whose cumsum has no physical meaning; the difference between base opening/closing repeatedly (3.7~42 times vs 1.4~7.5 fine-tuned)
+     would be counted as "trajectory diversity".
+  2) The path is shifted by its own start point. X-VLA outputs absolute poses; the "origin -> start" hop added by basepoint has norm 3.1
+     while the real motion range is only 0.32, so the shared prefix dominates the signature and all cosines are 0.995. No effect on delta models.
 
-增量动作模型：路径 = cumsum(动作[:, :6])；绝对位姿模型(X-VLA)：路径 = 动作[:, :6]。
-两者都再减起点。
+Delta-action models: path = cumsum(action[:, :6]); absolute-pose model (X-VLA): path = action[:, :6].
+Both are then shifted by the start point.
 """
 import numpy as np, glob, os, json, pickle, collections, sys
 sys.path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/31_dvar")
@@ -58,7 +58,7 @@ def H_exp(paths):
 def make_path(a, is_delta):
     x = a[:, :6]
     p = np.cumsum(x, 0) if is_delta else x
-    return p - p[0]                      # 减起点
+    return p - p[0]                      # subtract start point
 
 
 def groups(d):
@@ -90,17 +90,17 @@ def demo_v1(n=30):
 
 
 if __name__ == "__main__":
-    print("D_var 最终版：FAKTUAL 原论文口径 + 去夹爪列 + 路径减起点")
-    print("n=6 固定（同场景 6 目标，全部 rollout），L=3，无 alpha，无 /log n\n")
+    print("D_var final version: original FAKTUAL paper protocol + gripper column removed + path shifted by start point")
+    print("n=6 fixed (6 targets of the same scene, all rollouts), L=3, no alpha, no /log n\n")
     print("%-11s %-7s | %8s %8s %8s | %6s %s" % (
-        "模型", "臂", "H(nat)", "exp(H)", "余弦K", "场景数", "备注"))
+        "model", "arm", "H(nat)", "exp(H)", "cosK", "scenes", "note"))
     print("-" * 82)
     rows = []
 
 
     def do(tag, arm, G, isd, note=""):
         if not G:
-            print("%-11s %-7s | 无数据" % (tag, arm)); return
+            print("%-11s %-7s | no data" % (tag, arm)); return
         v = [H_exp([make_path(a, isd) for a in g]) for g in G]
         h, e, k = (np.mean([x[i] for x in v]) for i in range(3))
         print("%-11s %-7s | %8.3f %8.2f %8.3f | %6d %s" % (tag, arm, h, e, k, len(G), note), flush=True)
@@ -108,11 +108,11 @@ if __name__ == "__main__":
                          n_groups=len(G), is_delta=bool(isd)))
 
 
-    do("demo v1", "真值", demo_v1(), True, "6 个不同目标各一条")
+    do("demo v1", "gt", demo_v1(), True, "6 distinct targets, one each")
     print("-" * 82)
     for name, isd, arms in M:
         for arm, d in arms:
-            do(name, arm, groups(d), bool(isd), "绝对位姿" if not isd else "")
+            do(name, arm, groups(d), bool(isd), "abs pose" if not isd else "")
         print("-" * 82)
     json.dump(rows, open(f"{E}/40_faktual_baseline/final_dvar.json", "w"), indent=1)
-    print("\n写入 final_dvar.json")
+    print("\nwrote final_dvar.json")

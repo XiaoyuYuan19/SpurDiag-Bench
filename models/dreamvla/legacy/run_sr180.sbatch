@@ -1,6 +1,6 @@
 #!/bin/bash
-# exp47 #17 — DreamVLA 的 180x6 base eval。
-# 用法: sbatch --export=ALL,TAG=base
+# exp47 — DreamVLA 180x6 base eval.
+# usage: sbatch --export=ALL,TAG=base
 #SBATCH --job-name=o47-sr180-dv
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
@@ -25,7 +25,7 @@ export SB="$ROOT"
 export DREAMVLA_ROOT DREAMVLA_ASSETS
 mkdir -p "$JSON_DIR" "$EXP/logs"
 
-# libero 在 dreamvla env 里是 editable 装的，别把它的源码目录再塞进 PYTHONPATH（见 #16）
+# libero is an editable install in the dreamvla env; do not put its source dir on PYTHONPATH again
 export PYTHONPATH="$DREAMVLA_ROOT"
 export MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=0
 export TF_CPP_MIN_LOG_LEVEL=2 TOKENIZERS_PARALLELISM=false WANDB_MODE=offline

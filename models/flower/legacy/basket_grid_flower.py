@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""exp47 #20 — FLOWER 在 SpurDiag-Bench 180x6 上的 base eval。
+"""exp47 — FLOWER base eval on SpurDiag-Bench 180x6.
 
-场景/判据/MAX_STEPS 走 common/basket180.py（和表 2 七个模型同一把尺子）；
-观测预处理、CLIP 任务嵌入、动作输出全部走 FLOWER 自己官方的 `EvaluateLibero`
-方法，不自造——包括「不翻转图像」这一点，那是 FLOWER 官方 eval 的约定。
+Scenes / success criterion / MAX_STEPS come from common/basket180.py (same yardstick as the seven models in Table 2);
+observation preprocessing, CLIP task embedding and action output all go through FLOWER's own official `EvaluateLibero`
+methods, nothing home-made -- including "no image flip", which is the convention of the official FLOWER eval.
 
 env: SCENE_IDXS / JSON_DIR / CKPT_DIR / FLOWER_ROOT / SPURDIAG_ROOT
 """
@@ -26,7 +26,7 @@ from libero.lifelong.utils import get_task_embs  # noqa: E402
 
 
 class FlowerPolicy:
-    """把 FLOWER 的 model.step 包成 basket180 要的 reset()/act() 两个方法。"""
+    """Wrap FLOWER model.step into the reset()/act() interface expected by basket180."""
 
     def __init__(self, model, ev, embs):
         self.model, self.ev, self.embs = model, ev, embs
@@ -69,7 +69,7 @@ def main():
     )
     ev.setup()
 
-    # 我们的 6 条指令要用 FLOWER 同一套 CLIP 编码器嵌入
+    # our 6 instructions must be embedded with the same CLIP encoder FLOWER uses
     instrs = [basket180.instruction_for(t) for t in basket180.PB6]
     embs = get_task_embs(ev.cfg, instrs)
     emb_by_text = {s: embs[i] for i, s in enumerate(instrs)}

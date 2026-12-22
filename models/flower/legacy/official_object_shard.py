@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""exp47 #19 — FLOWER 官方 LIBERO-Object，一个 task 一片。
+"""exp47 — FLOWER official LIBERO-Object, one task per shard.
 
-不改 backbone/flower：直接用它的 `get_default_mode_and_env` + `EvaluateLibero`，
-只把 `all_tasks` 收成单个 task，并绕开官方 `start()` 里那个无条件的 wandb.log
-（log_wandb=False 时它照样调，会崩）。判据是官方 `evaluate_task` 返回的 success_rate。
+backbone/flower untouched: use its `get_default_mode_and_env` + `EvaluateLibero` directly,
+only narrow `all_tasks` to a single task and bypass the unconditional wandb.log in the official `start()`
+(it is still called with log_wandb=False and crashes). Criterion is the success_rate returned by the official `evaluate_task`.
 
 env: TASK_ID / OUT_JSON_DIR / N_EVAL(=50) / CKPT_DIR / FLOWER_ROOT
-     LOAD_PRETRAINED  ("1"/"0")，默认 1 = 不覆盖 checkpoint 自带的 config
+     LOAD_PRETRAINED  ("1"/"0"), default 1 = do not override the config shipped with the checkpoint
 """
 import json
 import os
@@ -70,7 +70,7 @@ def main():
         device=device,
     )
     ev.setup()
-    ev.all_tasks = [task_id]          # 只跑这一片
+    ev.all_tasks = [task_id]          # run only this shard
     print(f"task_id={task_id} name={ev.task_names[task_id]} n_eval={n_eval} "
           f"overwrite={OmegaConf.to_yaml(OmegaConf.create(overwrite))}", flush=True)
 

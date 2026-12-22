@@ -55,7 +55,7 @@ class Args:
     viddir: str = "videos_grid"
 
 
-__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: record object positions during replay; no-op unless POSLOG_DIR is set
 PL = poslog.PosLog()
 
 def _basket_box(sim):

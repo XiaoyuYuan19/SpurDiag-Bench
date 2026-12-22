@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""exp47 #13 — RynnVLA-002 官方 LIBERO-Object，一个 task 一片。
+"""exp47 — RynnVLA-002 official LIBERO-Object, one task per shard.
 
-沿用 exp39 gateA_eval.py 的做法：不改 backbone，只在源码文本上打三处补丁——
-  1. 把 task 循环限制到单个 TASK_ID（原本是 range(num_tasks_in_suite)）
-  2. episode 数用 N_TRIALS（官方硬编码 50，默认就用 50 = 官方口径）
-  3. 每个 task 跑完后写一份 json（官方只 print）
-判据依然是官方的 `done`，我们不碰。
+Same approach as exp39 gateA_eval.py: backbone untouched, only three text patches on the source:
+  1. restrict the task loop to a single TASK_ID (originally range(num_tasks_in_suite))
+  2. number of episodes from N_TRIALS (official hard-codes 50; default 50 = official protocol)
+  3. write a json after each task (official only prints)
+The criterion is still the official `done`; we do not touch it.
 
 env: TASK_ID / OUT_JSON_DIR / N_TRIALS(=50) / RYNNVLA_ROOT
-CWD 必须是 rynnvla-002/evals_libero，官方硬编码的 ../ckpts/... 才解析得到。
+CWD must be rynnvla-002/evals_libero so that the official hard-coded ../ckpts/... resolves.
 """
 import os
 from pathlib import Path

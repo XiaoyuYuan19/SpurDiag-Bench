@@ -1,7 +1,7 @@
 #!/bin/bash
-# exp47 #12 / #23 — OpenVLA-OFT 与 Spatial-Forcing 的 180x6 base eval。
-# 复用 exp38 的 basket_grid_oft.py（不改那个文件），结果落到 47 的 results 下。
-# 用法: sbatch --export=ALL,MODEL=oft|spatialforcing,CKPT_SRC=<dir>,TAG=base[,USE_PROPRIO=..]
+# exp47 — OpenVLA-OFT and Spatial-Forcing 180x6 base eval.
+# Reuses basket_grid_oft.py from exp38 (that file is not modified); results go under exp47 results.
+# usage: sbatch --export=ALL,MODEL=oft|spatialforcing,CKPT_SRC=<dir>,TAG=base[,USE_PROPRIO=..]
 #SBATCH --job-name=o47-sr180
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
@@ -24,7 +24,7 @@ SH=${SLURM_ARRAY_TASK_ID:-0}
 S=$(( SH * 5 ))
 export SCENE_IDXS=$(seq -s, $S $((S+4)))
 
-# 每片一份 checkpoint view：官方 loader 会改写 config.json 的 auto_map，多片同目录会打架。
+# one checkpoint view per shard: the official loader rewrites auto_map in config.json, so shards sharing a dir would clash.
 V="$EXP/views/sr180_${MODEL}_${TAG}_$SH"
 rm -rf "$V"; mkdir -p "$V"
 for f in "$CKPT_SRC"/*; do
@@ -37,8 +37,8 @@ for f in "$CKPT_SRC"/*; do
 done
 
 VENV="$ROOT/backbone/univla/.venv"; PY="$VENV/bin/python"
-# 见 #25：OFT 的 parallel decoding 需要 moojink transformers fork 的双向 attn。
-# TF_FORK=1 时前置 fork 的 src，只影响本作业，不动任何 venv。
+# OFT parallel decoding needs the bidirectional attention from the moojink transformers fork.
+# With TF_FORK=1 the fork src is prepended; this affects only this job and touches no venv.
 TF_PREFIX=""
 if [ "${TF_FORK:-0}" = 1 ]; then TF_PREFIX="$EXP/transformers_oft_fork/src:"; fi
 export PYTHONPATH="${TF_PREFIX}$ROOT/backbone/openvla-oft:$ROOT/backbone/openvla-oft/_deps:$ROOT/backbone/openvla/_deps:$OPENPI_ROOT/third_party/libero${PYTHONPATH:+:$PYTHONPATH}"

@@ -1,18 +1,18 @@
-"""FAKTUAL 原论文口径的 baseline（arXiv 2603.11634, Sirigiri et al.）。
+"""Baseline under the original FAKTUAL paper protocol (arXiv 2603.11634, Sirigiri et al.).
 
-严格按论文公式，不加我们自己的东西：
-    k^sig(x,y) = <phi(x), phi(y)>         截断签名内积
-    K in R^{n x n},  K_ii = 1              余弦（对角归一）
-    H = -Tr( (K/n) ln (K/n) )              von Neumann 熵，单位 nat
-论文里没有的、本脚本一律不做：
-    - 不除 log n（我们之前压到 [0,1] 是自己加的）
-    - 不加 alpha^k 层权重（论文靠签名天然的阶乘衰减）
-    - 不做路径尺度/弧长归一化（论文没有）
-论文里有的、照做：
-    - 附加单调时间坐标（Section V: "appending a monotone 'time' coordinate"）
-    - 固定集合大小（Definition 5 只在 |D_m| = m 下比较）-> 本脚本全部用 n=6
-一并报 exp(H) = 有效轨迹条数，以及 H/ln(6) 便于和我们旧的 D_var 对照。
-basepoint 两种都报（论文未提及，签名本身只依赖增量）。
+Strictly the paper formulas, nothing of our own added:
+    k^sig(x,y) = <phi(x), phi(y)>         truncated signature inner product
+    K in R^{n x n},  K_ii = 1              cosine (diagonal normalised)
+    H = -Tr( (K/n) ln (K/n) )              von Neumann entropy, in nats
+Not in the paper, so not done by this script:
+    - no division by log n (our earlier squashing to [0,1] was our own addition)
+    - no alpha^k level weights (the paper relies on the natural factorial decay of the signature)
+    - no path scale / arc-length normalisation (not in the paper)
+In the paper, so done as is:
+    - append a monotone time coordinate (Section V: "appending a monotone 'time' coordinate")
+    - fixed set size (Definition 5 only compares at |D_m| = m) -> this script uses n=6 throughout
+Also reports exp(H) = effective number of trajectories, and H/ln(6) for comparison with our old D_var.
+Both basepoint settings are reported (not mentioned in the paper; the signature itself depends only on increments).
 """
 import numpy as np, glob, os, re, json, pickle, collections, sys
 sys.path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/31_dvar")
@@ -22,7 +22,7 @@ from analysis.signature import path_signature
 SB = os.environ["SPURDIAG_ROOT"]
 DV = SB + "/experiments/24_univla/dvar_actions"
 OUT = SB + "/experiments/40_faktual_baseline"
-N_FIX = 6                      # 固定集合大小（论文 Definition 5）
+N_FIX = 6                      # fixed set size (paper Definition 5)
 DEPTHS = (2, 3)
 ARMS = [("v1 base", "base_action_files"), ("v1 frzact", "frzact30k_action_files"),
         ("v1 oracle", "oracle30k_action_files"), ("v2 frzact", "frzact_v2_action_files"),
@@ -30,7 +30,7 @@ ARMS = [("v1 base", "base_action_files"), ("v1 frzact", "frzact30k_action_files"
 
 
 def H_nats(paths, depth, basepoint):
-    """论文式子：K 对角归一 -> rho = K/n -> H = -Tr(rho ln rho)，单位 nat。"""
+    """Paper formula: K diagonal-normalised -> rho = K/n -> H = -Tr(rho ln rho), in nats."""
     S = np.stack([path_signature(p, depth, time_aug=True, basepoint=basepoint) for p in paths])
     nrm = np.linalg.norm(S, axis=1, keepdims=True)
     X = S / np.where(nrm > 0, nrm, 1.0)          # K_ii = 1
@@ -74,7 +74,7 @@ def demo_groups(ver, n=30):
                 by[m.group(1)].setdefault(m.group(2), r["actions"].astype(np.float64))
         ks = sorted(k for k, v in by.items() if len(v) == N_FIX)[:n]
         return [[by[k][t] for t in sorted(by[k])] for k in ks]
-    rng = np.random.default_rng(0)          # v1 每 scene 只 1 目标 -> 用"6 个不同目标"各一条
+    rng = np.random.default_rng(0)          # v1 has only 1 target per scene -> use "6 distinct targets", one each
     by = collections.defaultdict(list)
     for r in recs:
         by[r["target"]].append(r["actions"].astype(np.float64))
@@ -95,9 +95,9 @@ rows = []
 for bp in (True, False):
     print("\n########## basepoint=%s ##########" % bp, flush=True)
     for depth in DEPTHS:
-        print("\n=== 截断深度 L=%d, n=%d 固定 ===" % (depth, N_FIX), flush=True)
+        print("\n=== truncation depth L=%d, n=%d fixed ===" % (depth, N_FIX), flush=True)
         print("%-11s %-6s %7s %7s %8s %8s %7s" % (
-            "集合", "段", "H(nat)", "exp(H)", "H/ln6", "余弦K", "组数"), flush=True)
+            "set", "seg", "H(nat)", "exp(H)", "H/ln6", "cosK", "groups"), flush=True)
         for tag, G in SETS:
             for w in ("full", "reach", "post"):
                 hs, ks = [], []
@@ -118,4 +118,4 @@ for bp in (True, False):
                                  K_mean=k, n_groups=len(hs), n_fixed=N_FIX))
 os.makedirs(OUT, exist_ok=True)
 json.dump(rows, open(OUT + "/results.json", "w"), indent=1)
-print("\n写入", OUT + "/results.json", flush=True)
+print("\nwrote", OUT + "/results.json", flush=True)

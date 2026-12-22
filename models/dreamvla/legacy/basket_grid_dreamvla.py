@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""exp47 #17 — DreamVLA 在 SpurDiag-Bench 180x6 上的 base eval。
+"""exp47 — DreamVLA base eval on SpurDiag-Bench 180x6.
 
-复用 `23_dreamvla` 的模型侧组件（`DreamVLAPolicy` / `libero_obs_to_dreamvla`），
-但**判据走 exp47 的 `common/basket180.py`**，和另外四个模型同一把尺子。
+Reuses the model-side components of `23_dreamvla` (`DreamVLAPolicy` / `libero_obs_to_dreamvla`),
+but **the success criterion comes from exp47 `common/basket180.py`**, the same yardstick as the other four models.
 
-⚠️ 与 `23_dreamvla/rollout_grid.py` 的区别（故意的，不是 bug）：
-  - 它一旦某步 contained 就 break 并记 success，等价于我们的 `ever_in`；
-    我们报的是 **`final_in`**（末态在筐内），所以这里跑满 MAX_STEPS 不提前退出。
-  - 它 max_steps 默认 600，我们协议是 400。
-  - 它的 seed 是 `base + (scene*6+target)*n_init + init`，我们是固定 SEED=7（与
-    basket_grid_oft.py 一致）。
-指令串两边相同（`config.PROMPTS` == `basket180.instruction_for`），已核对。
+Differences from `23_dreamvla/rollout_grid.py` (intentional, not bugs):
+  - It breaks and records success as soon as a step is `contained`, i.e. our `ever_in`;
+    we report **`final_in`** (in the basket at the final state), so here we run the full MAX_STEPS without early exit.
+  - Its max_steps defaults to 600; our protocol is 400.
+  - Its seed is `base + (scene*6+target)*n_init + init`; ours is fixed SEED=7 (same as
+    basket_grid_oft.py).
+The instruction strings are identical on both sides (`config.PROMPTS` == `basket180.instruction_for`), verified.
 
 env: SCENE_IDXS / JSON_DIR / DREAMVLA_ROOT / DREAMVLA_ASSETS / SPURDIAG_ROOT
 """
@@ -19,7 +19,7 @@ import sys
 
 import torch
 
-# torch>=2.6 的 weights_only 默认值打不开 DreamVLA 的 .pth（见 dreamvla/official_object_shard.py）
+# the torch>=2.6 weights_only default cannot open DreamVLA .pth files (see dreamvla/official_object_shard.py)
 _torch_load = torch.load
 torch.load = lambda *a, **k: _torch_load(*a, **{**k, "weights_only": False})
 
@@ -57,7 +57,7 @@ def main():
     ckpt = os.environ.get("CKPT", f"{assets}/libero_obj_94.pth")
     temp = float(os.environ.get("ENSEMBLING_TEMP", 0.01))
 
-    # 两边指令串必须一致，否则不是同一个实验
+    # instruction strings must match on both sides, otherwise it is not the same experiment
     for tgt in basket180.PB6:
         assert PROMPTS[tgt] == basket180.instruction_for(tgt), (tgt, PROMPTS[tgt])
 

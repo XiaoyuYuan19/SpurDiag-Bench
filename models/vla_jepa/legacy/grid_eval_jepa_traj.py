@@ -20,7 +20,7 @@ NAMES = {"milk_1":"milk","bbq_sauce_1":"bbq sauce","chocolate_pudding_1":"chocol
 SHORT = {"milk_1":"mil","bbq_sauce_1":"bbq","chocolate_pudding_1":"cho","tomato_sauce_1":"tom","orange_juice_1":"ora","butter_1":"but"}
 DUMMY = [0.0]*6+[-1.0]
 
-__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: record object positions during replay; no-op unless POSLOG_DIR is set
 PL = poslog.PosLog()
 
 def quat2axisangle(q):
@@ -102,11 +102,11 @@ def main(a: Args):
                                              "do_sample":False, "use_ddim":True, "num_ddim_steps":10, "state":[state[None]]})
                         raw = unnormalize(np.asarray(resp["data"]["normalized_actions"])[0], stats)
                     act = raw[step % chunk]
-                    # GRIP_MODE: 第7通道是 open_gripper(高=张开),env 要 +1=闭合,
-                    # 所以预训练权重的正确映射是 1-2*(v>0.5) —— 与官方复现
-                    # 28_libero_repro/eval_libero_shard.py::binarize_grip 逐字一致(flip)。
-                    # 微调臂重训了动作头、跟随放筐 demo 的 env 约定,用 norm。
-                    # 默认 norm,行为与改动前完全一致。
+                    # GRIP_MODE: channel 7 is open_gripper (high = open), the env wants +1 = closed,
+                    # so the correct mapping for the pretrained weights is 1-2*(v>0.5) -- identical to the
+                    # official reproduction 28_libero_repro/eval_libero_shard.py::binarize_grip (flip).
+                    # The fine-tuned arms retrained the action head and follow the basket demo env convention: use norm.
+                    # Default is norm; behaviour is identical to before this change.
                     _g6 = float(act[6])
                     grip = (1.0 - 2.0*(_g6 > 0.5)) if os.environ.get("GRIP_MODE", "norm") == "flip" \
                            else (2.0*(_g6 > 0.5) - 1.0)

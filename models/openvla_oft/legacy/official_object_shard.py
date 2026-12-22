@@ -1,14 +1,14 @@
-"""exp47 issue #11 — 官方 LIBERO-Object fidelity gate，一个 task 一片。
+"""exp47 — official LIBERO-Object fidelity gate, one task per shard.
 
-判据完全用官方 `run_task`，我们只负责挑 task_id 和把结果写成 json。
-口径见 experiments/47_fig1a_repro/PROTOCOL.md。
+The criterion is entirely the official `run_task`; we only pick task_id and write the result as json.
+Protocol: see experiments/47_fig1a_repro/PROTOCOL.md.
 
 env:
-  CKPT        released checkpoint 目录
+  CKPT        released checkpoint directory
   TASK_ID     0-9
-  OUT_DIR     写 task_<id>.json 的目录
-  N_TRIALS    默认 50（官方 default）
-  UNNORM_KEY  留空则从 dataset_statistics.json 自动取唯一的 key
+  OUT_DIR     directory where task_<id>.json is written
+  N_TRIALS    default 50 (official default)
+  UNNORM_KEY  if empty, the unique key is taken from dataset_statistics.json
   USE_PROPRIO / USE_L1 / USE_DIFFUSION / NUM_IMAGES / LORA_RANK / CENTER_CROP
 """
 import json

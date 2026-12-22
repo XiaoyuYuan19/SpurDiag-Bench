@@ -1,6 +1,6 @@
 #!/bin/bash
-# exp47 #20 — FLOWER 的 180x6 base eval。
-# 用法: sbatch --export=ALL,TAG=base
+# exp47 — FLOWER 180x6 base eval.
+# usage: sbatch --export=ALL,TAG=base
 #SBATCH --job-name=o47-sr180-flower
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1

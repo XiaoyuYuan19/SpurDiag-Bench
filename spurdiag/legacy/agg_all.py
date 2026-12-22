@@ -1,12 +1,12 @@
-"""issue #34/#36: 20 个臂的 SR_sel + 五类互斥失败树 + 按场景聚类 bootstrap 区间。
+"""SR_sel for 20 arms + five-class mutually exclusive failure tree + scene-clustered bootstrap intervals.
 
-t* 的取法沿用 exp49(approach_end 截断在第一次有物体被抬起之前、排除末端 xy 落在筐投影内的步)。
-判定树改成三段式,对应任务的三个物理阶段:没朝正确物体去 / 朝对了没抓到 / 抓到了没放好。
-**不再用 τ_z**:它原来只用来判 no_attempt,而真抓取与悬停的 z(t*) 分布几乎完全重叠,
-任何能卡掉悬停的阈值都会把三分之一的真成功误判掉。整棵树只剩 LIFT=0.03 一个阈值。
+t* is chosen as in exp49 (approach_end truncated before the first time any object is lifted; steps whose end-effector xy falls inside the basket projection are excluded).
+The decision tree is now three-stage, matching the three physical phases of the task: did not go to the correct object / went to it but did not grasp / grasped but did not place.
+**tau_z is no longer used**: it was only used to decide no_attempt, but the z(t*) distributions of real grasps and hovering overlap almost completely,
+and any threshold that rejects hovering would misclassify a third of the real successes. The whole tree keeps a single threshold, LIFT=0.03.
 
-final_in 一律取权威来源(逐场景 eval json;X-VLA 用「成功即 break」的长度判据),
-重放只提供 ĝ 和抬起判定 —— 这样 SR_place 严格等于论文里已有的 SR。
+final_in always comes from the authoritative source (per-scene eval json; X-VLA uses the "break on success" length criterion),
+the replay only provides g_hat and the lift decision -- so SR_place is strictly equal to the SR already in the paper.
 """
 import glob
 import json
@@ -27,8 +27,8 @@ SHORT = {"milk_1": "mil", "bbq_sauce_1": "bbq", "chocolate_pudding_1": "cho",
 LIFT = 0.03
 BASKET_MARGIN = 0.02
 
-# π0.5 三臂的 180 场景重放 exp49 已经做过,且与本版 replay_any.py 逐元素 bit-exact
-# (regress_pi05_base 回归门),直接复用,不重跑。
+# the 180-scene replay of the three pi0.5 arms was already done in exp49 and is element-wise bit-exact with this
+# version of replay_any.py (regress_pi05_base regression gate); reused directly, not rerun.
 REPLAY = {("pi0.5", "base"):   f"{E}/49_selection_rate/replay_base",
           ("pi0.5", "frzact"): f"{E}/49_selection_rate/replay_frzact5999",
           ("pi0.5", "lora"):   f"{E}/49_selection_rate/replay_lora5999"}
@@ -95,22 +95,22 @@ def load_arm(r, scenes=None):
 
 
 def classify(rs, tau_z=None):
-    """三段式判定树,对应任务的三个物理阶段,一层套一层:
+    """Three-stage decision tree matching the three physical phases of the task, nested one inside the other:
 
-      success      : final_in —— 点名的物体最终在筐里
-      wrong_target : ĝ != 目标 —— 没朝正确物体去
-      not_grasped  : ĝ == 目标,但目标全程没抬起超过 LIFT —— 朝对了没抓到
-      not_placed   : 目标抬起过,但终局不在筐 —— 抓到了没放好
+      success      : final_in -- the named object ends up in the basket
+      wrong_target : g_hat != target -- did not go to the correct object
+      not_grasped  : g_hat == target, but the target was never lifted above LIFT -- went to it but did not grasp
+      not_placed   : the target was lifted, but is not in the basket at the end -- grasped but did not place
 
-    互斥穷尽,按顺序先到先得,末尾 assert 求和。tau_z 不再参与分类:
-    它原来只用来判 no_attempt,而真抓取与悬停的 z(t*) 分布几乎完全重叠
-    (成功那批中位 .0667/p90 .0976,没抓到那批中位 .0616),任何能卡掉悬停的阈值
-    都会把三分之一的真成功误判成「从没下压」。所以整棵树只剩 LIFT 一个阈值。
-    「朝对了没抓到」有意不再细分「精度不够」和「夹爪没合上」——夹爪合了夹空
-    和根本没合,在指间距上是连续的,拆开只会再引入一个说不清的阈值。
+    Mutually exclusive and exhaustive, first match wins in this order, sum asserted at the end. tau_z no longer takes part:
+    it was only used to decide no_attempt, but the z(t*) distributions of real grasps and hovering overlap almost completely
+    (successes: median .0667 / p90 .0976; not-grasped: median .0616), so any threshold that rejects hovering
+    would misclassify a third of the real successes as "never descended". Hence the whole tree keeps only the LIFT threshold.
+    "went to it but did not grasp" is deliberately not split into "insufficient precision" and "gripper did not close": closing on nothing
+    and never closing are continuous in finger distance, and splitting them would only introduce another ill-defined threshold.
 
-    ĝ = t* 时刻离末端最近的物体(当前帧位置)。SR_sel = P(ĝ == 目标) = 1 - wrong_target,
-    差的只有少数「进筐了但 ĝ 判成别的物体」的边界条,单独报,不藏。
+    g_hat = the object closest to the end effector at time t* (current-frame position). SR_sel = P(g_hat == target) = 1 - wrong_target,
+    differing only by a few boundary cases "in the basket but g_hat judged as another object", which are reported separately, not hidden.
     """
     for rr in rs:
         t = rr["t"]
@@ -135,7 +135,7 @@ def classify(rs, tau_z=None):
 
 
 def boot_ci(rs, key, nrep=2000, seed=0):
-    """按场景聚类的 bootstrap:同场景 6 条是伪重复,必须整组抽。"""
+    """Scene-clustered bootstrap: the 6 rollouts of one scene are pseudo-replicates and must be resampled as a group."""
     by = {}
     for rr in rs:
         by.setdefault(rr["scene"], []).append(bool(rr[key]))
@@ -178,39 +178,39 @@ def summarize(r, rs, tau_z, gate, label):
 
 def main():
     R = rows()
-    # ---- 第一遍:载入所有臂,汇总成功 rollout 的 z(t*) 定全局 τ_z ----
+    # ---- pass 1: load all arms, pool z(t*) of successful rollouts to set a global tau_z ----
     data, gates, zok = {}, {}, []
     for i, r in enumerate(R):
         rs, g = load_arm(r)
         if not rs:
-            print(f"[缺数据] {r['model']}/{r['arm']} -> {replay_dir(r)}")
+            print(f"[missing data] {r['model']}/{r['arm']} -> {replay_dir(r)}")
             continue
         data[i] = rs
         gates[i] = g
         zok += [rr["z"] for rr in rs if rr["final_in"]]
     zok = np.asarray(zok)
-    TAU = None          # 判定树已不用阈值,这里只把 z(t*) 分布打出来备查
-    print(f"成功 rollout {len(zok)} 条的 z(t*): 中位 {np.median(zok):.4f} "
+    TAU = None          # the decision tree no longer uses a threshold; only print the z(t*) distribution for reference
+    print(f"z(t*) of {len(zok)} successful rollouts: median {np.median(zok):.4f} "
           f"p90 {np.percentile(zok,90):.4f} p99 {np.percentile(zok,99):.4f} "
-          f"max {zok.max():.4f}   (判定树不再用 τ_z)\n")
+          f"max {zok.max():.4f}   (decision tree no longer uses tau_z)\n")
 
     out = []
     for i, r in enumerate(R):
         if i not in data:
             continue
         out.append(summarize(r, data[i], TAU, gates[i], f"{r['model']}/{r['arm']}"))
-        # π0.5 额外在同一 30 场景子集上重报一次,和其余模型同尺
+        # pi0.5 is additionally re-reported on the same 30-scene subset, same yardstick as the other models
         if r["model"] == "pi0.5":
             sub = sorted(os.listdir(R[3]["actdir"]))
             rs2, g2 = load_arm(r, scenes=set(sub))
             if rs2:
-                out.append(summarize(r, rs2, TAU, g2, f"{r['model']}/{r['arm']} [30场景]"))
+                out.append(summarize(r, rs2, TAU, g2, f"{r['model']}/{r['arm']} [30 scenes]"))
 
     dv = {(x["model"], x["arm"]): x["expH_3col"]
           for x in json.load(open(f"{E}/40_faktual_baseline/norot_dvar.json"))}
     print("%-26s %5s %5s %7s %17s %8s %8s %7s %9s" % (
-        "臂", "条数", "场景", "SR_sel", "95%CI(聚类)", "SR_grsp", "SR_plce",
-        "D_var", "忠实度"))
+        "arm", "n", "scn", "SR_sel", "95%CI(cluster)", "SR_grsp", "SR_plce",
+        "D_var", "fidelity"))
     print("-" * 104)
     for o in out:
         k = (o["model"], "frzact" if o["arm"] == "frzact" else o["arm"])
@@ -219,12 +219,12 @@ def main():
             o["label"], o["n"], o["scenes"], o["SR_sel"], o["sel_lo"], o["sel_hi"],
             o["SR_grasp"], o["SR_place"],
             ("%.2f" % d) if d else "-",
-            ("%d/%d" % (o["gate_ok"], o["gate_n"])) if o["gate_n"] else "无参照",
-            ("  ★单调破 %d" % o["mono_viol"]) if o["mono_viol"] else ""))
-    print("\n失败判定树(互斥穷尽,占该臂全部 rollout 的比例)")
+            ("%d/%d" % (o["gate_ok"], o["gate_n"])) if o["gate_n"] else "no-ref",
+            ("  MONO-VIOL %d" % o["mono_viol"]) if o["mono_viol"] else ""))
+    print("\nFailure decision tree (mutually exclusive and exhaustive; fraction of all rollouts of the arm)")
     print("%-26s %8s %12s %11s %11s | %7s %7s | %s" % (
-        "臂", "success", "没朝对物体去", "朝对没抓到", "抓到没放好",
-        "timeout", "jitter", "错选落首格"))
+        "arm", "success", "wrong_target", "not_grasped", "not_placed",
+        "timeout", "jitter", "home_bias"))
     print("-" * 112)
     for o in out:
         c = o["cls"]
@@ -234,7 +234,7 @@ def main():
             c["not_grasped"], c["not_placed"], o["timeout"], o["jitter"], hb))
     json.dump(dict(tau_z=TAU, arms=out), open(f"{D50}/sel_all.json", "w"),
               indent=1, ensure_ascii=False)
-    print(f"\n写入 {D50}/sel_all.json")
+    print(f"\nwrote {D50}/sel_all.json")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #!/bin/bash
-# exp47 #14 — RynnVLA-002 的 180x6 base eval。
-# 用法: sbatch --export=ALL,TAG=base
+# exp47 — RynnVLA-002 180x6 base eval.
+# usage: sbatch --export=ALL,TAG=base
 #SBATCH --job-name=o47-sr180-rynn
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
@@ -28,7 +28,7 @@ export JSON_DIR="$EXP/results/rynnvla/sr180_${TAG}"
 export RYNNVLA_ROOT="$RV"
 export SPURDIAG_ROOT="$ROOT"
 export SB="$ROOT"
-# 官方 solver 的 configure_logger 直接往 output_dir 写 common.log，但不建目录
+# the official solver configure_logger writes common.log straight into output_dir but does not create the dir
 mkdir -p "$JSON_DIR" "$EXP/logs" "$JSON_DIR/_rynn_out_$SH"
 
 [ "$(uname -m)" = aarch64 ] || { echo "REFUSE: need aarch64 GPU node"; exit 2; }

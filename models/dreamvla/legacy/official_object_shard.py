@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""exp47 #16 — DreamVLA 官方 LIBERO-Object。不改 backbone，只在源码文本上打两处补丁：
+"""exp47 — DreamVLA official LIBERO-Object. Backbone untouched; only two text patches on the source:
 
-  1. `utils/eval_utils_libero.py` 顶层写死 PYOPENGL_PLATFORM/MUJOCO_GL = "osmesa"，
-     Roihu 是 ARM，没有 osmesa → 换成 "egl"。
-  2. `print_and_save()` 只 print，不落盘 → 让它顺手写一份 json。
+  1. `utils/eval_utils_libero.py` hard-codes PYOPENGL_PLATFORM/MUJOCO_GL = "osmesa" at top level;
+     Roihu is ARM and has no osmesa -> replace with "egl".
+  2. `print_and_save()` only prints, never writes to disk -> make it also write a json.
 
-官方口径原样保留：num_eval_episodes=20 x 10 task = 200 条，DDP 分片，判据是官方的 `done`。
-env: OUT_JSON_DIR，其余参数走命令行（和官方 eval_object.sh 一致）。
+Official protocol kept as is: num_eval_episodes=20 x 10 tasks = 200 episodes, DDP sharded, criterion is the official `done`.
+env: OUT_JSON_DIR; all other parameters via the command line (same as the official eval_object.sh).
 """
 import os
 import sys
@@ -15,9 +15,9 @@ from pathlib import Path
 
 import torch
 
-# torch>=2.6 把 torch.load 的 weights_only 默认成了 True，DreamVLA 的 .pth（官方自己发布的
-# libero_obj_94.pth / mae_pretrain_vit_base.pth）是普通 pickle，会直接 UnpicklingError。
-# 这些是我们自己从官方下的权重，放开即可。
+# torch>=2.6 defaults torch.load weights_only to True; the DreamVLA .pth files (officially released
+# libero_obj_94.pth / mae_pretrain_vit_base.pth) are plain pickles and raise UnpicklingError.
+# These are weights we downloaded from the official release ourselves, so disabling the check is fine.
 _torch_load = torch.load
 torch.load = lambda *a, **k: _torch_load(*a, **{**k, "weights_only": False})
 
@@ -26,12 +26,12 @@ OUT = Path(os.environ["OUT_JSON_DIR"])
 OUT.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(DV))
-import utils  # noqa: E402  确保 utils 包先在 sys.modules 里
+import utils  # noqa: E402  make sure the utils package is in sys.modules first
 
 src = DV / "utils" / "eval_utils_libero.py"
 text = src.read_text()
 
-n_before = text.count("osmesa")   # 一处双引号一处单引号
+n_before = text.count("osmesa")   # one double-quoted, one single-quoted
 if n_before != 2:
     raise SystemExit(f"expected 2 osmesa literals in {src}, found {n_before}")
 text = text.replace("osmesa", "egl")

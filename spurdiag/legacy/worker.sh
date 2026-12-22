@@ -1,13 +1,13 @@
 #!/bin/bash
-# exp51 worker: 一个 server + 一个客户端,顺序跑 SCENES。环境与各模型原 run_dvar_*.sh 相同,只改输出目录并设 POSLOG_DIR。
-# env: TAG SCENES PORT   输出: $R/$TAG/{r/*.json, r_action_files/, pos/*.npz}
+# exp51 worker: one server + one client, runs SCENES sequentially. Environment identical to each model's original run_dvar_*.sh; only the output dir changes and POSLOG_DIR is set.
+# env: TAG SCENES PORT   output: $R/$TAG/{r/*.json, r_action_files/, pos/*.npz}
 set -u
 SB=${SPURDIAG_ROOT}; E=$SB/experiments; D=$E/51_rerun180
 R=${RUNROOT:-$D/out}
 eval "$(python3 $D/arms17.py $TAG)"
 O=$R/$TAG; mkdir -p $O/r $O/r_action_files $O/pos $O/logs
 export POSLOG_DIR=$O/pos
-# 跳过已完成场景(位置 npz 与动作文件都在)
+# skip finished scenes (both the position npz and the action file exist)
 BD=$SB/data/bddl/libero_position_binding_v6
 TODO=""
 for s in $SCENES; do
@@ -24,7 +24,7 @@ export HF_HOME=${HF_HOME} HF_HUB_OFFLINE=1
 export MUJOCO_GL=egl TF_CPP_MIN_LOG_LEVEL=2 TOKENIZERS_PARALLELISM=false MKL_INTERFACE_LAYER=GNU OMP_NUM_THREADS=2
 SRV=""
 trap '[ -n "$SRV" ] && kill $SRV 2>/dev/null' EXIT
-waitport() {  # $1 = 检查命令
+waitport() {  # $1 = check command
   for i in $(seq 1 240); do eval "$1" && return 0; [ -n "$SRV" ] && ! kill -0 $SRV 2>/dev/null && { echo "SERVER_DIED"; return 1; }; sleep 5; done; return 1; }
 
 case "$MODEL" in

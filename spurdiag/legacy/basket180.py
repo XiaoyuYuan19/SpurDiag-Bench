@@ -1,14 +1,14 @@
-"""exp47 — SpurDiag-Bench 180x6 的模型无关部分。口径见 PROTOCOL.md。
+"""exp47 — model-agnostic part of SpurDiag-Bench 180x6. Protocol: see PROTOCOL.md.
 
-判据 / 场景 / 指令 / MAX_STEPS 全部从 38_openvla_oft_official_basket/basket_grid_oft.py
-原样搬过来，保证和表 2 里七个模型用的是同一把尺子。模型相关的只剩一个 policy 适配器：
+Success criterion / scenes / instructions / MAX_STEPS are all copied verbatim from 38_openvla_oft_official_basket/basket_grid_oft.py
+so that the seven models in Table 2 are measured with the same yardstick. The only model-specific piece is a policy adapter:
 
     class Policy:
-        def reset(self): ...                 # 每条 rollout 开始时清历史
-        def act(self, obs, instruction): ... # 返回 (7,) 的 float 动作
+        def reset(self): ...                 # clear history at the start of each rollout
+        def act(self, obs, instruction): ... # return a (7,) float action
 
-图像翻转（LIBERO 的观测是上下颠倒的）由各模型自己官方的 observation 预处理负责，
-**不要在这里再翻一次**。
+Image flipping (LIBERO observations are upside down) is the responsibility of each model's own official observation preprocessing;
+**do not flip again here**.
 """
 import glob
 import json
@@ -108,7 +108,7 @@ def run_rollout(policy, bddl, tgt):
 
 
 def run_grid(policy, json_dir, scene_idxs, verbose=True):
-    """跑若干场景 x 6 目标，每个场景写一个 json。已写满 6 条的场景跳过（可续跑）。"""
+    """Run several scenes x 6 targets, one json per scene. Scenes that already have all 6 rows are skipped (resumable)."""
     pathlib.Path(json_dir).mkdir(parents=True, exist_ok=True)
     all_rows = []
     for _si, bddl in scenes(scene_idxs):

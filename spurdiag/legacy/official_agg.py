@@ -1,6 +1,6 @@
-"""汇总官方 LIBERO-Object 分片结果。口径见 PROTOCOL.md。
+"""Aggregate official LIBERO-Object shard results. Protocol: see PROTOCOL.md.
 
-用法: python3 common/official_agg.py results/<model>/official_<tag> [...]
+usage: python3 common/official_agg.py results/<model>/official_<tag> [...]
 """
 import glob, json, os, sys
 

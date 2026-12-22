@@ -20,7 +20,7 @@ SHORT = {'milk_1':'mil','bbq_sauce_1':'bbq','chocolate_pudding_1':'cho',
          'tomato_sauce_1':'tom','orange_juice_1':'ora','butter_1':'but'}
 DUMMY = [0.0]*6+[-1.0]; MAX_STEPS = 400; NUM_WAIT = 10; RES = 256; ADIM = 7
 
-__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: record object positions during replay; no-op unless POSLOG_DIR is set
 PL = poslog.PosLog()
 
 def _basket_box(sim):
