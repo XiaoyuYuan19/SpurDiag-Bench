@@ -1,0 +1,33 @@
+# VLA-JEPA
+
+| | |
+|---|---|
+| Upstream | https://github.com/ginwind/VLA-JEPA |
+| Pinned commit | `ec8c70f` |
+| Released checkpoint | `ginwind/VLA-JEPA`, file `LIBERO/VLA-JEPA-LIBERO.pt` |
+| Interface | policy server (`deployment/model_server/server_policy.py`) + client |
+| Paper client (unchanged) | `legacy/grid_eval_jepa_traj.py` |
+| Launcher used for the paper runs | `legacy/run_grid_jepa.sh` |
+| Fine-tuned by us | yes (`finetune/README.md`) |
+
+## Install
+
+```bash
+git clone https://github.com/ginwind/VLA-JEPA $SPURDIAG_BACKBONES/vla_jepa
+cd $SPURDIAG_BACKBONES/vla_jepa && git checkout ec8c70f
+# apply our patches (see patches/ for what they change)
+git apply ../../models/vla_jepa/patches/vla_jepa.working_tree.patch
+# create the model's own virtual environment following its README, then install
+# LIBERO from the openpi third_party checkout (see docs/BACKBONES.md).
+```
+
+## Evaluate on the 180 layouts
+
+```bash
+source env.sh
+bash models/vla_jepa/eval.sh            # calls legacy/run_grid_jepa.sh
+```
+
+## Notes
+
+Apply `patches/0001-*.patch` (PyAV decode branch; needed where decord has no AV1 support) on top of the pinned commit, then the working-tree patch. The released checkpoint expects the observation image flipped (`GRIP_MODE=flip`); our fine-tuned checkpoints use `GRIP_MODE=norm`. Fine-tuning configs: `legacy/basket_frzact_v2.yaml`, `legacy/basket_oracle_v2.yaml`.
