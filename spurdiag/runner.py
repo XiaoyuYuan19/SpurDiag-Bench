@@ -25,7 +25,7 @@ def run_episode(policy, bddl, target, init_index=0, record_actions=False, record
     max_steps = policy.max_steps or L.MAX_STEPS
     init = L.init_states(bddl)[init_index]
     env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=256, camera_widths=256)
-    env.seed(L.SEED)
+    env.seed(L.SEED if policy.env_seed is None else policy.env_seed)
     env.reset()
     obs = env.set_init_state(init)
     for _ in range(L.NUM_STEPS_WAIT):
@@ -34,11 +34,12 @@ def run_episode(policy, bddl, target, init_index=0, record_actions=False, record
 
     instruction = L.instruction_for(target)
     policy.reset()
+    policy.on_episode_start(env)
     ever_in, steps, actions = False, 0, []
     for t in range(max_steps):
         if record_frames is not None:
             record_frames.append(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]))
-        a = as_action(policy.act(obs, instruction))
+        a = as_action(policy.act(obs, instruction, env=env) if policy.wants_env else policy.act(obs, instruction))
         if record_actions:
             actions.append(a)
         obs, _, done, _ = env.step(a.tolist())
@@ -46,6 +47,8 @@ def run_episode(policy, bddl, target, init_index=0, record_actions=False, record
         lb, ub = L.basket_box(sim)
         if L.in_box(obs[f"{target}_pos"][:3], lb, ub):
             ever_in = True
+            if policy.stop_at_first_success:
+                break
         if done:
             break
     lb, ub = L.basket_box(sim)

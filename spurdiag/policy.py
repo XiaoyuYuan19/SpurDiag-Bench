@@ -11,10 +11,17 @@ class Policy:
     evaluation code.
     """
 
-    max_steps = None  # None -> layouts.MAX_STEPS; X-VLA sets 800
+    max_steps = None              # None -> layouts.MAX_STEPS; X-VLA sets 800
+    stop_at_first_success = False  # X-VLA's official client ends the episode at the first success
+    env_seed = None               # None -> layouts.SEED; X-VLA's official client seeds 142
+    wants_env = False             # True -> act(obs, instruction, env=env); X-VLA reads the controller pose
 
     def reset(self):
         """Called at the start of every episode. Clear action chunks and history."""
+
+    def on_episode_start(self, env):
+        """Called after the no-op steps, before the first act(). X-VLA switches the controller
+        to absolute mode here. Most adapters leave this empty."""
 
     def act(self, obs, instruction):
         """Return one 7-dof LIBERO action (float array of shape (7,)) for this step.
