@@ -26,6 +26,15 @@ code) and on SpurDiag-Bench (180 layouts × 6 instructions).
 
 A policy that picks one of the six objects without reading the instruction scores 16.7%.
 
+## Reproduction with this repository
+
+Runs of `models/<name>/eval.sh` on a fresh clone (one GH200 per shard, 18 shards), compared
+with the paper's number above:
+
+| Model | This repository | Paper | Date |
+|---|---|---|---|
+| π0.5 | 22.3 (241/1080); target in its home slot 50.6, elsewhere 16.7 | 21.9 | 2026-12-22 |
+
 ## Fine-tuned checkpoints (Sec. 5, Appendix C)
 
 Seven models were fine-tuned on the 1897 scripted demonstrations

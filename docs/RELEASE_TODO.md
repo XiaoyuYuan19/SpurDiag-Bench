@@ -23,7 +23,7 @@ Adapter = `models/<name>/adapter.py` implementing `spurdiag.policy.Policy` with 
 | model | adapter | eval.sh | notes |
 |---|---|---|---|
 | flower | written | written | |
-| pi0 / pi05 | written | written | openpi websocket server started by eval.sh; **pi05 smoke passed 2026-12-22** (layout 0001 × 6, SR 3/6) |
+| pi0 / pi05 | written | written | openpi websocket server started by eval.sh; **pi05 full 180×6 reproduced 2026-12-22**: SR 22.3% vs 21.9% in the paper (18 shards × 9 min on GH200) |
 | openvla | written | written | |
 | openvla_oft / spatial_forcing | written | written | transformers fork |
 | univla | written | written | **smoke passed 2026-12-22**: layout 0001 × 6 on one GH200 in 4 min 53 s (model load included), SR 1/6, `aggregate` output as expected (`docs/slurm_example.sbatch`) |
@@ -46,8 +46,8 @@ start-up waits in `eval.sh` (`sleep 60/90`) are placeholders until then.
 
 ## Verification (needs a GPU cluster)
 
-- [ ] Fresh clone, follow README only: π0.5 and UniVLA 180×6 within sampling error of
-      `docs/RESULTS.md`.
+- [x] π0.5 180×6 on a fresh clone: 22.3% vs 21.9% (2026-12-22).
+- [ ] UniVLA 180×6 (running 2026-12-22).
 - [ ] Smoke run (a few episodes) for the other ten.
 
 ## Publication
