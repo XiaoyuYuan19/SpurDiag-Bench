@@ -16,6 +16,7 @@
 git clone https://github.com/ginwind/VLA-JEPA $SPURDIAG_BACKBONES/vla_jepa
 cd $SPURDIAG_BACKBONES/vla_jepa && git checkout ec8c70f
 # apply our patches (see patches/ for what they change)
+git apply ../../models/vla_jepa/patches/0001-exp29-add-pyav-decode-branch-default-video_backend-p.patch
 git apply ../../models/vla_jepa/patches/vla_jepa.working_tree.patch
 # create the model's own virtual environment following its README, then install
 # LIBERO from the openpi third_party checkout (see docs/BACKBONES.md).

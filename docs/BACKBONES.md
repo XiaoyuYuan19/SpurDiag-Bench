@@ -19,7 +19,7 @@ must point to that checkout.
 | OpenVLA-OFT | https://github.com/moojink/openvla-oft | `e4287e9` | `moojink/openvla-7b-oft-finetuned-libero-object` | `openvla-oft.working_tree.patch` |
 | Spatial-Forcing | https://github.com/moojink/openvla-oft | `e4287e9` | `haofuly/spatial-forcing-7b-finetuned-libero-object` | `openvla-oft.working_tree.patch` |
 | UniVLA | https://github.com/OpenDriveLab/UniVLA | `0ab9e9d` | `qwbu/univla-7b-224-sft-libero`, subfolder `univla-libero-object` (+ `action_decoder.pt`) | `univla.working_tree.patch` |
-| VLA-JEPA | https://github.com/ginwind/VLA-JEPA | `ec8c70f` | `ginwind/VLA-JEPA`, file `LIBERO/VLA-JEPA-LIBERO.pt` | `vla_jepa.working_tree.patch` |
+| VLA-JEPA | https://github.com/ginwind/VLA-JEPA | `ec8c70f` | `ginwind/VLA-JEPA`, file `LIBERO/VLA-JEPA-LIBERO.pt` | `0001-exp29-add-pyav-decode-branch-default-video_backend-p.patch`, `vla_jepa.working_tree.patch` |
 | MemoryVLA | https://github.com/shihao1895/MemoryVLA | `d732ea9` | `shihao1895/memvla-libero-object` | `memvla.working_tree.patch` |
 | X-VLA | https://github.com/2toinf/X-VLA | `6bc2513` | `2toINF/X-VLA-Libero` | `xvla.working_tree.patch` |
 | RynnVLA-002 | https://github.com/alibaba-damo-academy/RynnVLA-002 | `e548ccc` | `Alibaba-DAMO-Academy/RynnVLA-002`, subfolder `VLA_model_256/libero_object`; tokenizer `Alpha-VLLM/Lumina-mGPT-7B-768` | — |
