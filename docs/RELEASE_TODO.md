@@ -48,7 +48,7 @@ start-up waits in `eval.sh` (`sleep 60/90`) are placeholders until then.
 ## Verification (needs a GPU cluster)
 
 - [x] π0.5 180×6 on a fresh clone: 22.3% vs 21.9% (2026-12-22).
-- [ ] UniVLA 180×6 (running 2026-12-22).
+- [~] UniVLA 180×6: 160 layouts done, SR 12.5% vs 12.5% (2026-12-22); 20 layouts queued behind the cluster maintenance window.
 - [ ] Smoke run (a few episodes) for the other ten.
 
 ## Publication

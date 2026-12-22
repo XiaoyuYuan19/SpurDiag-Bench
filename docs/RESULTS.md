@@ -34,6 +34,7 @@ with the paper's number above:
 | Model | This repository | Paper | Date |
 |---|---|---|---|
 | π0.5 | 22.3 (241/1080); target in its home slot 50.6, elsewhere 16.7 | 21.9 | 2026-12-22 |
+| UniVLA | 12.5 (120/960, 160 of 180 layouts; the remaining 20 are queued); home slot 45.9, elsewhere 5.9 | 12.5 | 2026-12-22 |
 
 ## Fine-tuned checkpoints (Sec. 5, Appendix C)
 
