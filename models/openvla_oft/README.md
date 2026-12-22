@@ -25,8 +25,15 @@ git apply ../../models/openvla_oft/patches/openvla-oft.working_tree.patch
 
 ```bash
 source env.sh
-bash models/openvla_oft/eval.sh            # calls legacy/run_sr180.sbatch
+bash models/openvla_oft/eval.sh                   # all 180 layouts -> results/openvla_oft/base/
+SCENES=0-17 OUT=results/openvla_oft/shard0 bash models/openvla_oft/eval.sh   # one shard
+python -m spurdiag.aggregate results/openvla_oft/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model openvla_oft`.
 
 ## Notes
 

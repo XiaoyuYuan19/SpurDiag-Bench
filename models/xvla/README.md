@@ -25,8 +25,15 @@ git apply ../../models/xvla/patches/xvla.working_tree.patch
 
 ```bash
 source env.sh
-bash models/xvla/eval.sh            # calls legacy/basket_grid_xvla_traj.py
+bash models/xvla/eval.sh                   # all 180 layouts -> results/xvla/base/
+SCENES=0-17 OUT=results/xvla/shard0 bash models/xvla/eval.sh   # one shard
+python -m spurdiag.aggregate results/xvla/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model xvla`.
 
 ## Notes
 

@@ -26,8 +26,15 @@ git apply ../../models/vla_jepa/patches/vla_jepa.working_tree.patch
 
 ```bash
 source env.sh
-bash models/vla_jepa/eval.sh            # calls legacy/run_grid_jepa.sh
+bash models/vla_jepa/eval.sh                   # all 180 layouts -> results/vla_jepa/base/
+SCENES=0-17 OUT=results/vla_jepa/shard0 bash models/vla_jepa/eval.sh   # one shard
+python -m spurdiag.aggregate results/vla_jepa/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model vla_jepa`.
 
 ## Notes
 

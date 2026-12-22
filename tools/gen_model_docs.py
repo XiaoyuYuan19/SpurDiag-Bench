@@ -117,25 +117,148 @@ cd $SPURDIAG_BACKBONES/{name} && git checkout {commit}
 
 ```bash
 source env.sh
-bash models/{name}/eval.sh            # calls legacy/{launcher}
+bash models/{name}/eval.sh                   # all 180 layouts -> results/{name}/base/
+SCENES=0-17 OUT=results/{name}/shard0 bash models/{name}/eval.sh   # one shard
+python -m spurdiag.aggregate results/{name}/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model {name}`.
 
 ## Notes
 
 {notes}
 """
 
-EVAL = """\
+EVAL_HEAD = """\
 #!/bin/bash
-# {display}: 180 layouts x 6 instructions. This wrapper calls the paper's launcher unchanged;
-# it is being replaced by `python -m spurdiag.runner --model {name}`.
-set -eu
-HERE=$(cd "$(dirname "$0")" && pwd)
+# {display}: 180 layouts x 6 instructions -> $OUT/<layout>.json (resumable, shardable with SCENES).
+# Usage: source env.sh; [SCENES=0-17] [OUT=results/{name}/base] bash models/{name}/eval.sh
+# The paper's launcher is legacy/{launcher}; this script runs the same model code through spurdiag.runner.
+set -euo pipefail
 : "${{SPURDIAG_ROOT:?source env.sh first}}"
-echo "See $HERE/legacy/{launcher} for the exact command used in the paper;"
-echo "its cluster-specific paths are being replaced by env.sh variables (docs/RELEASE_TODO.md)."
-exit 1
+cd "$SPURDIAG_ROOT"
+SCENES=${{SCENES:-0-179}}
+OUT=${{OUT:-$SPURDIAG_RESULTS/{name}/base}}
+export MUJOCO_GL=egl TOKENIZERS_PARALLELISM=false
+mkdir -p "$OUT"
 """
+
+# per-model body: environment, optional server, python interpreter, runner call
+EVAL_BODY = {
+    "pi0": """\
+export OPENPI_ROOT=${OPENPI_ROOT:-$SPURDIAG_BACKBONES/openpi}
+CKPT=${CKPT:-$OPENPI_ROOT/checkpoints/pi0_libero}      # released: gs://openpi-assets/checkpoints/pi0_libero
+CONFIG=${CONFIG:-pi0_libero}
+PORT=${PORT:-8000}
+export PYTHONPATH="$OPENPI_ROOT/third_party/libero:${PYTHONPATH:-}"
+"$OPENPI_ROOT/.venv/bin/python" "$OPENPI_ROOT/scripts/serve_policy.py" --env LIBERO --port "$PORT" \\
+    policy:checkpoint --policy.config "$CONFIG" --policy.dir "$CKPT" > "$OUT/server.log" 2>&1 &
+SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+sleep 60
+"$OPENPI_ROOT/.venv/bin/python" -m spurdiag.runner --model pi0 --scenes "$SCENES" --out "$OUT" --opt port=$PORT
+""",
+    "pi05": """\
+export OPENPI_ROOT=${OPENPI_ROOT:-$SPURDIAG_BACKBONES/openpi}
+CKPT=${CKPT:-$OPENPI_ROOT/checkpoints/pi05_libero}     # released: gs://openpi-assets/checkpoints/pi05_libero
+CONFIG=${CONFIG:-pi05_libero}
+PORT=${PORT:-8000}
+export PYTHONPATH="$OPENPI_ROOT/third_party/libero:${PYTHONPATH:-}"
+"$OPENPI_ROOT/.venv/bin/python" "$OPENPI_ROOT/scripts/serve_policy.py" --env LIBERO --port "$PORT" \\
+    policy:checkpoint --policy.config "$CONFIG" --policy.dir "$CKPT" > "$OUT/server.log" 2>&1 &
+SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+sleep 60
+"$OPENPI_ROOT/.venv/bin/python" -m spurdiag.runner --model pi05 --scenes "$SCENES" --out "$OUT" --opt port=$PORT
+""",
+    "openvla": """\
+export OPENVLA_ROOT=${OPENVLA_ROOT:-$SPURDIAG_BACKBONES/openvla}
+export CKPT=${CKPT:-openvla/openvla-7b-finetuned-libero-object}
+export PYTHONPATH="$OPENVLA_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$OPENVLA_ROOT/.venv/bin/python" -m spurdiag.runner --model openvla --scenes "$SCENES" --out "$OUT"
+""",
+    "openvla_oft": """\
+export OPENVLA_OFT_ROOT=${OPENVLA_OFT_ROOT:-$SPURDIAG_BACKBONES/openvla-oft}
+export CKPT=${CKPT:-moojink/openvla-7b-oft-finetuned-libero-object}
+export UNNORM_KEY=${UNNORM_KEY:-libero_object_no_noops}
+export PYTHONPATH="$OPENVLA_OFT_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$OPENVLA_OFT_ROOT/.venv/bin/python" -m spurdiag.runner --model openvla_oft --scenes "$SCENES" --out "$OUT"
+""",
+    "spatial_forcing": """\
+export OPENVLA_OFT_ROOT=${OPENVLA_OFT_ROOT:-$SPURDIAG_BACKBONES/openvla-oft}
+export CKPT=${CKPT:-haofuly/spatial-forcing-7b-finetuned-libero-object}
+export UNNORM_KEY=${UNNORM_KEY:-libero_object_no_noops}
+export PYTHONPATH="$OPENVLA_OFT_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$OPENVLA_OFT_ROOT/.venv/bin/python" -m spurdiag.runner --model spatial_forcing --scenes "$SCENES" --out "$OUT"
+""",
+    "univla": """\
+export UNIVLA_ROOT=${UNIVLA_ROOT:-$SPURDIAG_BACKBONES/univla}
+export CKPT=${CKPT:-$UNIVLA_ROOT/checkpoints/univla-7b-224-sft-libero/univla-libero-object}
+export AD=${AD:-$CKPT/action_decoder.pt}
+export UNIVLA_ATTN=sdpa
+export PYTHONPATH="$UNIVLA_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$UNIVLA_ROOT/.venv/bin/python" -m spurdiag.runner --model univla --scenes "$SCENES" --out "$OUT"
+""",
+    "vla_jepa": """\
+export VLA_JEPA_ROOT=${VLA_JEPA_ROOT:-$SPURDIAG_BACKBONES/vla_jepa}
+export CKPT=${CKPT:?path to VLA-JEPA-LIBERO.pt inside its run directory (config.yaml, dataset_statistics.json)}
+export GRIP_MODE=${GRIP_MODE:-flip}      # flip for the released checkpoint, norm for our fine-tuned ones
+export PORT=${PORT:-15100}
+export UNIVLA_ATTN=sdpa
+(cd "$VLA_JEPA_ROOT" && PYTHONPATH="$VLA_JEPA_ROOT" "$VLA_JEPA_ROOT/.venv/bin/python" \\
+    deployment/model_server/server_policy.py --ckpt_path "$CKPT" --port "$PORT" --cuda 0 > "$OUT/server.log" 2>&1) &
+SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+sleep 90
+export PYTHONPATH="$VLA_JEPA_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$VLA_JEPA_ROOT/.venv/bin/python" -m spurdiag.runner --model vla_jepa --scenes "$SCENES" --out "$OUT"
+""",
+    "memoryvla": """\
+export MEMVLA_ROOT=${MEMVLA_ROOT:-$SPURDIAG_BACKBONES/memvla}
+CKPT=${CKPT:-$MEMVLA_ROOT/pretrained/memvla-libero-object/checkpoints/memvla-libero-object.pt}
+UNNORM=${UNNORM:-libero_object_no_noops}
+export PORT=${PORT:-8000}
+export PYTHONPATH="$MEMVLA_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+(cd "$MEMVLA_ROOT" && "$MEMVLA_ROOT/.venv/bin/python" deploy.py --saved_model_path "$CKPT" --unnorm_key "$UNNORM" \\
+    --adaptive_ensemble_alpha 0.1 --cfg_scale 1.5 --port "$PORT" --action_chunking --action_chunking_window 8 \\
+    > "$OUT/server.log" 2>&1) &
+SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+sleep 90
+"$MEMVLA_ROOT/.venv/bin/python" -m spurdiag.runner --model memoryvla --scenes "$SCENES" --out "$OUT"
+""",
+    "xvla": """\
+export XVLA_ROOT=${XVLA_ROOT:-$SPURDIAG_BACKBONES/xvla}
+CKPT=${CKPT:-2toINF/X-VLA-Libero}
+export SERVER_PORT=${SERVER_PORT:-8010}
+export MUJOCO_EGL_DEVICE_ID=0
+export PYTHONPATH="$XVLA_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+(cd "$XVLA_ROOT" && "$XVLA_ROOT/.venv/bin/python" -m deploy --model_path "$CKPT" --port "$SERVER_PORT" \\
+    --host 127.0.0.1 --disable_slurm --output_dir "$OUT/server" > "$OUT/server.log" 2>&1) &
+SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+sleep 90
+"$XVLA_ROOT/.venv/bin/python" -m spurdiag.runner --model xvla --scenes "$SCENES" --out "$OUT"
+""",
+    "rynnvla": """\
+export RYNNVLA_ROOT=${RYNNVLA_ROOT:-$SPURDIAG_BACKBONES/rynnvla}
+export CKPT=${CKPT:-$RYNNVLA_ROOT/rynnvla-002/ckpts/libero_object}
+export TOK=${TOK:?snapshot dir of Alpha-VLLM/Lumina-mGPT-7B-768}
+export YAML=${YAML:-$SPURDIAG_ROOT/models/rynnvla/legacy/his_2_third_view_wrist_w_state_5_256_nopretokenize.yaml}
+export PYTHONPATH="$RYNNVLA_ROOT:$RYNNVLA_ROOT/rynnvla-002:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$RYNNVLA_ROOT/.venv/bin/python" -m torch.distributed.run --standalone --nproc_per_node=1 \\
+    -m spurdiag.runner --model rynnvla --scenes "$SCENES" --out "$OUT"
+""",
+    "dreamvla": """\
+# DreamVLA's model-side adapter modules are being restored from the archive (docs/RELEASE_TODO.md).
+echo "DreamVLA adapter not yet available; see legacy/basket_grid_dreamvla.py and docs/RELEASE_TODO.md" >&2
+exit 1
+""",
+    "flower": """\
+export FLOWER_ROOT=${FLOWER_ROOT:-$SPURDIAG_BACKBONES/flower}
+export CKPT_DIR=${CKPT_DIR:?snapshot dir of mbreuss/flower_libero_object}
+export PYTHONPATH="$FLOWER_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$FLOWER_ROOT/.venv/bin/python" -m spurdiag.runner --model flower --scenes "$SCENES" --out "$OUT"
+""",
+}
 
 FT = """\
 # {display}: fine-tuned checkpoints
@@ -169,7 +292,7 @@ def main():
                                   iface=iface, client=client, launcher=launcher, ft=ft,
                                   name=name, apply=apply, notes=notes))
         with open(f"{d}/eval.sh", "w") as f:
-            f.write(EVAL.format(display=display, name=name, launcher=launcher))
+            f.write(EVAL_HEAD.format(display=display, name=name, launcher=launcher) + EVAL_BODY[name])
         os.chmod(f"{d}/eval.sh", 0o755)
         if ftl:
             os.makedirs(f"{d}/finetune", exist_ok=True)

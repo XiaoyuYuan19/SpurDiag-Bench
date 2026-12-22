@@ -23,8 +23,15 @@ cd $SPURDIAG_BACKBONES/rynnvla && git checkout e548ccc
 
 ```bash
 source env.sh
-bash models/rynnvla/eval.sh            # calls legacy/run_sr180.sbatch
+bash models/rynnvla/eval.sh                   # all 180 layouts -> results/rynnvla/base/
+SCENES=0-17 OUT=results/rynnvla/shard0 bash models/rynnvla/eval.sh   # one shard
+python -m spurdiag.aggregate results/rynnvla/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model rynnvla`.
 
 ## Notes
 

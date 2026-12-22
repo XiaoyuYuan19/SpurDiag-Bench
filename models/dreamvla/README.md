@@ -25,8 +25,15 @@ git apply ../../models/dreamvla/patches/DreamVLA.working_tree.patch
 
 ```bash
 source env.sh
-bash models/dreamvla/eval.sh            # calls legacy/run_sr180.sbatch
+bash models/dreamvla/eval.sh                   # all 180 layouts -> results/dreamvla/base/
+SCENES=0-17 OUT=results/dreamvla/shard0 bash models/dreamvla/eval.sh   # one shard
+python -m spurdiag.aggregate results/dreamvla/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model dreamvla`.
 
 ## Notes
 

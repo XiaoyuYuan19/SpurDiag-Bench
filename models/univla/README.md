@@ -25,8 +25,15 @@ git apply ../../models/univla/patches/univla.working_tree.patch
 
 ```bash
 source env.sh
-bash models/univla/eval.sh            # calls legacy/run_beval_180.sh
+bash models/univla/eval.sh                   # all 180 layouts -> results/univla/base/
+SCENES=0-17 OUT=results/univla/shard0 bash models/univla/eval.sh   # one shard
+python -m spurdiag.aggregate results/univla/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model univla`.
 
 ## Notes
 

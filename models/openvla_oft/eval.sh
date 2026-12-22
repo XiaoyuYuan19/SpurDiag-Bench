@@ -1,9 +1,16 @@
 #!/bin/bash
-# OpenVLA-OFT: 180 layouts x 6 instructions. This wrapper calls the paper's launcher unchanged;
-# it is being replaced by `python -m spurdiag.runner --model openvla_oft`.
-set -eu
-HERE=$(cd "$(dirname "$0")" && pwd)
+# OpenVLA-OFT: 180 layouts x 6 instructions -> $OUT/<layout>.json (resumable, shardable with SCENES).
+# Usage: source env.sh; [SCENES=0-17] [OUT=results/openvla_oft/base] bash models/openvla_oft/eval.sh
+# The paper's launcher is legacy/run_sr180.sbatch; this script runs the same model code through spurdiag.runner.
+set -euo pipefail
 : "${SPURDIAG_ROOT:?source env.sh first}"
-echo "See $HERE/legacy/run_sr180.sbatch for the exact command used in the paper;"
-echo "its cluster-specific paths are being replaced by env.sh variables (docs/RELEASE_TODO.md)."
-exit 1
+cd "$SPURDIAG_ROOT"
+SCENES=${SCENES:-0-179}
+OUT=${OUT:-$SPURDIAG_RESULTS/openvla_oft/base}
+export MUJOCO_GL=egl TOKENIZERS_PARALLELISM=false
+mkdir -p "$OUT"
+export OPENVLA_OFT_ROOT=${OPENVLA_OFT_ROOT:-$SPURDIAG_BACKBONES/openvla-oft}
+export CKPT=${CKPT:-moojink/openvla-7b-oft-finetuned-libero-object}
+export UNNORM_KEY=${UNNORM_KEY:-libero_object_no_noops}
+export PYTHONPATH="$OPENVLA_OFT_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$OPENVLA_OFT_ROOT/.venv/bin/python" -m spurdiag.runner --model openvla_oft --scenes "$SCENES" --out "$OUT"

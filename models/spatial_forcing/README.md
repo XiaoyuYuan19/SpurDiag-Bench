@@ -25,8 +25,15 @@ git apply ../../models/spatial_forcing/patches/openvla-oft.working_tree.patch
 
 ```bash
 source env.sh
-bash models/spatial_forcing/eval.sh            # calls legacy/run_sr180.sbatch
+bash models/spatial_forcing/eval.sh                   # all 180 layouts -> results/spatial_forcing/base/
+SCENES=0-17 OUT=results/spatial_forcing/shard0 bash models/spatial_forcing/eval.sh   # one shard
+python -m spurdiag.aggregate results/spatial_forcing/base
 ```
+
+`adapter.py` implements `spurdiag.policy.Policy` with the model's official observation
+preprocessing, prompt handling, chunking and un-normalization; `eval.sh` sets the
+environment (and starts the policy server where the model has one) and calls
+`python -m spurdiag.runner --model spatial_forcing`.
 
 ## Notes
 

@@ -21,18 +21,19 @@ Adapter = `models/<name>/adapter.py` implementing `spurdiag.policy.Policy` with 
 
 | model | adapter | eval.sh | notes |
 |---|---|---|---|
-| flower | written | legacy stub | |
-| pi0 / pi05 | written | legacy stub | websocket client; eval.sh must start the openpi server |
-| openvla_oft / spatial_forcing | written | legacy stub | transformers fork |
-| rynnvla | written | legacy stub | solver args copied from legacy sbatch |
-| dreamvla | **blocked** | legacy stub | the paper client imports `config.py`, `model_adapter.py`, `observation.py` from the private `experiments/23_dreamvla/`, which is not in git; it is in the Allas archive of `experiments/` (moved 2026-12-19). Restore after the CSC closure. |
-| openvla | todo | legacy stub | from `legacy/basket_grid_openvla_traj.py` |
-| univla | todo | legacy stub | from `legacy/basket_grid_univla_traj.py` (history-action prompt, latent action decoder) |
-| vla_jepa | todo | legacy stub | server + client; `GRIP_MODE` flip/norm |
-| memoryvla | todo | legacy stub | HTTP server + client |
-| xvla | todo | legacy stub | HTTP server + client; `max_steps = 800`, absolute control |
+| flower | written | written | |
+| pi0 / pi05 | written | written | openpi websocket server started by eval.sh |
+| openvla | written | written | |
+| openvla_oft / spatial_forcing | written | written | transformers fork |
+| univla | written | written | history-action prompt, latent action decoder |
+| vla_jepa | written | written | policy server; `GRIP_MODE` flip (released) / norm (ours) |
+| memoryvla | written | written | HTTP server, chunk of 8 |
+| xvla | written | written | HTTP server; `max_steps = 800`, absolute control, stop at first success, env seed 142 |
+| rynnvla | written | written | solver args copied from the paper launcher |
+| dreamvla | **blocked** | stub | the paper client imports `config.py`, `model_adapter.py`, `observation.py` from the private `experiments/23_dreamvla/`, which is not in git; it is in the Allas archive of `experiments/` (moved 2026-12-19). Restore after the CSC closure. |
 
-Each `eval.sh` becomes: set env vars → (start server) → `python -m spurdiag.runner`.
+None of the adapters has been run yet on a fresh clone; the server start-up waits in
+`eval.sh` (`sleep 60/90`) are placeholders until then.
 
 ## Fine-tuned checkpoints (Hugging Face)
 
