@@ -9,6 +9,8 @@ SCENES=${SCENES:-0-179}
 OUT=${OUT:-$SPURDIAG_RESULTS/dreamvla/base}
 export MUJOCO_GL=egl TOKENIZERS_PARALLELISM=false
 mkdir -p "$OUT"
-# DreamVLA's model-side adapter modules are being restored from the archive (docs/RELEASE_TODO.md).
-echo "DreamVLA adapter not yet available; see legacy/basket_grid_dreamvla.py and docs/RELEASE_TODO.md" >&2
-exit 1
+export DREAMVLA_ROOT=${DREAMVLA_ROOT:-$SPURDIAG_BACKBONES/DreamVLA}
+export DREAMVLA_ASSETS=${DREAMVLA_ASSETS:?directory with libero_obj_94.pth and vit_mae/mae_pretrain_vit_base.pth}
+export ENSEMBLING_TEMP=${ENSEMBLING_TEMP:-0.01}
+export PYTHONPATH="$DREAMVLA_ROOT:$SPURDIAG_BACKBONES/openpi/third_party/libero:${PYTHONPATH:-}"
+"$DREAMVLA_ROOT/.venv/bin/python" -m spurdiag.runner --model dreamvla --scenes "$SCENES" --out "$OUT"

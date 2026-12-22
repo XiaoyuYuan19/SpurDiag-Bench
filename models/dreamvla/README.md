@@ -37,4 +37,4 @@ environment (and starts the policy server where the model has one) and calls
 
 ## Notes
 
-`ENSEMBLING_TEMP=0.01` as in the official evaluation. The patch touches `utils/data_utils.py` only.
+`ENSEMBLING_TEMP=0.01` as in the official evaluation. `official_adapter/` is the paper's model-side wrapper (official imports, CLIP text encoding, MAE ViT, overlapping-chunk ensemble, observation translation); `adapter.py` plugs it into the runner. The patch touches `utils/data_utils.py` only.
