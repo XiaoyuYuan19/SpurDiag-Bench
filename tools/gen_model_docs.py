@@ -10,7 +10,7 @@ MODELS = [
      "openpi `pi0_libero` (gs://openpi-assets/checkpoints/pi0_libero)",
      "websocket server (`serve_pi0.py`, openpi policy server) + client",
      "basket_grid_pi0_traj.py", "run_eval_180_mask.sh", "run_basket_frzact_v2.sh",
-     "The eval client is `basket_grid_pi0_traj_maskrot.py` in the paper runs (rotation "
+     "Two environments: the policy server runs in openpi's main `.venv`, the client in `examples/libero/.venv` (LIBERO + robosuite). The eval client is `basket_grid_pi0_traj_maskrot.py` in the paper runs (rotation "
      "components of the action are masked for the D_var dump only; the executed action is "
      "unchanged). The openpi patch adds the `pi0_libero_basket_*` training configs and "
      "the frozen-action-expert filter."),
@@ -18,7 +18,7 @@ MODELS = [
      "openpi `pi05_libero`",
      "websocket server (openpi policy server) + client",
      "basket_grid_pi05.py", "run_eval_180.sh", "run_23_train.sh",
-     "Fine-tuning config: `legacy/openpi_training_config.py` (LoRA r=16, frozen action "
+     "Two environments: the policy server runs in openpi's main `.venv`, the client in `examples/libero/.venv` (LIBERO + robosuite). Fine-tuning config: `legacy/openpi_training_config.py` (LoRA r=16, frozen action "
      "expert and frozen Gemma base, 6k steps)."),
     ("openvla", "OpenVLA", "https://github.com/openvla/openvla", "c8f03f4",
      "`openvla/openvla-7b-finetuned-libero-object`",
@@ -158,7 +158,8 @@ export PYTHONPATH="$OPENPI_ROOT/third_party/libero:${PYTHONPATH:-}"
     policy:checkpoint --policy.config "$CONFIG" --policy.dir "$CKPT" > "$OUT/server.log" 2>&1 &
 SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
 sleep 60
-"$OPENPI_ROOT/.venv/bin/python" -m spurdiag.runner --model pi0 --scenes "$SCENES" --out "$OUT" --opt port=$PORT
+# the client needs LIBERO/robosuite: openpi installs them in examples/libero/.venv (uv sync there)
+"$OPENPI_ROOT/examples/libero/.venv/bin/python" -m spurdiag.runner --model pi0 --scenes "$SCENES" --out "$OUT" --opt port=$PORT
 """,
     "pi05": """\
 export OPENPI_ROOT=${OPENPI_ROOT:-$SPURDIAG_BACKBONES/openpi}
@@ -170,7 +171,8 @@ export PYTHONPATH="$OPENPI_ROOT/third_party/libero:${PYTHONPATH:-}"
     policy:checkpoint --policy.config "$CONFIG" --policy.dir "$CKPT" > "$OUT/server.log" 2>&1 &
 SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
 sleep 60
-"$OPENPI_ROOT/.venv/bin/python" -m spurdiag.runner --model pi05 --scenes "$SCENES" --out "$OUT" --opt port=$PORT
+# the client needs LIBERO/robosuite: openpi installs them in examples/libero/.venv (uv sync there)
+"$OPENPI_ROOT/examples/libero/.venv/bin/python" -m spurdiag.runner --model pi05 --scenes "$SCENES" --out "$OUT" --opt port=$PORT
 """,
     "openvla": """\
 export OPENVLA_ROOT=${OPENVLA_ROOT:-$SPURDIAG_BACKBONES/openvla}

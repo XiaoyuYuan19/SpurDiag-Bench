@@ -18,4 +18,5 @@ export PYTHONPATH="$OPENPI_ROOT/third_party/libero:${PYTHONPATH:-}"
     policy:checkpoint --policy.config "$CONFIG" --policy.dir "$CKPT" > "$OUT/server.log" 2>&1 &
 SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
 sleep 60
-"$OPENPI_ROOT/.venv/bin/python" -m spurdiag.runner --model pi05 --scenes "$SCENES" --out "$OUT" --opt port=$PORT
+# the client needs LIBERO/robosuite: openpi installs them in examples/libero/.venv (uv sync there)
+"$OPENPI_ROOT/examples/libero/.venv/bin/python" -m spurdiag.runner --model pi05 --scenes "$SCENES" --out "$OUT" --opt port=$PORT

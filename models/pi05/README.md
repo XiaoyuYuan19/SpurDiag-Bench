@@ -37,4 +37,4 @@ environment (and starts the policy server where the model has one) and calls
 
 ## Notes
 
-Fine-tuning config: `legacy/openpi_training_config.py` (LoRA r=16, frozen action expert and frozen Gemma base, 6k steps).
+Two environments: the policy server runs in openpi's main `.venv`, the client in `examples/libero/.venv` (LIBERO + robosuite). Fine-tuning config: `legacy/openpi_training_config.py` (LoRA r=16, frozen action expert and frozen Gemma base, 6k steps).

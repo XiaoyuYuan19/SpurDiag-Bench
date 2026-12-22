@@ -37,4 +37,4 @@ environment (and starts the policy server where the model has one) and calls
 
 ## Notes
 
-The eval client is `basket_grid_pi0_traj_maskrot.py` in the paper runs (rotation components of the action are masked for the D_var dump only; the executed action is unchanged). The openpi patch adds the `pi0_libero_basket_*` training configs and the frozen-action-expert filter.
+Two environments: the policy server runs in openpi's main `.venv`, the client in `examples/libero/.venv` (LIBERO + robosuite). The eval client is `basket_grid_pi0_traj_maskrot.py` in the paper runs (rotation components of the action are masked for the D_var dump only; the executed action is unchanged). The openpi patch adds the `pi0_libero_basket_*` training configs and the frozen-action-expert filter.
