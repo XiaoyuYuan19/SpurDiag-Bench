@@ -26,15 +26,16 @@ Adapter = `models/<name>/adapter.py` implementing `spurdiag.policy.Policy` with 
 | pi0 / pi05 | written | written | openpi websocket server started by eval.sh |
 | openvla | written | written | |
 | openvla_oft / spatial_forcing | written | written | transformers fork |
-| univla | written | written | history-action prompt, latent action decoder |
+| univla | written | written | **smoke passed 2026-12-22**: layout 0001 × 6 on one GH200 in 4 min 53 s (model load included), SR 1/6, `aggregate` output as expected (`docs/slurm_example.sbatch`) |
 | vla_jepa | written | written | policy server; `GRIP_MODE` flip (released) / norm (ours) |
 | memoryvla | written | written | HTTP server, chunk of 8 |
 | xvla | written | written | HTTP server; `max_steps = 800`, absolute control, stop at first success, env seed 142 |
 | rynnvla | written | written | solver args copied from the paper launcher |
 | dreamvla | **blocked** | stub | the paper client imports `config.py`, `model_adapter.py`, `observation.py` from the private `experiments/23_dreamvla/`, which is not in git; it is in the Allas archive of `experiments/` (moved 2026-12-19). Restore after the CSC closure. |
 
-None of the adapters has been run yet on a fresh clone; the server start-up waits in
-`eval.sh` (`sleep 60/90`) are placeholders until then.
+Only UniVLA has been run through the new runner so far (one layout); the other
+adapters are transcribed from the paper clients and not yet executed. The server
+start-up waits in `eval.sh` (`sleep 60/90`) are placeholders until then.
 
 ## Fine-tuned checkpoints (Hugging Face)
 
