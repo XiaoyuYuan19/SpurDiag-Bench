@@ -284,6 +284,7 @@ Hyperparameters and steps: `docs/RESULTS.md`. Launcher used for the paper runs:
 
 HF_USER = "Xiaoyu19"
 NO_FROZEN_HEAD = {"openvla"}   # no detachable action head: unfrozen-head arm only
+UPLOADED = {"spurdiag-openvla-unfrozen-head"}   # repositories already on Hugging Face
 
 
 def main():
@@ -308,7 +309,9 @@ def main():
             os.makedirs(f"{d}/finetune", exist_ok=True)
             arms = []
             for arm in (["unfrozen-head"] if name in NO_FROZEN_HEAD else ["frozen-head", "unfrozen-head"]):
-                arms.append(f"| {arm.replace('-', ' ')} | `{HF_USER}/spurdiag-{name.replace('_', '-')}-{arm}` | upload pending |")
+                rid = f"spurdiag-{name.replace('_', '-')}-{arm}"
+                st = f"[available](https://huggingface.co/{HF_USER}/{rid})" if rid in UPLOADED else "upload pending"
+                arms.append(f"| {arm.replace('-', ' ')} | `{HF_USER}/{rid}` | {st} |")
             with open(f"{d}/finetune/README.md", "w") as f:
                 f.write(FT.format(display=display, ftl=ftl, arms="\n".join(arms)))
         rows.append(f"| {display} | {url} | `{commit}` | {ckpt} | "

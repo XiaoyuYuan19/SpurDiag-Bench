@@ -39,10 +39,11 @@ start-up waits in `eval.sh` (`sleep 60/90`) are placeholders until then.
 
 ## Fine-tuned checkpoints (Hugging Face)
 
-- [ ] Measure sizes; LoRA models upload adapters only.
-- [ ] One repository per checkpoint with a model card: base checkpoint, data, steps,
-      arm (frozen / unfrozen head), paper table row.
-- [ ] Write the download path into `models/<name>/finetune/README.md`.
+- [x] `Xiaoyu19/spurdiag-openvla-unfrozen-head` (merged LoRA, 15 GB) with model card (2026-12-22).
+- [ ] The other 12 checkpoints (π0, π0.5, UniVLA, X-VLA, MemoryVLA, VLA-JEPA; two arms each) are in the
+      cluster archive; upload with the same card template (`tools/hf_cards/`).
+- [ ] Download paths are already in `models/<name>/finetune/README.md`; flip each row to
+      "available" as it lands.
 
 ## Verification (needs a GPU cluster)
 
