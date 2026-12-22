@@ -1,5 +1,5 @@
 #!/bin/bash
-# Download Gate-A weights into xyuan/hf_cache, then symlink under
+# Download Gate-A weights into $HF_HOME, then symlink under
 # backbone/rynnvla/rynnvla-002/ckpts/ (gitignored). ARM login or GPU node.
 set -euo pipefail
 ROOT=${SPURDIAG_ROOT}

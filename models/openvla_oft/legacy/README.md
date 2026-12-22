@@ -3,7 +3,7 @@
 Same 4 playbook steps + 7 metrics as JEPA/UniVLA/MemoryVLA/OpenVLA/pi0.
 OFT has an L1 action head → **oracle + frzact**. Vanilla OpenVLA (exp35) had no head.
 
-Host: Triton `xyuan/SpurDiag-Bench` (Roihu is the main copy). Layout: `docs/TRITON_ANNEX.md`.
+Host: the cluster copy of the repository (paths via env.sh).
 Git branch: **`triton-oft`**. Slurm account for H200 ellis partition: **`ellis_users`** (not `cs`).
 
 ## Arms

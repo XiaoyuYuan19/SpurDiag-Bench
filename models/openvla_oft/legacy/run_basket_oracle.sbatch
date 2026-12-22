@@ -11,12 +11,12 @@
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=512G
 #SBATCH --time=4-00:00:00
-#SBATCH --output=/scratch/cs/sentientai-behavior/xyuan/SpurDiag-Bench/experiments/38_openvla_oft_official_basket/logs/bsk_ora_%j.out
-#SBATCH --error=/scratch/cs/sentientai-behavior/xyuan/SpurDiag-Bench/experiments/38_openvla_oft_official_basket/logs/bsk_ora_%j.err
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/38_openvla_oft_official_basket/logs/bsk_ora_%j.out
+#SBATCH --error=${SPURDIAG_ROOT}/experiments/38_openvla_oft_official_basket/logs/bsk_ora_%j.err
 
 set -euo pipefail
-EXP="/scratch/cs/sentientai-behavior/xyuan/SpurDiag-Bench/experiments/38_openvla_oft_official_basket"
-ROOT="/scratch/cs/sentientai-behavior/xyuan/SpurDiag-Bench"
+EXP="${SPURDIAG_ROOT}/experiments/38_openvla_oft_official_basket"
+ROOT="${SPURDIAG_ROOT}"
 # shellcheck disable=SC1091
 source "$ROOT/env.sh"
 
@@ -47,7 +47,7 @@ export WANDB_DIR="$EXP/wandb_basket_oracle"
 mkdir -p "$WANDB_DIR" "$EXP/runs/basket_oracle" "$EXP/logs"
 export TOKENIZERS_PARALLELISM=false
 
-CKPT=/scratch/cs/sentientai-behavior/xyuan/hf_cache/hub/models--moojink--openvla-7b-oft-finetuned-libero-object/snapshots/4c89574e1c538b6c102f43f0526d60a9d3650148
+CKPT=${HF_HOME}/hub/models--moojink--openvla-7b-oft-finetuned-libero-object/snapshots/4c89574e1c538b6c102f43f0526d60a9d3650148
 RUN_DIR="$EXP/runs/basket_oracle"
 echo "CKPT=$CKPT RUN_DIR=$RUN_DIR dataset=spurdiag_basket_no_noops"
 
