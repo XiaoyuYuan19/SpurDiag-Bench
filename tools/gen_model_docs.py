@@ -267,13 +267,17 @@ Both arms start from the released LIBERO-Object checkpoint and train on the 1897
 scripted demonstrations (`data_pipeline/`) with the official recipe
 (`docs/RESULTS.md`, Appendix C of the paper).
 
-| Arm | Hugging Face | Steps |
+| Arm | Hugging Face | Status |
 |---|---|---|
-| frozen head | *(upload pending)* | see docs/RESULTS.md |
-| unfrozen head | *(upload pending)* | see docs/RESULTS.md |
-
-Launcher used for the paper runs: `../legacy/{ftl}`.
+{arms}
+Hyperparameters and steps: `docs/RESULTS.md`. Launcher used for the paper runs:
+`../legacy/{ftl}`. To evaluate a fine-tuned checkpoint, download it and pass its path as
+`CKPT` to `../eval.sh` (plus the model-specific keys named in `../README.md`, e.g.
+`UNNORM_KEY=spurdiag_basket_no_noops` for the OpenVLA family, `GRIP_MODE=norm` for VLA-JEPA).
 """
+
+HF_USER = "Xiaoyu19"
+NO_FROZEN_HEAD = {"openvla"}   # no detachable action head: unfrozen-head arm only
 
 
 def main():
@@ -296,8 +300,11 @@ def main():
         os.chmod(f"{d}/eval.sh", 0o755)
         if ftl:
             os.makedirs(f"{d}/finetune", exist_ok=True)
+            arms = []
+            for arm in (["unfrozen-head"] if name in NO_FROZEN_HEAD else ["frozen-head", "unfrozen-head"]):
+                arms.append(f"| {arm.replace('-', ' ')} | `{HF_USER}/spurdiag-{name.replace('_', '-')}-{arm}` | upload pending |")
             with open(f"{d}/finetune/README.md", "w") as f:
-                f.write(FT.format(display=display, ftl=ftl))
+                f.write(FT.format(display=display, ftl=ftl, arms="\n".join(arms)))
         rows.append(f"| {display} | {url} | `{commit}` | {ckpt} | "
                     f"{', '.join('`'+p+'`' for p in pfiles) or '—'} |")
     with open("docs/BACKBONES.md", "w") as f:

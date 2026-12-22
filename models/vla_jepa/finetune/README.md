@@ -4,9 +4,11 @@ Both arms start from the released LIBERO-Object checkpoint and train on the 1897
 scripted demonstrations (`data_pipeline/`) with the official recipe
 (`docs/RESULTS.md`, Appendix C of the paper).
 
-| Arm | Hugging Face | Steps |
+| Arm | Hugging Face | Status |
 |---|---|---|
-| frozen head | *(upload pending)* | see docs/RESULTS.md |
-| unfrozen head | *(upload pending)* | see docs/RESULTS.md |
-
-Launcher used for the paper runs: `../legacy/run30.sh`.
+| frozen head | `Xiaoyu19/spurdiag-vla-jepa-frozen-head` | upload pending |
+| unfrozen head | `Xiaoyu19/spurdiag-vla-jepa-unfrozen-head` | upload pending |
+Hyperparameters and steps: `docs/RESULTS.md`. Launcher used for the paper runs:
+`../legacy/run30.sh`. To evaluate a fine-tuned checkpoint, download it and pass its path as
+`CKPT` to `../eval.sh` (plus the model-specific keys named in `../README.md`, e.g.
+`UNNORM_KEY=spurdiag_basket_no_noops` for the OpenVLA family, `GRIP_MODE=norm` for VLA-JEPA).
