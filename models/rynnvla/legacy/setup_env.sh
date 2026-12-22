@@ -5,9 +5,9 @@
 # Rule: any uv pip extra MUST be --no-deps. Fairscale without --no-deps pulled
 # torch 2.13 + numpy 2.x into this venv and broke the univla stack via the pth.
 set -euo pipefail
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 RV=$ROOT/backbone/rynnvla
-UV=/users/xyuan/.local/share/bin/uv
+UV=${HOME}/.local/share/bin/uv
 UNIVLA_PY=$ROOT/backbone/univla/.venv/bin/python
 LIBERO=$ROOT/backbone/openpi/third_party/libero
 
@@ -25,9 +25,9 @@ if [ ! -d "$RV/rynnvla-002" ]; then
   exit 2
 fi
 
-export UV_CACHE_DIR=/scratch/project_2019711/xyuan/uv_cache
-export UV_PYTHON_INSTALL_DIR=/scratch/project_2019711/xyuan/uv_python
-export TMPDIR=/scratch/project_2019711/xyuan/uv_tmp
+export UV_CACHE_DIR=${SPURDIAG_SCRATCH}/uv_cache
+export UV_PYTHON_INSTALL_DIR=${SPURDIAG_SCRATCH}/uv_python
+export TMPDIR=${SPURDIAG_SCRATCH}/uv_tmp
 mkdir -p "$UV_CACHE_DIR" "$TMPDIR"
 
 if [ ! -x "$RV/.venv/bin/python" ]; then

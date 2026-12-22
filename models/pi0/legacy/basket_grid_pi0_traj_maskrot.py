@@ -14,6 +14,7 @@ NOTE: --out and --actdir may be absolute; relative paths resolve against THIS fi
 """
 from __future__ import annotations
 
+import os
 import collections
 import dataclasses
 import glob
@@ -29,7 +30,7 @@ from libero.libero.envs import OffScreenRenderEnv
 from openpi_client import image_tools
 from openpi_client import websocket_client_policy as _wcp
 
-ROOT = pathlib.Path("/scratch/project_2019711/xyuan/SpurDiag-Bench")
+ROOT = pathlib.Path(os.environ["SPURDIAG_ROOT"])
 SUITE = "libero_position_binding_v6"
 BDDL_DIR = ROOT / "data" / "bddl" / SUITE
 INIT_DIR = ROOT / "data" / "init_files" / SUITE
@@ -74,7 +75,7 @@ class Args:
     actdir: str = "dvar_actions"
 
 
-__import__("sys").path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
 PL = poslog.PosLog()
 
 def _quat2axisangle(quat):

@@ -1,5 +1,6 @@
+import os
 import sys, torch
-VJ = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa"
+VJ = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa"
 sys.path.insert(0, VJ)
 from omegaconf import OmegaConf
 from starVLA.model.framework import build_framework

@@ -4,7 +4,7 @@ This is the CORRECT place-in-basket holeout data (475). The grasp-only spurdiag_
 stays registered but is no longer the fine-tune target. Run from backbone/univla/."""
 import os
 
-ROOT = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla"
+ROOT = os.environ["SPURDIAG_ROOT"] + "/backbone/univla"
 
 
 def patch(path, anchor, addition, guard):

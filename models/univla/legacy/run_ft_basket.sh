@@ -1,14 +1,13 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --time=6:00:00
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/24_univla/logs/ft_%x_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/24_univla/logs/ft_%x_%j.log
 set -x
-REPO=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla
+REPO=${SPURDIAG_ROOT}/backbone/univla
 CK=$REPO/checkpoints
-E24=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/24_univla
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache
+E24=${SPURDIAG_ROOT}/experiments/24_univla
+export HF_HOME=${HF_HOME}
 export UNIVLA_ATTN=sdpa
 export WANDB_MODE=offline
 export TOKENIZERS_PARALLELISM=false
@@ -25,7 +24,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 $REPO/.venv/bin/torchrun --standalone --nnodes 1 --nproc-per-node 1 vla-scripts/finetune_libero.py \
   --vla_path "$VLA_PATH" \
   --lam_path "$CK/univla-latent-action-model/lam-stage-2.ckpt" \
-  --data_root_dir /scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/tfds \
+  --data_root_dir ${SPURDIAG_ROOT}/datasets/tfds \
   --dataset_name ${DSET:-spurdiag_basket_no_noops} \
   --run_root_dir "$E24/runs" \
   --adapter_tmp_dir "$E24/adapter_tmp" \

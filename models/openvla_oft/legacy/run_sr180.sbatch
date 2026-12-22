@@ -1,19 +1,18 @@
 #!/bin/bash
 # exp47 #12 / #23 — OpenVLA-OFT 与 Spatial-Forcing 的 180x6 base eval。
 # 复用 exp38 的 basket_grid_oft.py（不改那个文件），结果落到 47 的 results 下。
-# 用法: sbatch [--account=...] --export=ALL,MODEL=oft|spatialforcing,CKPT_SRC=<dir>,TAG=base[,USE_PROPRIO=..]
+# 用法: sbatch --export=ALL,MODEL=oft|spatialforcing,CKPT_SRC=<dir>,TAG=base[,USE_PROPRIO=..]
 #SBATCH --job-name=o47-sr180
-#SBATCH --account=project_2019711
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=3:00:00
 #SBATCH --array=0-35
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/47_fig1a_repro/logs/%x_%A_%a.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/47_fig1a_repro/logs/%x_%A_%a.log
 
 set -uo pipefail
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 EXP="$ROOT/experiments/47_fig1a_repro"
 E38="$ROOT/experiments/38_openvla_oft_official_basket"
 source "$ROOT/env.sh"
@@ -44,7 +43,7 @@ TF_PREFIX=""
 if [ "${TF_FORK:-0}" = 1 ]; then TF_PREFIX="$EXP/transformers_oft_fork/src:"; fi
 export PYTHONPATH="${TF_PREFIX}$ROOT/backbone/openvla-oft:$ROOT/backbone/openvla-oft/_deps:$ROOT/backbone/openvla/_deps:$OPENPI_ROOT/third_party/libero${PYTHONPATH:+:$PYTHONPATH}"
 export MUJOCO_GL=egl TOKENIZERS_PARALLELISM=false TF_CPP_MIN_LOG_LEVEL=2
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache HF_HUB_OFFLINE=1
+export HF_HOME=${HF_HOME} HF_HUB_OFFLINE=1
 export SB="$ROOT"
 export UNNORM_KEY="${UNNORM_KEY:-libero_object_no_noops}"
 export USE_PROPRIO="${USE_PROPRIO:-True}"

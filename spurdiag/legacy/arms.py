@@ -8,7 +8,8 @@
   seed     env.seed() 吃的数
   succ_from_len  True: 该 harness 成功即 break, 所以 len(ep) < maxsteps 就是成功
 """
-E = "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments"
+import os
+E = os.environ["SPURDIAG_ROOT"] + "/experiments"
 
 ARMS = [
  # model        arm        actdir                                              refdir                                  maxsteps is_delta seed succ_from_len

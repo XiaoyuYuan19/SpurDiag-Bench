@@ -1,15 +1,14 @@
 #!/bin/bash
 # pi0.5 180x6 grid SR + 7-DoF dump for D_var. NSC=2 -> array 0-89.
-#SBATCH --account=project_2019711
 #SBATCH --partition=gpularge
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=1:00:00
 #SBATCH --job-name=pi05_180
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/23_train/logs/%x_%A_%a.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/23_train/logs/%x_%A_%a.log
 set -euo pipefail
-cd /scratch/project_2019711/xyuan/SpurDiag-Bench
+cd ${SPURDIAG_ROOT}
 source env.sh
 E23=experiments/23_train
 E37=experiments/37_pi0_official_basket
@@ -20,7 +19,7 @@ NSC=${NSC:-2}
 S=$(( ${SLURM_ARRAY_TASK_ID:-0} * NSC ))
 SCENES=$(seq $S $((S+NSC-1)) | tr '\n' ' ')
 
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 OUT="$ROOT/experiments/23_train/eval/sr180_${TAG}"
 ACT="$ROOT/experiments/23_train/eval/dvar_actions"
 LIB="$OPENPI_ROOT/third_party/libero/libero/libero"

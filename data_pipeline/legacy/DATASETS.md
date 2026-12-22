@@ -37,10 +37,10 @@ Triton annex copies only the OFT working set; Roihu keeps the rest. See `docs/TR
 
 | path | what |
 |---|---|
-| `<xyuan>/hf_cache` | HuggingFace Hub cache (`HF_HOME`). Sibling of the repo. Roihu: `/scratch/project_2019711/xyuan/hf_cache`. Triton: `/scratch/cs/sentientai-behavior/xyuan/hf_cache`. Runtime weights live in `backbone/`; cache is download leftovers. Missing Hub files re-download. |
-| `/scratch/project_2019711/xyuan/LLM2QSE` | course project, not SpurDiag |
-| `/scratch/project_2019711/xyuan/.recycle/2026-08-26/` | mv-not-rm recycle (eval_ood_bundles, xvla_data, libero_raw, miniforge, uv caches) |
-| `/scratch/project_2019711/xyuan/MOVED.txt` | single move log |
+| `<xyuan>/hf_cache` | HuggingFace Hub cache (`HF_HOME`). Sibling of the repo. Roihu: `${HF_HOME}`. Triton: `/scratch/cs/sentientai-behavior/xyuan/hf_cache`. Runtime weights live in `backbone/`; cache is download leftovers. Missing Hub files re-download. |
+| `${SPURDIAG_SCRATCH}/LLM2QSE` | course project, not SpurDiag |
+| `${SPURDIAG_SCRATCH}/.recycle/2026-08-26/` | mv-not-rm recycle (eval_ood_bundles, xvla_data, libero_raw, miniforge, uv caches) |
+| `${SPURDIAG_SCRATCH}/MOVED.txt` | single move log |
 
 ## `backbone/` vs `hf_cache`
 

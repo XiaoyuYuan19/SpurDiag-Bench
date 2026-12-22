@@ -4,9 +4,10 @@
 Both: data repo_id -> local/spurdiag_oracledemos_basket, num_train_steps -> 1000.
 Idempotent.
 """
+import os
 import pathlib, re
 
-F = pathlib.Path("/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi/src/openpi/training/config.py")
+F = pathlib.Path(os.environ["SPURDIAG_ROOT"] + "/backbone/openpi/src/openpi/training/config.py")
 s = F.read_text()
 
 if 'name="pi05_libero_basket_frozenact"' in s:

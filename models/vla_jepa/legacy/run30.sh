@@ -1,16 +1,15 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=240G
 #SBATCH --ntasks-per-node=1
 #SBATCH --time=36:00:00
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/30_official_basket/logs/%x_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/30_official_basket/logs/%x_%j.log
 set -x
-R=/scratch/project_2019711/xyuan/SpurDiag-Bench
+R=${SPURDIAG_ROOT}
 VJ=$R/backbone/vla_jepa
 source $R/env.sh
 export PYTHONPATH="$VJ:$PYTHONPATH"
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache
+export HF_HOME=${HF_HOME}
 export HF_HUB_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=8

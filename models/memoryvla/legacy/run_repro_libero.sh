@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpularge
 #SBATCH --nodes=2
 #SBATCH --gres=gpu:gh200:4
@@ -7,15 +6,15 @@
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=400G
 #SBATCH --time=24:00:00
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/34_memvla_official_basket/logs/repro_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/34_memvla_official_basket/logs/repro_%j.log
 set -x
-MEMVLA=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/memvla
-E34=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/34_memvla_official_basket
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache HF_HUB_OFFLINE=1
+MEMVLA=${SPURDIAG_ROOT}/backbone/memvla
+E34=${SPURDIAG_ROOT}/experiments/34_memvla_official_basket
+export HF_HOME=${HF_HOME} HF_HUB_OFFLINE=1
 export WANDB_MODE=offline TOKENIZERS_PARALLELISM=false TF_CPP_MIN_LOG_LEVEL=2 TF_FORCE_GPU_ALLOW_GROWTH=true
 export OMP_NUM_THREADS=8 NCCL_ASYNC_ERROR_HANDLING=1
 BASE=$MEMVLA/pretrained/openvla-7b-prismatic/checkpoints/step-295000-epoch-40-loss=0.2200.pt
-TFDS=/scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/tfds
+TFDS=${SPURDIAG_ROOT}/datasets/tfds
 cd "$MEMVLA"
 MASTER=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n1)
 export MASTER_ADDR=$MASTER MASTER_PORT=29537

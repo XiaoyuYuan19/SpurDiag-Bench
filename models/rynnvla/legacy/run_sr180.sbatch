@@ -1,18 +1,17 @@
 #!/bin/bash
 # exp47 #14 — RynnVLA-002 的 180x6 base eval。
-# 用法: sbatch [--account=...] --export=ALL,TAG=base
+# 用法: sbatch --export=ALL,TAG=base
 #SBATCH --job-name=o47-sr180-rynn
-#SBATCH --account=project_2011211
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=120G
 #SBATCH --time=6:00:00
 #SBATCH --array=0-35
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/47_fig1a_repro/logs/%x_%A_%a.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/47_fig1a_repro/logs/%x_%A_%a.log
 
 set -uo pipefail
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 EXP="$ROOT/experiments/47_fig1a_repro"
 RV="$ROOT/backbone/rynnvla"
 LIBERO="$ROOT/backbone/openpi/third_party/libero"
@@ -34,7 +33,7 @@ mkdir -p "$JSON_DIR" "$EXP/logs" "$JSON_DIR/_rynn_out_$SH"
 
 [ "$(uname -m)" = aarch64 ] || { echo "REFUSE: need aarch64 GPU node"; exit 2; }
 export PYTHONPATH="$RV:$RV/rynnvla-002:$LIBERO${PYTHONPATH:+:$PYTHONPATH}"
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache
+export HF_HOME=${HF_HOME}
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
 export TF_CPP_MIN_LOG_LEVEL=2 TOKENIZERS_PARALLELISM=false

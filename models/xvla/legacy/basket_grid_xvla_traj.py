@@ -10,8 +10,8 @@ Run (with a deploy server up on server_port):
 import dataclasses, glob, logging, os, pathlib, sys
 import numpy as np, torch, tyro
 
-XV = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/xvla"
-LIBERO = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi/third_party/libero"
+XV = os.environ["SPURDIAG_ROOT"] + "/backbone/xvla"
+LIBERO = os.environ["SPURDIAG_ROOT"] + "/backbone/openpi/third_party/libero"
 sys.path.insert(0, XV); sys.path.insert(0, LIBERO)
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
@@ -32,7 +32,7 @@ class Args:
     act_tag: str = "base"
 
 
-__import__("sys").path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
 PL = poslog.PosLog()
 
 def run_one(policy, proc, env, init_state, target, a, ep_acts):

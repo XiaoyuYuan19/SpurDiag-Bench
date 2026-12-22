@@ -7,7 +7,7 @@ from experiments.robot.libero.run_libero_eval import (
     get_action, get_image_resize_size, set_seed_everywhere,
 )
 
-SB = os.environ.get("SB", "/scratch/project_2019711/xyuan/SpurDiag-Bench")
+SB = os.environ.get("SB", os.environ["SPURDIAG_ROOT"])
 SUITE = "libero_position_binding_v6"
 BDDL_DIR = f"{SB}/data/bddl/{SUITE}"
 INIT_DIR = f"{SB}/data/init_files/{SUITE}"

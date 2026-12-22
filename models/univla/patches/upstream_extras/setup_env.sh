@@ -1,7 +1,7 @@
 #!/bin/bash
-cd /scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla
-export UV_CACHE_DIR=/scratch/project_2019711/xyuan/uv_cache TMPDIR=/scratch/project_2019711/xyuan/uv_tmp
-UV=/users/xyuan/.local/share/bin/uv
+cd ${SPURDIAG_ROOT}/backbone/univla
+export UV_CACHE_DIR=${SPURDIAG_SCRATCH}/uv_cache TMPDIR=${SPURDIAG_SCRATCH}/uv_tmp
+UV=${HOME}/.local/share/bin/uv
 set -x
 $UV venv .venv --python 3.10 || exit 1
 source .venv/bin/activate

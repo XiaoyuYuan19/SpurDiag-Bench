@@ -1,7 +1,7 @@
 import os, yaml as _yaml
 
-VJ = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa"
-E25 = "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/25_vlajepa"
+VJ = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa"
+E25 = os.environ["SPURDIAG_ROOT"] + "/experiments/25_vlajepa"
 os.makedirs(E25 + "/runs", exist_ok=True)
 os.makedirs(E25 + "/logs", exist_ok=True)
 
@@ -10,7 +10,7 @@ base = open(VJ + "/scripts/config/vlajepa_robot_ft.yaml").read()
 reps = {
     "base_vlm: /home/dataset-local/models/Qwen3-VL-2B-Instruct": f"base_vlm: {VJ}/checkpoints/Qwen3-VL-2B",
     "base_encoder: /home/dataset-local/models/vjepa2-vitl-fpc64-256": f"base_encoder: {VJ}/checkpoints/vjepa2-vitl",
-    "data_root_dir: /home/dataset-local/datasets/LeRobot/LEROBOT_LIBERO_DATA": "data_root_dir: /scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/local",
+    "data_root_dir: /home/dataset-local/datasets/LeRobot/LEROBOT_LIBERO_DATA": "data_root_dir: " + os.environ["SPURDIAG_ROOT"] + "/datasets/lerobot/local",
     "data_mix: libero_all": "data_mix: spurdiag_oracle",
     "per_device_batch_size: 32": "per_device_batch_size: 4",
     "max_train_steps: 30000": "max_train_steps: 6000",

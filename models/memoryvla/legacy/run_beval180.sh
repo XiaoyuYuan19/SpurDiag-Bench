@@ -1,18 +1,17 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
 #SBATCH --time=4:00:00
 #SBATCH --array=0-17%6
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/34_memvla_official_basket/logs/beval_%A_%a.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/34_memvla_official_basket/logs/beval_%A_%a.log
 set -x
-MEMVLA=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/memvla
-E34=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/34_memvla_official_basket
-LIBERO=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi/third_party/libero
+MEMVLA=${SPURDIAG_ROOT}/backbone/memvla
+E34=${SPURDIAG_ROOT}/experiments/34_memvla_official_basket
+LIBERO=${SPURDIAG_ROOT}/backbone/openpi/third_party/libero
 export PYTHONPATH="$MEMVLA:$LIBERO:$PYTHONPATH"
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache HF_HUB_OFFLINE=1
+export HF_HOME=${HF_HOME} HF_HUB_OFFLINE=1
 export MUJOCO_GL=egl TF_CPP_MIN_LOG_LEVEL=2 TOKENIZERS_PARALLELISM=false MKL_INTERFACE_LAYER=GNU
 LIB="$LIBERO/libero/libero"; mkdir -p ~/.libero
 printf "benchmark_root: %s\nbddl_files: %s/bddl_files\ninit_states: %s/init_files\ndatasets: %s/../datasets\nassets: %s/assets\n" "$LIB" "$LIB" "$LIB" "$LIB" "$LIB" > ~/.libero/config.yaml

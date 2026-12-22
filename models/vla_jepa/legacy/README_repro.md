@@ -5,7 +5,7 @@ official LIBERO finetune *exactly* to prove OUR training pipeline is faithful. I
 reproduced ckpt matches official (~99.6% on stock libero_object), the bug lives in our
 basket recipe/data, NOT the harness.
 
-Everything is on Roihu. `R=/scratch/project_2019711/xyuan/SpurDiag-Bench`.
+Everything is on Roihu. `R=${SPURDIAG_ROOT}`.
 
 ## STATUS at handoff (2026-08-09)
 - **FULL 30k run SUBMITTED & RUNNING = Slurm job `551338`** (2 nodes rg[1110-1111],
@@ -38,7 +38,7 @@ Everything is on Roihu. `R=/scratch/project_2019711/xyuan/SpurDiag-Bench`.
   from GPU count). `gpumedium` QOS caps GPUs/job → **use `gpularge`** (MaxNodes=10, no cap).
 
 ## Data — location is CORRECT
-- `data_root_dir: /scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/ipec_libero`
+- `data_root_dir: ${SPURDIAG_ROOT}/datasets/lerobot/ipec_libero`
 - Loader joins `data_root_dir / <mixture subdir>` (lerobot_datasets.py:37). Subdirs:
   `libero_{object,goal,spatial,10}_no_noops_1.0.0_lerobot` — all present, downloaded from
   `IPEC-COMMUNITY/*` (byte-identical source to official; video-stored, `observation.images.*`).

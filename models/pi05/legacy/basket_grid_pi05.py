@@ -1,6 +1,7 @@
 """pi0.5 180-grid basket eval via official websocket. Optional 7-DoF dump for D_var."""
 from __future__ import annotations
 
+import os
 import collections
 import dataclasses
 import glob
@@ -17,7 +18,7 @@ from libero.libero.envs import OffScreenRenderEnv
 from openpi_client import image_tools
 from openpi_client import websocket_client_policy as _wcp
 
-ROOT = pathlib.Path("/scratch/project_2019711/xyuan/SpurDiag-Bench")
+ROOT = pathlib.Path(os.environ["SPURDIAG_ROOT"])
 SUITE = "libero_position_binding_v6"
 BDDL_DIR = ROOT / "data" / "bddl" / SUITE
 INIT_DIR = ROOT / "data" / "init_files" / SUITE

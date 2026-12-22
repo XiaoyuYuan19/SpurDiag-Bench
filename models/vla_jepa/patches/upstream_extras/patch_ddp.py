@@ -1,8 +1,9 @@
 """frozenact freezes action_model -> those params get no grad -> DDP raises
 'unused parameters'. Pass find_unused_parameters=True via DistributedDataParallelKwargs."""
+import os
 import ast
 
-F = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa/starVLA/training/train_starvla.py"
+F = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa/starVLA/training/train_starvla.py"
 s = open(F).read()
 guard = "find_unused_parameters=True"
 if guard in s:

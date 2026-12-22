@@ -8,7 +8,7 @@ Run from backbone/univla/.  Prints PATCHED/skip per hunk; asserts anchors exist.
 import io
 import os
 
-ROOT = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla"
+ROOT = os.environ["SPURDIAG_ROOT"] + "/backbone/univla"
 
 
 def patch(path, hunks):

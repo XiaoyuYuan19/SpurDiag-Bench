@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=8

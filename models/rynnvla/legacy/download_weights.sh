@@ -2,7 +2,7 @@
 # Download Gate-A weights into xyuan/hf_cache, then symlink under
 # backbone/rynnvla/rynnvla-002/ckpts/ (gitignored). ARM login or GPU node.
 set -euo pipefail
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 source "$ROOT/env.sh"
 RV=$ROOT/backbone/rynnvla
 PY=$RV/.venv/bin/python
@@ -14,7 +14,7 @@ if [ "$arch" != "aarch64" ]; then
   echo "REFUSE: arch=$arch need aarch64"
   exit 2
 fi
-export HF_HOME="${HF_HOME:-/scratch/project_2019711/xyuan/hf_cache}"
+export HF_HOME="${HF_HOME:-${HF_HOME}}"
 export HF_HUB_CACHE="${HF_HUB_CACHE:-$HF_HOME/hub}"
 export TRANSFORMERS_CACHE="$HF_HOME"
 export HF_HUB_ENABLE_HF_TRANSFER=0

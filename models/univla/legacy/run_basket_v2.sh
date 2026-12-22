@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpularge
 #SBATCH --nodes=2
 #SBATCH --gres=gpu:gh200:4
@@ -7,12 +6,12 @@
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=240G
 #SBATCH --time=36:00:00
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/33_univla_official_basket/logs/%x_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/33_univla_official_basket/logs/%x_%j.log
 set -x
-REPO=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla
+REPO=${SPURDIAG_ROOT}/backbone/univla
 CK=$REPO/checkpoints
-E33=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/33_univla_official_basket
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache HF_HUB_OFFLINE=1
+E33=${SPURDIAG_ROOT}/experiments/33_univla_official_basket
+export HF_HOME=${HF_HOME} HF_HUB_OFFLINE=1
 export UNIVLA_ATTN=sdpa WANDB_MODE=offline TOKENIZERS_PARALLELISM=false
 export TF_CPP_MIN_LOG_LEVEL=2 TF_FORCE_GPU_ALLOW_GROWTH=true OMP_NUM_THREADS=8 NCCL_ASYNC_ERROR_HANDLING=1
 
@@ -38,7 +37,7 @@ srun "$REPO/.venv/bin/torchrun" \
   vla-scripts/finetune_libero.py \
   --vla_path "$VLA_PATH" \
   --lam_path "$CK/univla-latent-action-model/lam-stage-2.ckpt" \
-  --data_root_dir "${DATA_ROOT:-/scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/tfds_v2}" \
+  --data_root_dir "${DATA_ROOT:-${SPURDIAG_ROOT}/datasets/tfds_v2}" \
   --dataset_name "$DSET" \
   --run_root_dir "$E33/runs" \
   --adapter_tmp_dir "$E33/adapter_tmp" \

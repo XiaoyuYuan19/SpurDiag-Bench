@@ -11,16 +11,15 @@
 #
 # Compute: 4×GH200, 36h cap = 28800 BU max. auto_resume if wall-clock cuts.
 #SBATCH --job-name=rynn-gB40
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpumedium
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:gh200:4
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=240G
 #SBATCH --time=1-12:00:00
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/39_rynnvla_official_basket/logs/gateB40_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/39_rynnvla_official_basket/logs/gateB40_%j.log
 set -euo pipefail
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 E=$ROOT/experiments/39_rynnvla_official_basket
 RV=$ROOT/backbone/rynnvla
 LIBERO=$ROOT/backbone/openpi/third_party/libero
@@ -57,7 +56,7 @@ fi
 
 export RYNNVLA_ROOT="$RV"
 export PYTHONPATH="$RV:$RV/rynnvla-002:$LIBERO${PYTHONPATH:+:$PYTHONPATH}"
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache
+export HF_HOME=${HF_HOME}
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 export TF_CPP_MIN_LOG_LEVEL=2

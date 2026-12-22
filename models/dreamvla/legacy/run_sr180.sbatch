@@ -1,18 +1,17 @@
 #!/bin/bash
 # exp47 #17 — DreamVLA 的 180x6 base eval。
-# 用法: sbatch [--account=...] --export=ALL,TAG=base
+# 用法: sbatch --export=ALL,TAG=base
 #SBATCH --job-name=o47-sr180-dv
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=120G
 #SBATCH --time=4:00:00
 #SBATCH --array=0-35
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/47_fig1a_repro/logs/%x_%A_%a.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/47_fig1a_repro/logs/%x_%A_%a.log
 
 set -uo pipefail
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 EXP="$ROOT/experiments/47_fig1a_repro"
 source "$ROOT/experiments/23_dreamvla/roihu_env.sh"
 

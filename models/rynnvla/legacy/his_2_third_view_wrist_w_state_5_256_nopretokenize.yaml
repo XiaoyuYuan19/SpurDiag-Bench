@@ -1,7 +1,7 @@
 META:
   split: all
   libero_task_suite: libero_object
-  raw_data_dir: /scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/rynnvla/libero_object_no_noops_t_256
+  raw_data_dir: ${SPURDIAG_ROOT}/datasets/rynnvla/libero_object_no_noops_t_256
 action_model:
   len_action: 5
   his: 2

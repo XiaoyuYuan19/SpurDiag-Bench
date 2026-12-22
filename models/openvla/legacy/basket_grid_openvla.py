@@ -9,7 +9,7 @@ Report SR only. Saves an mp4 for every rollout."""
 import dataclasses, glob, json, logging, os, pathlib, sys
 import numpy as np, torch, tyro, imageio
 
-REPO = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openvla"
+REPO = os.environ["SPURDIAG_ROOT"] + "/backbone/openvla"
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 sys.path.insert(0, REPO)
 from types import SimpleNamespace

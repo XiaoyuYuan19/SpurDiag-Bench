@@ -1,19 +1,18 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=4:00:00
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/24_univla/logs/eval_%x_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/24_univla/logs/eval_%x_%j.log
 set -x
-REPO=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla
-E24=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/24_univla
-source /scratch/project_2019711/xyuan/SpurDiag-Bench/env.sh
+REPO=${SPURDIAG_ROOT}/backbone/univla
+E24=${SPURDIAG_ROOT}/experiments/24_univla
+source ${SPURDIAG_ROOT}/env.sh
 export PYTHONPATH="$REPO:$OPENPI_ROOT/third_party/libero:$PYTHONPATH"
 export MUJOCO_GL=egl
 export UNIVLA_ATTN=sdpa
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache
+export HF_HOME=${HF_HOME}
 export TOKENIZERS_PARALLELISM=false
 export TF_CPP_MIN_LOG_LEVEL=2
 

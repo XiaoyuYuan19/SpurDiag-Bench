@@ -1,14 +1,15 @@
 """MemoryVLA basket 180x6 eval via deploy server (client-server).
 SUCCESS = prompted target ends INSIDE the live basket box (_in_box), same protocol as basket_grid_univla.
 Run: deploy.py serves the ckpt on --port; this client drives 180 bddl x 6 targets and judges _in_box."""
+import os
 import argparse, glob, json, math, pathlib
 import numpy as np, cv2, requests, torch
 import sys as _sys
-_sys.path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/memvla/evaluation/libero")
+_sys.path.insert(0, os.environ["SPURDIAG_ROOT"] + "/backbone/memvla/evaluation/libero")
 from libero.libero.envs import OffScreenRenderEnv
 from evaluation.libero.libero_utils import get_libero_image, quat2axisangle
 
-ROOT = pathlib.Path('/scratch/project_2019711/xyuan/SpurDiag-Bench')
+ROOT = pathlib.Path(os.environ["SPURDIAG_ROOT"])
 SUITE = 'libero_position_binding_v6'
 BDDL_DIR = ROOT/'data'/'bddl'/SUITE
 INIT_DIR = ROOT/'data'/'init_files'/SUITE
@@ -19,7 +20,7 @@ SHORT = {'milk_1':'mil','bbq_sauce_1':'bbq','chocolate_pudding_1':'cho',
          'tomato_sauce_1':'tom','orange_juice_1':'ora','butter_1':'but'}
 DUMMY = [0.0]*6+[-1.0]; MAX_STEPS = 400; NUM_WAIT = 10; RES = 256; ADIM = 7
 
-__import__("sys").path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
 PL = poslog.PosLog()
 
 def _basket_box(sim):

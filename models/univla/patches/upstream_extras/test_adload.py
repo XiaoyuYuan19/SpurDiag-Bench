@@ -1,5 +1,6 @@
+import os
 import sys, torch, torch.nn as nn
-sys.path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla")
+sys.path.insert(0, os.environ["SPURDIAG_ROOT"] + "/backbone/univla")
 from prismatic.models.policy.transformer_utils import MAPBlock
 
 
@@ -12,7 +13,7 @@ class ActionDecoder(torch.nn.Module):
 
 
 ad = ActionDecoder(window_size=12)
-off = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla/checkpoints/univla-7b-224-sft-libero/univla-libero-object/action_decoder.pt"
+off = os.environ["SPURDIAG_ROOT"] + "/backbone/univla/checkpoints/univla-7b-224-sft-libero/univla-libero-object/action_decoder.pt"
 sd = torch.load(off, map_location="cpu")
 missing, unexpected = ad.load_state_dict(sd, strict=False)
 print("missing keys:", list(missing))

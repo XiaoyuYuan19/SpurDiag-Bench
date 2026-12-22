@@ -2,7 +2,7 @@
 UNNORM / GRIP_MODE). Same CLI as arms17.py:
   python3 arms64.py <tag>  -> shell variables;   python3 arms64.py --list -> tags"""
 import sys
-sys.path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/51_rerun180")
+sys.path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180")
 from arms17 import ARMS as _A17
 
 TAGS = ["UniVLA_base", "MemoryVLA_base", "VLAJEPA_base", "OpenVLA_base", "XVLA_base"]

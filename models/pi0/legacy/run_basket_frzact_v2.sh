@@ -1,14 +1,13 @@
 #!/bin/bash
-#SBATCH --account=project_2015603
 #SBATCH --partition=gpumedium
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:gh200:4
 #SBATCH --cpus-per-task=32
 #SBATCH --time=12:00:00
 #SBATCH --job-name=pi0_basket_frzact
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/37_pi0_official_basket/logs/%x_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/37_pi0_official_basket/logs/%x_%j.log
 set -euo pipefail
-cd /scratch/project_2019711/xyuan/SpurDiag-Bench
+cd ${SPURDIAG_ROOT}
 source env.sh
 
 mkdir -p "$OPENPI_ROOT/assets/pi0_libero_basket_frozenact/physical-intelligence"

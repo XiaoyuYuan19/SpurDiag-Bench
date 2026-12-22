@@ -35,7 +35,7 @@ See `experiments/22_basket_place/README.md` §1/§5 for the predicate and measur
 
 ## Pipeline
 1. **Collect** (DONE/running): `sbatch --export=ALL,SHARD=k,EPISODES=n[,ONLY=but,cho] --output=logs/run_s{k}.log run_basket.sh`
-   — 50 shards × 14, all objects, `--account=project_2015603` (2019711 has no GPU quota; ~40 GPUs
+   — 50 shards × 14, all objects, (~40 GPUs
    concurrent, extra queue as `AssocGrpGRES` = normal). `--save-video` writes one mp4/episode.
 2. **Review**: `make_montage.py --shards a,b,c --out videos/montage.mp4` (grid; user views on Roihu,
    do NOT scp to local / SendUserFile).

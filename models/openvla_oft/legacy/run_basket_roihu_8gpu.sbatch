@@ -1,7 +1,6 @@
 #!/bin/bash
 # OFT 8-GPU (2 nodes x 4 GH200). Official: batch8 x 8gpu x accum1 = eff64.
 #SBATCH --job-name=oft-bsk8
-#SBATCH --account=project_2019711
 #SBATCH --partition=gpularge
 #SBATCH --nodes=2
 #SBATCH --gres=gpu:gh200:4
@@ -9,10 +8,10 @@
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=868344M
 #SBATCH --time=36:00:00
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/38_openvla_oft_official_basket/logs/%x_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/38_openvla_oft_official_basket/logs/%x_%j.log
 
 set -euo pipefail
-ROOT=/scratch/project_2019711/xyuan/SpurDiag-Bench
+ROOT=${SPURDIAG_ROOT}
 EXP="$ROOT/experiments/38_openvla_oft_official_basket"
 source "$ROOT/env.sh"
 

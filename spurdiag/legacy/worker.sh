@@ -2,7 +2,7 @@
 # exp51 worker: 一个 server + 一个客户端,顺序跑 SCENES。环境与各模型原 run_dvar_*.sh 相同,只改输出目录并设 POSLOG_DIR。
 # env: TAG SCENES PORT   输出: $R/$TAG/{r/*.json, r_action_files/, pos/*.npz}
 set -u
-SB=/scratch/project_2019711/xyuan/SpurDiag-Bench; E=$SB/experiments; D=$E/51_rerun180
+SB=${SPURDIAG_ROOT}; E=$SB/experiments; D=$E/51_rerun180
 R=${RUNROOT:-$D/out}
 eval "$(python3 $D/arms17.py $TAG)"
 O=$R/$TAG; mkdir -p $O/r $O/r_action_files $O/pos $O/logs
@@ -20,7 +20,7 @@ echo "[$TAG] port=$PORT scenes=$TODO host=$(hostname) @ $(date +%T)"
 LIBERO=$SB/backbone/openpi/third_party/libero
 LIB="$LIBERO/libero/libero"; mkdir -p ~/.libero
 [ -f ~/.libero/config.yaml ] || printf "benchmark_root: %s\nbddl_files: %s/bddl_files\ninit_states: %s/init_files\ndatasets: %s/../datasets\nassets: %s/assets\n" "$LIB" "$LIB" "$LIB" "$LIB" "$LIB" > ~/.libero/config.yaml
-export HF_HOME=/scratch/project_2019711/xyuan/hf_cache HF_HUB_OFFLINE=1
+export HF_HOME=${HF_HOME} HF_HUB_OFFLINE=1
 export MUJOCO_GL=egl TF_CPP_MIN_LOG_LEVEL=2 TOKENIZERS_PARALLELISM=false MKL_INTERFACE_LAYER=GNU OMP_NUM_THREADS=2
 SRV=""
 trap '[ -n "$SRV" ] && kill $SRV 2>/dev/null' EXIT

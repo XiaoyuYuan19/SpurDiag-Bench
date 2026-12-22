@@ -1,9 +1,10 @@
 """Drop DeepSpeedPlugin from train_starvla.py: no nvcc on aarch64 so deepspeed's
 import-time CUDA check raises. The training loop only uses standard accelerate
 (accelerator.backward / optimizer.zero_grad), so a plain Accelerator(bf16) is safe."""
+import os
 import ast
 
-F = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa/starVLA/training/train_starvla.py"
+F = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa/starVLA/training/train_starvla.py"
 s = open(F).read()
 guard = "SpurDiag: no deepspeed"
 old = "deepspeed_plugin = DeepSpeedPlugin()\naccelerator = Accelerator(\n    deepspeed_plugin=deepspeed_plugin,\n)"

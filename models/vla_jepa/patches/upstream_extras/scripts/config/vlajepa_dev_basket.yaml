@@ -1,5 +1,5 @@
 run_id: dev
-run_root_dir: /scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/25_vlajepa/runs
+run_root_dir: ${SPURDIAG_ROOT}/experiments/25_vlajepa/runs
 seed: 42
 trackers:
 - json
@@ -7,7 +7,7 @@ is_debug: false
 framework:
   name: VLA_JEPA
   qwenvl:
-    base_vlm: /scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa/checkpoints/Qwen3-VL-2B
+    base_vlm: ${SPURDIAG_ROOT}/backbone/vla_jepa/checkpoints/Qwen3-VL-2B
     attn_implementation: sdpa
     vl_hidden_dim: 2048
   action_model:
@@ -38,7 +38,7 @@ framework:
       output_dim: 1024
       positional_embeddings: null
   vj2_model:
-    base_encoder: /scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa/checkpoints/vjepa2-vitl
+    base_encoder: ${SPURDIAG_ROOT}/backbone/vla_jepa/checkpoints/vjepa2-vitl
     depth: 12
     num_heads: 8
     special_action_token: <|action_{}|>
@@ -52,7 +52,7 @@ framework:
 datasets:
   vla_data:
     dataset_py: lerobot_datasets
-    data_root_dir: /scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/local
+    data_root_dir: ${SPURDIAG_ROOT}/datasets/lerobot/local
     data_mix: spurdiag_basket
     action_type: delta_qpos
     CoT_prompt: "Your task is {instruction}. Infer the temporal dynamics from frames {actions} and produce the corresponding policy actions {e_actions}."
@@ -88,7 +88,7 @@ trainer:
   logging_frequency: 10
   gradient_clipping: 1.0
   gradient_accumulation_steps: 1
-  pretrained_checkpoint: /scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa/checkpoints/VLA-JEPA/LIBERO/checkpoints/VLA-JEPA-LIBERO.pt
+  pretrained_checkpoint: ${SPURDIAG_ROOT}/backbone/vla_jepa/checkpoints/VLA-JEPA/LIBERO/checkpoints/VLA-JEPA-LIBERO.pt
 
   optimizer:
     name: AdamW

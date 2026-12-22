@@ -8,7 +8,7 @@ Policy = UniVLA native in-process inference (get_latent_action + temporal-ensemb
 import collections, dataclasses, glob, json, logging, math, os, pathlib, sys
 import numpy as np, torch, tyro, imageio
 
-REPO = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla"
+REPO = os.environ["SPURDIAG_ROOT"] + "/backbone/univla"
 os.environ.setdefault("UNIVLA_ATTN", "sdpa")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 sys.path.insert(0, REPO)
@@ -55,7 +55,7 @@ class Args:
     viddir: str = "videos_grid"
 
 
-__import__("sys").path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
 PL = poslog.PosLog()
 
 def _basket_box(sim):

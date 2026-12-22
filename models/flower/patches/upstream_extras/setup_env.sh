@@ -1,6 +1,6 @@
 #!/bin/bash
 set -x
-BB=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone; FL=$BB/flower; UV=/users/xyuan/.local/share/bin/uv
+BB=${SPURDIAG_ROOT}/backbone; FL=$BB/flower; UV=${HOME}/.local/share/bin/uv
 PY=$FL/.venv/bin/python
 # 1) wait for venv copy
 for i in $(seq 1 60); do [ -f $FL/venv_copy.log ] && grep -q COPY_DONE $FL/venv_copy.log && break; sleep 10; done

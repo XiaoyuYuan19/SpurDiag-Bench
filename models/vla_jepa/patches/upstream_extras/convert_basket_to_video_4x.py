@@ -13,9 +13,9 @@ from PIL import Image
 import av
 
 SRC = os.environ.get("BASKET_VIDEO_SRC",
-      "/scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/local/spurdiag_oracledemos_basket_holeout_4x")
+      os.environ["SPURDIAG_ROOT"] + "/datasets/lerobot/local/spurdiag_oracledemos_basket_holeout_4x")
 DST = os.environ.get("BASKET_VIDEO_DST",
-      "/scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/local/spurdiag_basket_4x_no_noops_1.0.0_lerobot")
+      os.environ["SPURDIAG_ROOT"] + "/datasets/lerobot/local/spurdiag_basket_4x_no_noops_1.0.0_lerobot")
 VIDEO_KEYS = ["image", "wrist_image"]
 FPS = 10
 

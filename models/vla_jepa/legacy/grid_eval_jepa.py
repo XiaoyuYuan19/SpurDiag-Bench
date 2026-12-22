@@ -6,13 +6,13 @@ replay replicate examples/LIBERO M1Inference exactly."""
 import dataclasses, glob, json, logging, os, pathlib, sys
 import numpy as np, torch, tyro, imageio, cv2, yaml
 
-VJ = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa"
+VJ = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa"
 sys.path.insert(0, VJ)
 os.environ.setdefault("MUJOCO_GL", "egl")
 from libero.libero.envs import OffScreenRenderEnv
 from deployment.model_server.tools.websocket_policy_client import WebsocketClientPolicy
 
-ROOT = pathlib.Path("/scratch/project_2019711/xyuan/SpurDiag-Bench")
+ROOT = pathlib.Path(os.environ["SPURDIAG_ROOT"])
 SUITE = "libero_position_binding_v6"
 BDDL_DIR = ROOT / "data" / "bddl" / SUITE
 INIT_DIR = ROOT / "data" / "init_files" / SUITE

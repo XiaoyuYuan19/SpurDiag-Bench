@@ -8,10 +8,10 @@ eval_cfg_overwrite:
     load_pretrained: false
 
 task_embedding_format: clip
-log_dir: /scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/flower/verify_logs
-dataset_path: /scratch/project_2019711/xyuan/hf_cache
-train_folder: /scratch/project_2019711/xyuan/hf_cache/hub/models--mbreuss--flower_libero_object/snapshots/6353955e81eec05bdb084572ad204898cecd1950
-checkpoint: /scratch/project_2019711/xyuan/hf_cache/hub/models--mbreuss--flower_libero_object/snapshots/6353955e81eec05bdb084572ad204898cecd1950/model.safetensors
+log_dir: ${SPURDIAG_ROOT}/backbone/flower/verify_logs
+dataset_path: ${HF_HOME}
+train_folder: ${HF_HOME}/hub/models--mbreuss--flower_libero_object/snapshots/6353955e81eec05bdb084572ad204898cecd1950
+checkpoint: ${HF_HOME}/hub/models--mbreuss--flower_libero_object/snapshots/6353955e81eec05bdb084572ad204898cecd1950/model.safetensors
 device: 0
 num_videos: 0
 debug: False

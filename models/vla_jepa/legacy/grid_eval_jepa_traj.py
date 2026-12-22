@@ -5,13 +5,13 @@ stream of every episode to  {traj_out}/{scene}/{scene}.npy  (object array of (T,
 import dataclasses, glob, json, logging, os, pathlib, sys
 import numpy as np, torch, tyro, imageio, cv2, yaml
 
-VJ = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa"
+VJ = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa"
 sys.path.insert(0, VJ)
 os.environ.setdefault("MUJOCO_GL", "egl")
 from libero.libero.envs import OffScreenRenderEnv
 from deployment.model_server.tools.websocket_policy_client import WebsocketClientPolicy
 
-ROOT = pathlib.Path("/scratch/project_2019711/xyuan/SpurDiag-Bench")
+ROOT = pathlib.Path(os.environ["SPURDIAG_ROOT"])
 SUITE = "libero_position_binding_v6"
 BDDL_DIR = ROOT / "data" / "bddl" / SUITE
 INIT_DIR = ROOT / "data" / "init_files" / SUITE
@@ -20,7 +20,7 @@ NAMES = {"milk_1":"milk","bbq_sauce_1":"bbq sauce","chocolate_pudding_1":"chocol
 SHORT = {"milk_1":"mil","bbq_sauce_1":"bbq","chocolate_pudding_1":"cho","tomato_sauce_1":"tom","orange_juice_1":"ora","butter_1":"but"}
 DUMMY = [0.0]*6+[-1.0]
 
-__import__("sys").path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
 PL = poslog.PosLog()
 
 def quat2axisangle(q):

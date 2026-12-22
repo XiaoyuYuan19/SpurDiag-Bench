@@ -15,11 +15,11 @@
 basepoint 两种都报（论文未提及，签名本身只依赖增量）。
 """
 import numpy as np, glob, os, re, json, pickle, collections, sys
-sys.path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/31_dvar")
+sys.path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/31_dvar")
 from analysis.io import trajectory_from_actions
 from analysis.signature import path_signature
 
-SB = "/scratch/project_2019711/xyuan/SpurDiag-Bench"
+SB = os.environ["SPURDIAG_ROOT"]
 DV = SB + "/experiments/24_univla/dvar_actions"
 OUT = SB + "/experiments/40_faktual_baseline"
 N_FIX = 6                      # 固定集合大小（论文 Definition 5）

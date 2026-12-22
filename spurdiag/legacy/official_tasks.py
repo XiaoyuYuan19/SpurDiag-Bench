@@ -25,7 +25,7 @@ import pathlib
 import re
 import sys
 
-SB = "/scratch/project_2019711/xyuan/SpurDiag-Bench"
+SB = os.environ["SPURDIAG_ROOT"]
 LIB = f"{SB}/backbone/openpi/third_party/libero/libero/libero"
 BDDL_DIR = pathlib.Path(f"{LIB}/bddl_files/libero_object")
 INIT_DIR = pathlib.Path(f"{LIB}/init_files/libero_object")

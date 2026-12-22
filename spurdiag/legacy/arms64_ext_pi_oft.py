@@ -6,12 +6,13 @@ Settings are those of each model's SpurDiag 180x6 run:
   pi0_base            = 51_rerun180/arms17.py "pi0_base", imported unchanged
   pi05_base           = 23_train/run_eval_180.sh, job 959754 (eval/sr180_base): CONFIG=pi05_libero
                         CKPT=backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero"""
+import os
 import sys
-SB = "/scratch/project_2019711/xyuan/SpurDiag-Bench"
+SB = os.environ["SPURDIAG_ROOT"]
 sys.path.insert(0, f"{SB}/experiments/51_rerun180")
 from arms17 import ARMS as _A17
 
-HF = "/scratch/project_2019711/xyuan/hf_cache/hub"
+HF = os.environ["HF_HOME"] + "/hub"
 NEW = {
  "OFT_base": ("OpenVLA-OFT", "base", dict(
      CKPT=f"{HF}/models--moojink--openvla-7b-oft-finetuned-libero-object/snapshots/4c89574e1c538b6c102f43f0526d60a9d3650148",

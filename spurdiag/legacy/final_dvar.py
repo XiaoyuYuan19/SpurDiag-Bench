@@ -14,10 +14,10 @@
 两者都再减起点。
 """
 import numpy as np, glob, os, json, pickle, collections, sys
-sys.path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/31_dvar")
+sys.path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/31_dvar")
 from analysis.signature import path_signature
 
-E = "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments"
+E = os.environ["SPURDIAG_ROOT"] + "/experiments"
 DEPTH, NFIX = 3, 6
 M = [
  ("pi0.5", 1, [("base",   f"{E}/23_train/eval/dvar_actions/base_action_files"),

@@ -1,5 +1,6 @@
 """See _CONFIGS for the list of available configs."""
 
+import os
 import abc
 from collections.abc import Sequence
 import dataclasses
@@ -777,7 +778,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -788,7 +789,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         freeze_filter=pi0_config.Pi0Config(
             pi05=True, action_horizon=10, discrete_state_input=False,
             paligemma_variant="gemma_2b_lora",
@@ -806,7 +807,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -817,7 +818,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         freeze_filter=pi0_config.Pi0Config(
             pi05=True, action_horizon=10, discrete_state_input=False,
             paligemma_variant="gemma_2b_lora",
@@ -835,7 +836,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -846,7 +847,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         # exp18b: freeze SigLIP + Gemma 2B base + projectors; train Gemma LoRA + action expert.
         freeze_filter=nnx.All(nnx.Not(nnx_utils.PathRegex(".*lora.*")), nnx.Not(nnx_utils.PathRegex(".*llm.*_1.*"))),
         num_train_steps=6_000,
@@ -862,7 +863,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -873,7 +874,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         freeze_filter=pi0_config.Pi0Config(
             pi05=True, action_horizon=10, discrete_state_input=False,
             paligemma_variant="gemma_2b_lora",
@@ -891,7 +892,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -902,7 +903,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         # exp18: freeze action expert + Gemma 2B base; train Gemma LoRA + SigLIP + projectors.
         freeze_filter=nnx.All(nnx_utils.PathRegex(".*llm.*"), nnx.Not(nnx_utils.PathRegex(".*lora.*"))),
         num_train_steps=6_000,
@@ -918,7 +919,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -929,7 +930,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         # vlonly: freeze ENTIRE action side (expert + Gemma base + action/state/time projections); train ONLY Gemma-LoRA + SigLIP.
         freeze_filter=nnx.All(
             nnx.Any(
@@ -951,7 +952,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -962,7 +963,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         # exp18: freeze action expert + Gemma 2B base; train Gemma LoRA + SigLIP + projectors.
         freeze_filter=nnx.All(nnx_utils.PathRegex(".*llm.*"), nnx.Not(nnx_utils.PathRegex(".*lora.*"))),
         num_train_steps=6_000,
@@ -978,7 +979,7 @@ _CONFIGS = [
             base_config=DataConfig(prompt_from_task=True),
             extra_delta_transform=False,
             assets=AssetsConfig(
-                assets_dir="/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
+                assets_dir=os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/assets",
                 asset_id="physical-intelligence/libero",
             ),
         ),
@@ -989,7 +990,7 @@ _CONFIGS = [
         optimizer=_optimizer.AdamW(clip_gradient_norm=1.0),
         ema_decay=None,
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
+            os.environ["SPURDIAG_ROOT"] + "/backbone/openpi_cache/openpi-assets/checkpoints/pi05_libero/params"),
         # exp15: freeze EVERYTHING except Gemma LoRA adapters (train LoRA only) ->
         # SigLIP, action expert (_1), Gemma 2B base, projectors all FROZEN. Clean A-innocence.
         freeze_filter=nnx.Not(nnx_utils.PathRegex(".*lora.*")),

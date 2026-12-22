@@ -1,7 +1,8 @@
+import os
 import glob
 import re
 
-root = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa/starVLA/dataloader"
+root = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa/starVLA/dataloader"
 for f in glob.glob(root + "/**/*.py", recursive=True):
     s = open(f).read()
     orig = s

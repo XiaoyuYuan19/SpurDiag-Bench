@@ -3,7 +3,8 @@ frzact = freeze ONLY the action head (action_encoder + action_decoder); train
 vlm + transformer_core + soft_prompts. Matches UniVLA/JEPA convention (freeze the
 action head, keep the V-L backbone trainable). Default False => oracle recipe
 byte-identical. Idempotent-guarded by unique anchors."""
-p = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/xvla/train.py"
+import os
+p = os.environ["SPURDIAG_ROOT"] + "/backbone/xvla/train.py"
 s = open(p).read()
 
 if "--freeze_action" in s:

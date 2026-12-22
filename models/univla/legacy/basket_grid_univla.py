@@ -8,7 +8,7 @@ Policy = UniVLA native in-process inference (get_latent_action + temporal-ensemb
 import collections, dataclasses, glob, json, logging, math, os, pathlib, sys
 import numpy as np, torch, tyro, imageio
 
-REPO = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla"
+REPO = os.environ["SPURDIAG_ROOT"] + "/backbone/univla"
 os.environ.setdefault("UNIVLA_ATTN", "sdpa")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 sys.path.insert(0, REPO)

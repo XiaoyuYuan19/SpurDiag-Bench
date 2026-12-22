@@ -18,7 +18,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arms import rows, tag
 
-E = "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments"
+E = os.environ["SPURDIAG_ROOT"] + "/experiments"
 D50 = f"{E}/50_sel_all_models"
 PB6 = ["milk_1", "bbq_sauce_1", "chocolate_pudding_1",
        "orange_juice_1", "butter_1", "tomato_sauce_1"]

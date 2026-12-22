@@ -2,19 +2,18 @@
 # MASK-ROTATION diagnostic probe (chunk[:,3:6]=0). NOT a benchmark number.
 # Full 180 bddl x 6 targets. One array task per scene (6 rollouts each) -> --array=0-179.
 # maskrot script lives OUTSIDE the repo on purpose; do not git add it.
-#SBATCH --account=project_2019711
 #SBATCH --partition=gpularge
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=0:30:00
 #SBATCH --job-name=pi0_180mask
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/37_pi0_official_basket/logs/%x_%A_%a.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/37_pi0_official_basket/logs/%x_%A_%a.log
 set -euo pipefail
-cd /scratch/project_2019711/xyuan/SpurDiag-Bench
+cd ${SPURDIAG_ROOT}
 source env.sh
 E=experiments/37_pi0_official_basket
-EABS=/scratch/project_2019711/xyuan/SpurDiag-Bench/$E
+EABS=${SPURDIAG_ROOT}/$E
 TAG=${TAG:?set TAG}
 CKPT=${CKPT:?repo-root-relative or absolute checkpoint dir}
 CONFIG=${CONFIG:?}
@@ -52,6 +51,6 @@ grep -q "Loaded norm stats from" "$E/logs/serve_${SLURM_JOB_ID}_${SLURM_ARRAY_TA
 echo "server up"
 
 # absolute --out: the maskrot script resolves a relative --out against ITS OWN dir (outside the repo)
-"$CLI" /scratch/project_2019711/xyuan/basket_grid_pi0_maskrot.py --host 127.0.0.1 --port "$PORT" \
+"$CLI" ${SPURDIAG_SCRATCH}/basket_grid_pi0_maskrot.py --host 127.0.0.1 --port "$PORT" \
   --scenes "$SCENES" --n-init 1 --save-video 0 --out "$OUT"
 echo DONE

@@ -4,13 +4,14 @@ Checkpoints = exactly those of the 47_fig1a_repro/<model>/run_sr180.sbatch runs 
   DreamVLA CKPT     = $DREAMVLA_ASSETS/libero_obj_94.pth (basket_grid_dreamvla.py default), ENSEMBLING_TEMP 0.01
   RynnVLA  CKPT/TOK/YAML = run_sr180.sbatch lines CKPT/TOK/YAML
 Horizon: basket180.MAX_STEPS = 400 for all three (= arms64 default), so no MAXSTEPS_NEW entry."""
+import os
 import sys as _sys
 
-SB = "/scratch/project_2019711/xyuan/SpurDiag-Bench"
+SB = os.environ["SPURDIAG_ROOT"]
 RV = f"{SB}/backbone/rynnvla"
 NEW = {
     "FLOWER_base": ("FLOWER", "base", {
-        "CKPT": "/scratch/project_2019711/xyuan/hf_cache/hub/models--mbreuss--flower_libero_object/snapshots/"
+        "CKPT": os.environ["HF_HOME"] + "/hub/models--mbreuss--flower_libero_object/snapshots/"
                 "6353955e81eec05bdb084572ad204898cecd1950"}),
     "DreamVLA_base": ("DreamVLA", "base", {
         "CKPT": f"{SB}/backbone/DreamVLA/checkpoints/libero_obj_94.pth", "ENSEMBLING_TEMP": "0.01"}),

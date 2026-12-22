@@ -5,7 +5,7 @@ Wrapped_Model creation (before DDP wrap; requires_grad already set in __init__).
 import ast
 import os
 
-ROOT = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/univla"
+ROOT = os.environ["SPURDIAG_ROOT"] + "/backbone/univla"
 FT = os.path.join(ROOT, "vla-scripts/finetune_libero.py")
 
 s = open(FT).read()

@@ -1,9 +1,10 @@
+import os
 import sys, traceback
-VJ = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/vla_jepa"
+VJ = os.environ["SPURDIAG_ROOT"] + "/backbone/vla_jepa"
 sys.path.insert(0, VJ)
 from starVLA.dataloader.gr00t_lerobot.datasets import LeRobotSingleDataset, ModalityConfig
 
-DATA = "/scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/local/spurdiag_oracle_no_noops_1.0.0_lerobot"
+DATA = os.environ["SPURDIAG_ROOT"] + "/datasets/lerobot/local/spurdiag_oracle_no_noops_1.0.0_lerobot"
 video_keys = ["video.primary_image", "video.wrist_image"]
 state_keys = ["state.x", "state.y", "state.z", "state.roll", "state.pitch", "state.yaw", "state.pad", "state.gripper"]
 action_keys = ["action.x", "action.y", "action.z", "action.roll", "action.pitch", "action.yaw", "action.gripper"]

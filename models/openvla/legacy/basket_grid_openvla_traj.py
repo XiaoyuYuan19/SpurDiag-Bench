@@ -7,7 +7,7 @@ that use basket_grid_openvla.py are untouched."""
 import dataclasses, glob, json, logging, os, pathlib, sys
 import numpy as np, torch, tyro
 
-REPO = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openvla"
+REPO = os.environ["SPURDIAG_ROOT"] + "/backbone/openvla"
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 sys.path.insert(0, REPO)
 from types import SimpleNamespace
@@ -44,7 +44,7 @@ class Args:
     actdir: str = "dvar_actions"
 
 
-__import__("sys").path.insert(0, "/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
+__import__("sys").path.insert(0, os.environ["SPURDIAG_ROOT"] + "/experiments/51_rerun180"); import poslog  # exp51: 录制时记位置,POSLOG_DIR 不设则为空操作
 PL = poslog.PosLog()
 
 def _basket_box(sim):

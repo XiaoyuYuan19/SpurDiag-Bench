@@ -1,21 +1,20 @@
 #!/bin/bash
-#SBATCH --account=project_2019711
 #SBATCH --partition=gpumedium
 #SBATCH --gres=gpu:gh200:4
 #SBATCH --cpus-per-task=72
 #SBATCH --mem=868344M
 #SBATCH --time=3:00:00
 #SBATCH --job-name=convv2
-#SBATCH --output=/scratch/project_2019711/xyuan/SpurDiag-Bench/experiments/22_1_basket_fix/logs/convv2_%j.log
+#SBATCH --output=${SPURDIAG_ROOT}/experiments/22_1_basket_fix/logs/convv2_%j.log
 set -e
-SB=/scratch/project_2019711/xyuan/SpurDiag-Bench
+SB=${SPURDIAG_ROOT}
 cd $SB/experiments/22_1_basket_fix
 
 # per_object has to be <= the smallest per-object yield or convert_basket22.py aborts
 PO=$($SB/backbone/mimicgen_env/.venv/bin/python - << 'PY'
 import glob, os, collections
 c = collections.Counter()
-for f in glob.glob("/scratch/project_2019711/xyuan/SpurDiag-Bench/data/demos_basket_v2/ep_*.npz"):
+for f in glob.glob("${SPURDIAG_ROOT}/data/demos_basket_v2/ep_*.npz"):
     c[os.path.basename(f).split("__")[1]] += 1
 print(min(c.values()) if len(c) == 6 else 0)
 PY

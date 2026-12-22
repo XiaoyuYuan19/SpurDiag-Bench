@@ -1,7 +1,8 @@
 """exp51: 17 臂注册表。权重逐条与表 3 的 SR 同源(看板 projects/7 说明表,2026-09-26 核过日志)。
 用法: python3 arms17.py <tag>  -> 打印 shell 变量;  python3 arms17.py --list -> 列出全部 tag"""
+import os
 import sys
-SB = "/scratch/project_2019711/xyuan/SpurDiag-Bench"
+SB = os.environ["SPURDIAG_ROOT"]
 E = f"{SB}/experiments"
 UV = f"{E}/33_univla_official_basket/runs/univla-libero-object+spurdiag_basket_no_noops+b16+lr-0.00035+lora-r32+dropout-0.0--basket_%s--image_aug=w-LowLevelDecoder-ws-12"
 MV = f"{E}/34_memvla_official_basket/basket_runs/prism-dinosiglip-224px+oxe+diffusion+n1+b32+x42--basket_oracle--image_aug/checkpoints"

@@ -19,7 +19,7 @@ from collections import deque
 import numpy as np
 import torch
 
-SB = os.environ.get("SB", "/scratch/project_2019711/xyuan/SpurDiag-Bench")
+SB = os.environ.get("SB", os.environ["SPURDIAG_ROOT"])
 SUITE = "libero_position_binding_v6"
 BDDL_DIR = f"{SB}/data/bddl/{SUITE}"
 INIT_DIR = f"{SB}/data/init_files/{SUITE}"

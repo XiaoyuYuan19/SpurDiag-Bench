@@ -4,7 +4,6 @@
 # Same 8 GPU / batch 8 / 150005 / L1 / 2 img+proprio as run_fidelity_object.sbatch.
 # Does not cancel 19968380 or 19970199. Separate run dir.
 #SBATCH --job-name=oft-bsk-ora
-#SBATCH --account=ellis_users
 #SBATCH --partition=gpu-h200-141g-ellis
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

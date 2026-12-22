@@ -1,6 +1,6 @@
 #!/bin/bash
 set -x
-BB=/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone; XV=$BB/xvla; UV=/users/xyuan/.local/share/bin/uv
+BB=${SPURDIAG_ROOT}/backbone; XV=$BB/xvla; UV=${HOME}/.local/share/bin/uv
 PY=$XV/.venv/bin/python
 $UV pip install --python $PY timm==1.0.12 peft==0.17.1 accelerate==1.2.1 mmengine==0.10.5 safetensors==0.4.5 "fastapi" uvicorn==0.34.3 json_numpy==2.1.0 mediapy==1.2.4 av==15.0.0 2>&1 | tail -8
 LIBERO=$BB/openpi/third_party/libero

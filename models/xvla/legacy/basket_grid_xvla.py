@@ -11,15 +11,15 @@ libero_client.py). --scenes selects a subset for a small-batch run.
 import dataclasses, glob, json, logging, os, pathlib, sys
 import numpy as np, torch, tyro, imageio
 
-XV = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/xvla"
-LIBERO = "/scratch/project_2019711/xyuan/SpurDiag-Bench/backbone/openpi/third_party/libero"
+XV = os.environ["SPURDIAG_ROOT"] + "/backbone/xvla"
+LIBERO = os.environ["SPURDIAG_ROOT"] + "/backbone/openpi/third_party/libero"
 sys.path.insert(0, XV); sys.path.insert(0, LIBERO)
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 from libero.libero.envs import OffScreenRenderEnv                                    # noqa: E402
 from evaluation.libero.libero_client import ClientModel, LiberoAbsActionProcessor, _flip_agentview  # noqa: E402
 
-ROOT = pathlib.Path("/scratch/project_2019711/xyuan/SpurDiag-Bench")
+ROOT = pathlib.Path(os.environ["SPURDIAG_ROOT"])
 SUITE = "libero_position_binding_v6"
 BDDL_DIR = ROOT / "data" / "bddl" / SUITE
 INIT_DIR = ROOT / "data" / "init_files" / SUITE

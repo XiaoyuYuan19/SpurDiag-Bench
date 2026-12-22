@@ -12,8 +12,8 @@ import pyarrow.parquet as pq
 from PIL import Image
 import av
 
-SRC = "/scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/local/spurdiag_oracledemos_basket_holeout"
-DST = "/scratch/project_2019711/xyuan/SpurDiag-Bench/datasets/lerobot/local/spurdiag_basket_no_noops_1.0.0_lerobot"
+SRC = os.environ["SPURDIAG_ROOT"] + "/datasets/lerobot/local/spurdiag_oracledemos_basket_holeout"
+DST = os.environ["SPURDIAG_ROOT"] + "/datasets/lerobot/local/spurdiag_basket_no_noops_1.0.0_lerobot"
 VIDEO_KEYS = ["image", "wrist_image"]
 FPS = 10
 
