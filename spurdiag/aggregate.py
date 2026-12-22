@@ -1,12 +1,14 @@
-"""Aggregate the per-layout JSON files of one run.
+"""Aggregate one run of spurdiag.runner.
 
-    python -m spurdiag.aggregate results/flower/base
+    python -m spurdiag.aggregate results/flower/base [--absolute-actions]
 
-Prints the success rate over all episodes, per instructed object, and split by whether the
-target sits in its LIBERO-Object home slot. The failure decomposition (wrong target /
-not grasped / not placed) needs the per-step object positions recorded by the paper's
-pos-log hook; it is in spurdiag/legacy/arms.py and will be merged into spurdiag.metrics.
+Always: success rate over all episodes, per instructed object, and split by whether the
+target sits in its LIBERO-Object home slot. If the run recorded positions
+(`--record-positions`, <run>/pos/*.npz): the failure decomposition and SR_sel. If it
+recorded actions (`--record-actions`, <run>/actions/*.npy): D_var (pass
+--absolute-actions for an absolute-pose model such as X-VLA).
 """
+import argparse
 import glob
 import json
 import os
@@ -41,8 +43,21 @@ def summarize(rows):
 
 
 def main(argv=None):
-    run_dir = (argv or sys.argv[1:])[0]
-    s = summarize(load(run_dir))
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("run_dir")
+    p.add_argument("--absolute-actions", action="store_true", help="actions are absolute poses (X-VLA)")
+    p.add_argument("--max-steps", type=int, default=L.MAX_STEPS)
+    a = p.parse_args(argv)
+    s = summarize(load(a.run_dir))
+    pos_dir, act_dir = os.path.join(a.run_dir, "pos"), os.path.join(a.run_dir, "actions")
+    if glob.glob(os.path.join(pos_dir, "*.npz")):
+        from .metrics import failure
+        s["failure"] = failure.summarize(failure.classify(failure.load_episodes(pos_dir, a.max_steps)))
+    if glob.glob(os.path.join(act_dir, "*.npy")):
+        from .metrics import dvar
+        d = dvar.summarize(act_dir, is_delta=not a.absolute_actions)
+        d.pop("per_layout")
+        s["dvar"] = d
     print(json.dumps(s, indent=1))
     if s["episodes"] and s["episodes"] != 1080:
         print(f"note: {s['episodes']} episodes; the full protocol has 1080", file=sys.stderr)

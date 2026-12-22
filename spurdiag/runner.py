@@ -19,7 +19,7 @@ from . import layouts as L
 from .policy import as_action, make_policy_from_module
 
 
-def run_episode(policy, bddl, target, init_index=0, record_actions=False, record_frames=None):
+def run_episode(policy, bddl, target, init_index=0, record_actions=False, record_frames=None, poslog=None):
     from libero.libero.envs import OffScreenRenderEnv
 
     max_steps = policy.max_steps or L.MAX_STEPS
@@ -42,6 +42,8 @@ def run_episode(policy, bddl, target, init_index=0, record_actions=False, record
         a = as_action(policy.act(obs, instruction, env=env) if policy.wants_env else policy.act(obs, instruction))
         if record_actions:
             actions.append(a)
+        if poslog is not None:
+            poslog.pre(obs)
         obs, _, done, _ = env.step(a.tolist())
         steps = t + 1
         lb, ub = L.basket_box(sim)
@@ -53,6 +55,8 @@ def run_episode(policy, bddl, target, init_index=0, record_actions=False, record
             break
     lb, ub = L.basket_box(sim)
     final_in = L.in_box(np.asarray(obs[f"{target}_pos"][:3], np.float32), lb, ub)
+    if poslog is not None:
+        poslog.end(obs, sim, target, final_in)
     try:
         env.close()
     except Exception:
@@ -63,9 +67,11 @@ def run_episode(policy, bddl, target, init_index=0, record_actions=False, record
     return row, (np.stack(actions) if actions else np.zeros((0, 7), np.float32))
 
 
-def run_grid(policy, out_dir, scene_idxs, record_actions=False, verbose=True):
+def run_grid(policy, out_dir, scene_idxs, record_actions=False, record_positions=False, verbose=True):
+    from .metrics.poslog import PosLog
     out_dir = pathlib.Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    poslog = PosLog(out_dir / "pos") if record_positions else None
     files = L.layouts()
     all_rows = []
     for si in scene_idxs:
@@ -81,13 +87,15 @@ def run_grid(policy, out_dir, scene_idxs, record_actions=False, verbose=True):
                 continue
         rows, eps = [], []
         for target in L.OBJECTS:
-            row, ep = run_episode(policy, bddl, target, record_actions=record_actions)
+            row, ep = run_episode(policy, bddl, target, record_actions=record_actions, poslog=poslog)
             rows.append(row)
             eps.append(ep)
             if verbose:
                 print(f"  {name[:18]:18s} ask={L.NAME[target]:18s} -> final_in={int(row['final_in'])} "
                       f"ever={int(row['ever_in'])} steps={row['steps']}", flush=True)
         json.dump(rows, open(jp, "w"), indent=1)
+        if poslog is not None:
+            poslog.save(name)
         if record_actions:
             ad = out_dir / "actions"
             ad.mkdir(exist_ok=True)
@@ -107,14 +115,17 @@ def main(argv=None):
     p.add_argument("--model", required=True, help="models/<model>/adapter.py")
     p.add_argument("--scenes", default="0-179", help="layout indices, e.g. 0-17 or 3,5,9")
     p.add_argument("--out", required=True, help="output directory for the per-layout JSON files")
-    p.add_argument("--record-actions", action="store_true", help="save executed actions (for D_var)")
+    p.add_argument("--record-actions", action="store_true", help="save executed actions to <out>/actions (for D_var)")
+    p.add_argument("--record-positions", action="store_true",
+                   help="save per-step object and end-effector positions to <out>/pos (for the failure decomposition)")
     p.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
                    help="options passed to the adapter's make_policy()")
     a = p.parse_args(argv)
     sys.path.insert(0, str(L.ROOT))
     opts = dict(kv.split("=", 1) for kv in a.opt)
     policy = make_policy_from_module(a.model, **opts)
-    run_grid(policy, a.out, L.parse_scene_spec(a.scenes), record_actions=a.record_actions)
+    run_grid(policy, a.out, L.parse_scene_spec(a.scenes), record_actions=a.record_actions,
+             record_positions=a.record_positions)
 
 
 if __name__ == "__main__":
