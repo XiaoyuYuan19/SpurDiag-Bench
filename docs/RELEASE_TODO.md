@@ -31,7 +31,7 @@ Adapter = `models/<name>/adapter.py` implementing `spurdiag.policy.Policy` with 
 | memoryvla | written | written | HTTP server, chunk of 8 |
 | xvla | written | written | HTTP server; `max_steps = 800`, absolute control, stop at first success, env seed 142 |
 | rynnvla | written | written | solver args copied from the paper launcher |
-| dreamvla | **blocked** | stub | the paper client imports `config.py`, `model_adapter.py`, `observation.py` from the private `experiments/23_dreamvla/`, which is not in git; it is in the Allas archive of `experiments/` (moved 2026-12-19). Restore after the CSC closure. |
+| dreamvla | written | written | model-side wrapper restored from the experiments archive into `official_adapter/` |
 
 Only UniVLA has been run through the new runner so far (one layout); the other
 adapters are transcribed from the paper clients and not yet executed. The server
