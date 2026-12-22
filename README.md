@@ -56,12 +56,27 @@ Spatial-Forcing, RynnVLA-002, VLA-JEPA. See `docs/RESULTS.md` for their scores a
 The frozen-head and unfrozen-head checkpoints of Sec. 5 of the paper are released on
 Hugging Face. The download path of each one is in `models/<name>/finetune/README.md`.
 
+## Metrics
+
+```bash
+bash models/<name>/eval.sh                       # SR only
+python -m spurdiag.runner --model <name> --out results/<name>/base \
+    --record-positions --record-actions          # also the inputs of the metrics below
+python -m spurdiag.aggregate results/<name>/base
+```
+
+`--record-positions` stores the per-step object and end-effector positions, from which
+`aggregate` reports the failure decomposition (wrong target / not grasped / not placed)
+and SR_sel. `--record-actions` stores the executed actions, from which it reports D_var
+(`--absolute-actions` for X-VLA). Definitions: `docs/PROTOCOL.md` and the paper's
+Appendices F and G.
+
 ## Status
 
-This is the first public release. The per-model scripts under `models/<name>/legacy/` are
-the exact scripts that produced the paper's numbers; they are being merged into the
-unified runner in `spurdiag/`. Until that merge is complete, `models/<name>/eval.sh`
-calls the legacy script.
+First public release. `models/<name>/legacy/` holds the exact scripts that produced the
+paper's numbers; `adapter.py` + `spurdiag/runner.py` run the same model code through one
+shared episode loop. `docs/RELEASE_TODO.md` lists what has been verified on a fresh
+clone and what has not.
 
 ## License
 

@@ -9,10 +9,11 @@ Status of the public release. Items are removed when done.
 - [x] Cluster paths replaced by `env.sh` variables; Slurm account lines dropped
       (`tools/depath.py`). `#SBATCH --output=` lines with `${SPURDIAG_ROOT}` do not expand
       inside Slurm directives; the legacy launchers are references, not entry points.
-- [ ] `spurdiag/metrics/`: move the failure decomposition from `legacy/arms.py`
-      (needs the per-step object positions of the pos-log hook, `legacy/worker.sh`),
-      D_var from `legacy/final_dvar.py`, SR_sel from `legacy/agg_all.py`.
-- [ ] `spurdiag/aggregate.py`: add the failure decomposition once metrics are in.
+- [x] `spurdiag/metrics/`: position log, failure decomposition + SR_sel (from
+      `legacy/agg_all.py`), D_var with path signatures (from `legacy/final_dvar.py`);
+      `spurdiag.aggregate` reports them when the run recorded positions / actions.
+- [ ] Check `spurdiag.metrics.failure` against `legacy/agg_all.py` on one paper run
+      (same npz in, same counts out) before the numbers are quoted.
 
 ## Models
 
